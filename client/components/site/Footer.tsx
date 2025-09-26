@@ -29,7 +29,7 @@ export default function Footer() {
           <h4 className="font-semibold">Contact</h4>
           <ul className="mt-3 space-y-2 text-sm">
             <li>
-              Phone: <a className="text-primary hover:underline" href="tel:18005321688">18005321688</a>
+              Phone: <a className="text-primary hover:underline" href="tel:+911169314185">+911169314185</a>
             </li>
             <li>
               Email: <a className="text-primary hover:underline" href="mailto:service@24x7aquaroservicecenter.com">service@24x7aquaroservicecenter.com</a>
