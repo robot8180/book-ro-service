@@ -1,6 +1,6 @@
 export default function Footer() {
   return (
-    <footer className="bg-[#0f1724] text-white">
+    <footer className="bg-gradient-to-r from-[#071129] to-[#0f1724] text-white">
       <div className="container py-12 grid gap-8 sm:grid-cols-2 md:grid-cols-5">
         {/* About / Logo */}
         <div className="md:col-span-2">
