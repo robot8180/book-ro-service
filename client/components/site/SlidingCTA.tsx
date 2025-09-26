@@ -48,6 +48,8 @@ export default function SlidingCTA() {
         aria-label="Call Now +91 11 6934 185"
         role="button"
         onContextMenu={onContextMenu}
+        onMouseEnter={() => setHighlight(true)}
+        onMouseLeave={() => setHighlight(false)}
       >
         <span className="bg flex items-center justify-center">
           <span className="ring" aria-hidden />
@@ -58,6 +60,7 @@ export default function SlidingCTA() {
           <br />
           <span className="text-xs font-medium">+91 11 6934 185</span>
         </span>
+        <span className="click-badge">Click to call</span>
       </a>
 
       {menuVisible && (
