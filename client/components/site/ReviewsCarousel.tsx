@@ -67,7 +67,8 @@ export default function ReviewsCarousel({ reviews }: { reviews: Review[] }) {
           style={{ scrollBehavior: "smooth", paddingInline: 24, scrollPaddingInline: 24 }}
         >
           {reviews.map((r, idx) => {
-            const itemStyle: React.CSSProperties | undefined = visible === 1 ? { minWidth: 'calc(100% - 48px)' } : undefined;
+            // extra margin to avoid clipping on small viewports
+            const itemStyle: React.CSSProperties | undefined = visible === 1 ? { minWidth: 'calc(100% - 64px)' } : undefined;
             return (
               <article
                 key={r.name + idx}
