@@ -29,10 +29,10 @@ export default function ReviewsCarousel({ reviews }: { reviews: Review[] }) {
   useEffect(() => {
     if (!containerRef.current) return;
     const el = containerRef.current;
-    const child = el.querySelector("[data-item]") as HTMLElement | null;
-    if (!child) return;
-    const itemWidth = child.getBoundingClientRect().width;
-    el.scrollTo({ left: itemWidth * active, behavior: "smooth" });
+    const items = Array.from(el.querySelectorAll("[data-item]")) as HTMLElement[];
+    const target = items[active];
+    if (!target) return;
+    el.scrollTo({ left: target.offsetLeft, behavior: "smooth" });
   }, [active, visible, reviews]);
 
   useEffect(() => {
