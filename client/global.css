@@ -106,4 +106,20 @@
   body {
     @apply bg-background text-foreground font-sans antialiased;
   }
+
+  /* Sliding CTA animation used for floating call-to-action */
+  @keyframes slide-in-out {
+    0% { transform: translateX(140%); }
+    10% { transform: translateX(0%); }
+    90% { transform: translateX(0%); }
+    100% { transform: translateX(140%); }
+  }
+
+  .cta-slide {
+    animation: slide-in-out 8s ease-in-out infinite;
+  }
+
+  .cta-slide:hover {
+    animation-play-state: paused;
+  }
 }
