@@ -1,6 +1,20 @@
 export default function Footer() {
   return (
     <footer className="border-t bg-white">
+      <div className="bg-primary/5 py-6">
+        <div className="container flex flex-col items-center justify-between gap-6 md:flex-row">
+          <div className="text-center md:text-left">
+            <h3 className="text-xl font-extrabold text-primary">Caring for 45,000+ families annually</h3>
+            <p className="mt-2 text-sm text-muted-foreground">Trusted doorstep RO service, installations & AMC across Hyderabad and nearby regions — with love.</p>
+          </div>
+          <div className="flex gap-3">
+            <img src="/purifier1.svg" alt="purifier" className="h-16 w-24 rounded-md object-cover shadow-sm" />
+            <img src="/purifier2.svg" alt="purifier" className="h-16 w-24 rounded-md object-cover shadow-sm" />
+            <img src="/purifier3.svg" alt="purifier" className="h-16 w-24 rounded-md object-cover shadow-sm" />
+          </div>
+        </div>
+      </div>
+
       <div className="container py-10 grid gap-8 md:grid-cols-4">
         <div>
           <h3 className="text-lg font-semibold">24x7 RO Service</h3>
