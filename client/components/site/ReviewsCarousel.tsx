@@ -80,7 +80,7 @@ export default function ReviewsCarousel({ reviews }: { reviews: Review[] }) {
                   <div className="text-sm text-muted-foreground">{r.location}</div>
                 </div>
               </div>
-              <p className="mt-4 text-sm text-muted-foreground flex-1">{r.text}</p>
+              <p className="mt-4 text-sm text-muted-foreground whitespace-normal break-words leading-relaxed">{r.text}</p>
               <div className="mt-4 flex items-center gap-1 text-amber-400">
                 {Array.from({ length: 5 }).map((_, i) => (
                   <svg
