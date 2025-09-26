@@ -158,9 +158,9 @@ const problems = [
 ];
 
 const why = [
-  { title: "Unmatched Professional Service", subtitle: "Specially trained technicians at affordable price", icon: <Wrench className="h-6 w-6" /> },
-  { title: "Transparent Charges", subtitle: "Approve before any part replacement", icon: <ShieldCheck className="h-6 w-6" /> },
-  { title: "Affordable AMCs", subtitle: "Save with regular and timely service", icon: <BadgePercent className="h-6 w-6" /> },
+  { title: "Unmatched Professional Service", subtitle: "Specially trained technicians at affordable price", icon: <img src="/service-1.svg" className="h-6 w-6" /> },
+  { title: "Transparent Charges", subtitle: "Approve before any part replacement", icon: <img src="/service-2.svg" className="h-6 w-6" /> },
+  { title: "Affordable AMCs", subtitle: "Save with regular and timely service", icon: <img src="/service-3.svg" className="h-6 w-6" /> },
   { title: "16+ Years Experience", subtitle: "Installed 47,000+ RO in Hyderabad", icon: <Cog className="h-6 w-6" /> },
 ];
 
