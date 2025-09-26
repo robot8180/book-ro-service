@@ -1,0 +1,103 @@
+import React, { useEffect, useRef, useState } from "react";
+
+type Review = {
+  name: string;
+  location: string;
+  avatar: string;
+  rating: number;
+  text: string;
+};
+
+export default function ReviewsCarousel({ reviews }: { reviews: Review[] }) {
+  const containerRef = useRef<HTMLDivElement | null>(null);
+  const [active, setActive] = useState(0);
+  const [isPaused, setIsPaused] = useState(false);
+  const [visible, setVisible] = useState(1);
+
+  useEffect(() => {
+    function updateVisible() {
+      const w = window.innerWidth;
+      if (w >= 1024) setVisible(3);
+      else if (w >= 640) setVisible(2);
+      else setVisible(1);
+    }
+    updateVisible();
+    window.addEventListener("resize", updateVisible);
+    return () => window.removeEventListener("resize", updateVisible);
+  }, []);
+
+  useEffect(() => {
+    if (!containerRef.current) return;
+    const el = containerRef.current;
+    const child = el.querySelector("[data-item]") as HTMLElement | null;
+    if (!child) return;
+    const itemWidth = child.getBoundingClientRect().width;
+    el.scrollTo({ left: itemWidth * active, behavior: "smooth" });
+  }, [active, visible, reviews]);
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      if (isPaused) return;
+      setActive((s) => (s + 1) % Math.max(reviews.length, 1));
+    }, 3500);
+    return () => clearInterval(interval);
+  }, [isPaused, reviews.length]);
+
+  return (
+    <div
+      className="mx-auto mt-8 max-w-6xl"
+      onMouseEnter={() => setIsPaused(true)}
+      onMouseLeave={() => setIsPaused(false)}
+    >
+      <div className="relative overflow-hidden">
+        <div
+          ref={containerRef}
+          className="flex gap-6 overflow-x-auto scroll-smooth scrollbar-hide px-2 py-2"
+          style={{ scrollBehavior: "smooth" }}
+        >
+          {reviews.map((r, idx) => (
+            <article
+              key={r.name + idx}
+              data-item
+              className="min-w-[280px] flex-shrink-0 sm:min-w-[320px] md:min-w-[380px] rounded-2xl bg-white p-6 shadow-sm ring-1 ring-border flex flex-col"
+              aria-label={`Review by ${r.name}`}
+            >
+              <div className="flex items-center gap-4">
+                <img src={r.avatar} alt={r.name} className="h-14 w-14 rounded-full object-cover" />
+                <div>
+                  <div className="font-semibold">{r.name}</div>
+                  <div className="text-sm text-muted-foreground">{r.location}</div>
+                </div>
+              </div>
+              <p className="mt-4 text-sm text-muted-foreground flex-1">{r.text}</p>
+              <div className="mt-4 flex items-center gap-1 text-amber-400">
+                {Array.from({ length: 5 }).map((_, i) => (
+                  <svg
+                    key={i}
+                    className={`h-4 w-4 ${i < r.rating ? "fill-current" : "opacity-30"}`}
+                    viewBox="0 0 20 20"
+                    xmlns="http://www.w3.org/2000/svg"
+                  >
+                    <path d="M10 15l-5.878 3.09 1.122-6.545L.488 6.91l6.562-.955L10 0l2.95 5.955 6.562.955-4.756 4.635 1.122 6.545z" />
+                  </svg>
+                ))}
+              </div>
+            </article>
+          ))}
+        </div>
+
+        {/* Dots */}
+        <div className="absolute left-1/2 top-full mt-4 flex -translate-x-1/2 items-center gap-2">
+          {reviews.map((_, i) => (
+            <button
+              key={i}
+              onClick={() => setActive(i)}
+              className={`h-2 w-8 rounded-full transition-all ${i === active ? "bg-primary" : "bg-muted/40"}`}
+              aria-label={`Go to review ${i + 1}`}
+            />
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}
