@@ -130,6 +130,35 @@ export default function Index() {
           </a>
         </div>
       </section>
+
+      {/* Reviews */}
+      <section className="container py-16 md:py-24">
+        <h2 className="text-center text-3xl font-extrabold tracking-tight md:text-4xl">What our customers say</h2>
+        <p className="mx-auto mt-4 max-w-2xl text-center text-muted-foreground">Real reviews from customers who booked our service.</p>
+        <div className="mx-auto mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3 max-w-6xl">
+          {reviews.map((r) => (
+            <div key={r.name} className="rounded-2xl bg-white p-6 shadow-sm ring-1 ring-border flex flex-col gap-4">
+              <div className="flex items-center gap-4">
+                <img src={r.avatar} alt={r.name} className="h-14 w-14 rounded-full object-cover" />
+                <div>
+                  <div className="font-semibold">{r.name}</div>
+                  <div className="text-sm text-muted-foreground">{r.location}</div>
+                </div>
+              </div>
+              <div className="text-sm text-muted-foreground">{r.text}</div>
+              <div className="mt-auto">
+                <div className="flex items-center gap-1 text-amber-400">
+                  {Array.from({ length: 5 }).map((_, i) => (
+                    <svg key={i} className={`h-4 w-4 ${i < r.rating ? "fill-current" : "opacity-30"}`} viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M10 15l-5.878 3.09 1.122-6.545L.488 6.91l6.562-.955L10 0l2.95 5.955 6.562.955-4.756 4.635 1.122 6.545z" />
+                    </svg>
+                  ))}
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
     </div>
   );
 }
