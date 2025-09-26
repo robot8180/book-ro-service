@@ -1,64 +1,63 @@
 export default function Footer() {
   return (
-    <footer className="border-t bg-white">
-      <div className="bg-primary/5 py-6">
-        <div className="container flex flex-col items-center justify-between gap-6 md:flex-row">
-          <div className="text-center md:text-left">
-            <h3 className="text-xl font-extrabold text-primary">Caring for 45,000+ families annually</h3>
-            <p className="mt-2 text-sm text-muted-foreground">Trusted doorstep RO service, installations & AMC across Hyderabad and nearby regions — with love.</p>
+    <footer className="bg-[#0f1724] text-white">
+      <div className="container py-12 grid gap-8 sm:grid-cols-2 md:grid-cols-5">
+        {/* About / Logo */}
+        <div className="md:col-span-2">
+          <div className="flex items-center gap-3">
+            <img src="/hero-illustration.svg" alt="QuickROFix logo" className="h-10 w-10 rounded-md bg-white/10 p-1 object-contain" />
+            <span className="text-2xl font-extrabold">QuickROFix</span>
           </div>
-          <div className="flex gap-3">
-            <img src="/purifier1.svg" alt="purifier" className="h-16 w-24 rounded-md object-cover shadow-sm" />
-            <img src="/purifier2.svg" alt="purifier" className="h-16 w-24 rounded-md object-cover shadow-sm" />
-            <img src="/purifier3.svg" alt="purifier" className="h-16 w-24 rounded-md object-cover shadow-sm" />
+          <p className="mt-4 text-sm text-white/80">
+            We are one of the leading RO service providers, delivering reliable doorstep repair, installation and AMC services with transparent pricing and specially trained technicians.
+          </p>
+          <p className="mt-4 text-sm">
+            <a href="https://bookroservice.com" target="_blank" rel="noreferrer" className="text-primary hover:underline">Visit our network site</a>
+          </p>
+        </div>
+
+        {/* Information */}
+        <div>
+          <h4 className="font-semibold">Information</h4>
+          <ul className="mt-3 space-y-2 text-sm text-white/80">
+            <li><a href="/" className="hover:underline">Home</a></li>
+            <li><a href="/about" className="hover:underline">About</a></li>
+            <li><a href="/services" className="hover:underline">Services</a></li>
+          </ul>
+        </div>
+
+        {/* More Link */}
+        <div>
+          <h4 className="font-semibold">More Link</h4>
+          <ul className="mt-3 space-y-2 text-sm text-white/80">
+            <li><a href="/contact" className="hover:underline">Contact Us</a></li>
+            <li><a href="#" className="hover:underline">Privacy Policy</a></li>
+            <li><a href="#" className="hover:underline">Terms &amp; Conditions</a></li>
+          </ul>
+        </div>
+
+        {/* Get in touch */}
+        <div>
+          <h4 className="font-semibold">Get In Touch</h4>
+          <div className="mt-3 text-sm text-white/80">
+            <div className="font-semibold">RO SERVICES</div>
+            <div>A1 Spaze IT Plaza, Madhapur</div>
+            <div>Hyderabad, Andhra Pradesh - 500081</div>
+            <div className="mt-3">Phone: <a className="text-primary hover:underline" href="tel:+911169314185">+91 11 6934 185</a></div>
+            <div>Email: <a className="text-primary hover:underline" href="mailto:info@bookroservice.com">info@bookroservice.com</a></div>
           </div>
         </div>
       </div>
 
-      <div className="container py-10 grid gap-8 md:grid-cols-4">
-        <div>
-          <h3 className="text-lg font-semibold">24x7 RO Service</h3>
-          <p className="mt-3 text-sm text-muted-foreground">
-            Business Relationship- UDYAM-UP-45-0014203
-          </p>
-          <p className="mt-2 text-sm text-muted-foreground">
-            Address: Vill Mangadpur, Post Myasur, Thana Sunnagri, Kasganj, Uttar Pradesh 207245
-          </p>
-        </div>
-        <div>
-          <h4 className="font-semibold">Contact</h4>
-          <ul className="mt-3 space-y-2 text-sm">
-            <li>
-              Phone: <a className="text-primary hover:underline" href="tel:+911169314185">+911169314185</a>
-            </li>
-            <li>
-              Email: <a className="text-primary hover:underline" href="mailto:info@bookroservice.com">info@bookroservice.com</a>
-            </li>
-            <li>
-              Website: <a className="text-primary hover:underline" href="https://24x7roservice.co.in" target="_blank" rel="noreferrer">24x7roservice.co.in</a>
-            </li>
-          </ul>
-        </div>
-        <div>
-          <h4 className="font-semibold">Quick Links</h4>
-          <ul className="mt-3 space-y-2 text-sm">
-            <li><a className="hover:underline" href="/about">About Us</a></li>
-            <li><a className="hover:underline" href="/services">Services</a></li>
-            <li><a className="hover:underline" href="/gallery">Gallery</a></li>
-            <li><a className="hover:underline" href="/contact">Contact</a></li>
-          </ul>
-        </div>
-        <div>
-          <h4 className="font-semibold">Gallery</h4>
-          <div className="mt-3 grid grid-cols-3 gap-2">
-            <img src="/gallery1.svg" alt="gallery 1" className="h-20 w-full rounded-lg object-cover shadow-sm" />
-            <img src="/gallery2.svg" alt="gallery 2" className="h-20 w-full rounded-lg object-cover shadow-sm" />
-            <img src="/gallery3.svg" alt="gallery 3" className="h-20 w-full rounded-lg object-cover shadow-sm" />
+      <div className="border-t border-white/10 py-6">
+        <div className="container flex flex-col items-center justify-between gap-4 md:flex-row">
+          <div className="text-sm text-white/70">© 2025 QuickROFix. All Rights Reserved. Designed & Maintained by QuickROFix Team</div>
+          <div className="flex items-center gap-3">
+            <a href="#" className="text-white/80 hover:text-white">Privacy Policy</a>
+            <span className="text-white/40">•</span>
+            <a href="#" className="text-white/80 hover:text-white">Terms</a>
           </div>
         </div>
-      </div>
-      <div className="border-t py-4 text-center text-xs text-muted-foreground">
-        © 2025 QuickROFix. All Rights Reserved. Designed & Maintained by QuickROFix Team
       </div>
     </footer>
   );
