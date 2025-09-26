@@ -32,7 +32,7 @@ export default function Footer() {
               Phone: <a className="text-primary hover:underline" href="tel:+911169314185">+911169314185</a>
             </li>
             <li>
-              Email: <a className="text-primary hover:underline" href="mailto:service@24x7aquaroservicecenter.com">service@24x7aquaroservicecenter.com</a>
+              Email: <a className="text-primary hover:underline" href="mailto:info@bookroservice.com">info@bookroservice.com</a>
             </li>
             <li>
               Website: <a className="text-primary hover:underline" href="https://24x7roservice.co.in" target="_blank" rel="noreferrer">24x7roservice.co.in</a>
