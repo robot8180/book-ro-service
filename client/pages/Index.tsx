@@ -198,3 +198,9 @@ const plans = [
   { name: "AMC Standard", price: "Rs. 2500", coverage: ["Includes Service", "Electrical Parts Covered", "Filter (Not Covered)", "Membrane (Not Covered)"] },
   { name: "AMC Comprehensive", price: "Rs. 6000", coverage: ["Includes Service", "Filter Covered", "Electrical Parts Covered", "Membrane Covered", "Faulty Parts Covered"] },
 ];
+
+const reviews = [
+  { name: "Suresh K.", location: "HITEC City, Hyderabad", avatar: "/avatar1.svg", rating: 5, text: "Quick and professional service. Technician fixed our RO in under 30 minutes. Highly recommend!" },
+  { name: "Neha R.", location: "Secunderabad", avatar: "/avatar2.svg", rating: 4, text: "Good pricing and transparent charges. The team replaced the filters quickly." },
+  { name: "Amit P.", location: "Madhapur", avatar: "/avatar3.svg", rating: 5, text: "Excellent AMC plans. Regular servicing solved our water taste issue." },
+];
