@@ -208,10 +208,41 @@
     .floating-cta .label { display: inline-flex; }
   }
 
+  /* Click badge */
+  .floating-cta .click-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 600;
+    color: white;
+    padding: 6px 8px;
+    border-radius: 9999px;
+    background: linear-gradient(90deg, hsl(var(--accent)) 0%, hsl(var(--primary)) 100%);
+    box-shadow: 0 6px 18px rgba(0,0,0,0.12);
+    margin-left: 6px;
+    transform-origin: center;
+    animation: badge-pulse 2.5s infinite;
+  }
+
+  @keyframes badge-pulse {
+    0% { transform: scale(1); opacity: 1 }
+    50% { transform: scale(1.06); opacity: 0.95 }
+    100% { transform: scale(1); opacity: 1 }
+  }
+
+  /* highlight when context menu active */
+  .floating-cta.highlight,
+  .floating-cta:active {
+    box-shadow: 0 8px 28px rgba(0,0,0,0.18), 0 0 0 6px rgba(255,167,0,0.12) inset;
+    transform: translateX(6px);
+  }
+
   /* small screens: slightly smaller and offset */
   @media (max-width: 420px) {
     .floating-cta { left: 0.5rem; }
     .floating-cta .bg { height: 48px; width: 48px; }
     .floating-cta .ring { height: 48px; width: 48px; left: 0.5rem; transform: translateY(-50%); }
+    .floating-cta .click-badge { display: none; }
   }
 }
