@@ -8,8 +8,8 @@ export default function SlidingCTA() {
       aria-label="Call Now +91 11 6934 185"
       role="button"
     >
-      <span className="ring" aria-hidden />
       <span className="bg flex items-center justify-center">
+        <span className="ring" aria-hidden />
         <Phone className="h-5 w-5 text-white" />
       </span>
       <span className="label">Call Now<br/><span className="text-xs font-medium">+91 11 6934 185</span></span>
