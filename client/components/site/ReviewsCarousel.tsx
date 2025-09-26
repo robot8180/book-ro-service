@@ -70,7 +70,7 @@ export default function ReviewsCarousel({ reviews }: { reviews: Review[] }) {
             <article
               key={r.name + idx}
               data-item
-              className="snap-start min-w-[280px] flex-shrink-0 sm:min-w-[320px] md:min-w-[380px] rounded-2xl bg-white p-6 shadow-sm ring-1 ring-border flex flex-col"
+              className="snap-start min-w-[280px] flex-shrink-0 sm:min-w-[320px] md:min-w-[380px] min-h-[160px] md:min-h-[200px] rounded-2xl bg-white p-6 shadow-sm ring-1 ring-border flex flex-col"
               aria-label={`Review by ${r.name}`}
             >
               <div className="flex items-center gap-4">
