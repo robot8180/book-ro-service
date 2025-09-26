@@ -58,7 +58,7 @@ export default function Footer() {
         </div>
       </div>
       <div className="border-t py-4 text-center text-xs text-muted-foreground">
-        ©2025 24x7 RO Service. All rights reserved.
+        © 2025 QuickROFix. All Rights Reserved. Designed & Maintained by QuickROFix Team
       </div>
     </footer>
   );
