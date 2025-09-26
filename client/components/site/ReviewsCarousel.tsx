@@ -37,7 +37,11 @@ export default function ReviewsCarousel({ reviews }: { reviews: Review[] }) {
     const containerWidth = el.clientWidth;
     const targetWidth = target.clientWidth;
     const targetCenter = target.offsetLeft + targetWidth / 2;
-    const scrollLeft = Math.max(0, targetCenter - containerWidth / 2);
+    let scrollLeft = Math.max(0, targetCenter - containerWidth / 2);
+
+    // Clamp to maximum scroll to prevent overscrolling which causes items to be cut off
+    const maxScroll = Math.max(0, el.scrollWidth - containerWidth);
+    if (scrollLeft > maxScroll) scrollLeft = maxScroll;
 
     el.scrollTo({ left: scrollLeft, behavior: "smooth" });
   }, [active, visible, reviews]);
