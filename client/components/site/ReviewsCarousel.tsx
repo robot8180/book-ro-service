@@ -60,7 +60,7 @@ export default function ReviewsCarousel({ reviews }: { reviews: Review[] }) {
         <div
           ref={containerRef}
           className="flex gap-6 overflow-x-auto scroll-smooth snap-x snap-mandatory px-6 py-4"
-          style={{ scrollBehavior: "smooth" }}
+          style={{ scrollBehavior: "smooth", paddingInline: 32 }}
         >
           {reviews.map((r, idx) => (
             <article
