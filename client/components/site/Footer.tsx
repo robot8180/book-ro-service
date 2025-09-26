@@ -1,7 +1,7 @@
 export default function Footer() {
   return (
     <footer className="border-t bg-white">
-      <div className="container py-10 grid gap-8 md:grid-cols-3">
+      <div className="container py-10 grid gap-8 md:grid-cols-4">
         <div>
           <h3 className="text-lg font-semibold">24x7 RO Service</h3>
           <p className="mt-3 text-sm text-muted-foreground">
@@ -33,6 +33,14 @@ export default function Footer() {
             <li><a className="hover:underline" href="/gallery">Gallery</a></li>
             <li><a className="hover:underline" href="/contact">Contact</a></li>
           </ul>
+        </div>
+        <div>
+          <h4 className="font-semibold">Gallery</h4>
+          <div className="mt-3 grid grid-cols-3 gap-2">
+            <img src="/gallery1.svg" alt="gallery 1" className="h-20 w-full rounded-lg object-cover shadow-sm" />
+            <img src="/gallery2.svg" alt="gallery 2" className="h-20 w-full rounded-lg object-cover shadow-sm" />
+            <img src="/gallery3.svg" alt="gallery 3" className="h-20 w-full rounded-lg object-cover shadow-sm" />
+          </div>
         </div>
       </div>
       <div className="border-t py-4 text-center text-xs text-muted-foreground">
