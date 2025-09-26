@@ -116,8 +116,9 @@
 
   .floating-cta {
     position: fixed;
-    right: 1rem;
-    bottom: 1rem;
+    left: 1rem;
+    top: 50%;
+    transform: translateY(-50%);
     z-index: 60;
     display: inline-flex;
     align-items: center;
@@ -153,8 +154,9 @@
   /* pulse ring */
   .floating-cta .ring {
     position: absolute;
-    right: 1rem;
-    bottom: 1rem;
+    left: 1rem;
+    top: 50%;
+    transform: translateY(-50%);
     height: 56px;
     width: 56px;
     border-radius: 9999px;
@@ -169,10 +171,10 @@
     .floating-cta .label { display: inline-flex; }
   }
 
-  /* small screens: slightly smaller */
+  /* small screens: slightly smaller and offset */
   @media (max-width: 420px) {
-    .floating-cta { right: 0.5rem; bottom: 0.5rem; }
+    .floating-cta { left: 0.5rem; }
     .floating-cta .bg { height: 48px; width: 48px; }
-    .floating-cta .ring { height: 48px; width: 48px; right: 0.5rem; bottom: 0.5rem; }
+    .floating-cta .ring { height: 48px; width: 48px; left: 0.5rem; transform: translateY(-50%); }
   }
 }
