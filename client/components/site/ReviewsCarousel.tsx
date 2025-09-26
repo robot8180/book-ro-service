@@ -32,7 +32,14 @@ export default function ReviewsCarousel({ reviews }: { reviews: Review[] }) {
     const items = Array.from(el.querySelectorAll("[data-item]")) as HTMLElement[];
     const target = items[active];
     if (!target) return;
-    el.scrollTo({ left: target.offsetLeft, behavior: "smooth" });
+
+    // Center the active item in the carousel to avoid it being cut off at edges
+    const containerWidth = el.clientWidth;
+    const targetWidth = target.clientWidth;
+    const targetCenter = target.offsetLeft + targetWidth / 2;
+    const scrollLeft = Math.max(0, targetCenter - containerWidth / 2);
+
+    el.scrollTo({ left: scrollLeft, behavior: "smooth" });
   }, [active, visible, reviews]);
 
   useEffect(() => {
