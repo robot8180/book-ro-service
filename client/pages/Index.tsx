@@ -136,12 +136,7 @@ export default function Index() {
         <h2 className="text-center text-3xl font-extrabold tracking-tight md:text-4xl">What our customers say</h2>
         <p className="mx-auto mt-4 max-w-2xl text-center text-muted-foreground">Real reviews from customers who booked our service.</p>
         <div className="mx-auto mt-8">
-          {/* Lazy load the carousel component to keep bundle small */}
-          {/* eslint-disable-next-line @typescript-eslint/no-var-requires */}
-          {(() => {
-            const ReviewsCarousel = require("@/components/site/ReviewsCarousel").default;
-            return <ReviewsCarousel reviews={reviews} />;
-          })()}
+          <ReviewsCarousel reviews={reviews} />
         </div>
       </section>
     </div>
