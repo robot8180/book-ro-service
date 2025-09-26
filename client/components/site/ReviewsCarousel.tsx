@@ -49,17 +49,17 @@ export default function ReviewsCarousel({ reviews }: { reviews: Review[] }) {
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
     >
-      <div className="relative overflow-hidden">
+      <div className="relative">
         <div
           ref={containerRef}
-          className="flex gap-6 overflow-x-auto scroll-smooth scrollbar-hide px-2 py-2"
+          className="flex gap-6 overflow-x-auto scroll-smooth snap-x snap-mandatory px-6 py-4"
           style={{ scrollBehavior: "smooth" }}
         >
           {reviews.map((r, idx) => (
             <article
               key={r.name + idx}
               data-item
-              className="min-w-[280px] flex-shrink-0 sm:min-w-[320px] md:min-w-[380px] rounded-2xl bg-white p-6 shadow-sm ring-1 ring-border flex flex-col"
+              className="snap-start min-w-[280px] flex-shrink-0 sm:min-w-[320px] md:min-w-[380px] rounded-2xl bg-white p-6 shadow-sm ring-1 ring-border flex flex-col"
               aria-label={`Review by ${r.name}`}
             >
               <div className="flex items-center gap-4">
