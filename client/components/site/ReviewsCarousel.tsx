@@ -66,35 +66,39 @@ export default function ReviewsCarousel({ reviews }: { reviews: Review[] }) {
           className="flex items-start gap-6 overflow-x-auto scroll-smooth snap-x snap-mandatory px-4 py-4"
           style={{ scrollBehavior: "smooth", paddingInline: 24, scrollPaddingInline: 24 }}
         >
-          {reviews.map((r, idx) => (
-            <article
-              key={r.name + idx}
-              data-item
-              className="snap-center min-w-[80%] sm:min-w-[60%] md:min-w-[380px] flex-shrink-0 min-h-[160px] md:min-h-[200px] rounded-2xl bg-white p-5 sm:p-6 shadow-sm ring-1 ring-border flex flex-col"
-              aria-label={`Review by ${r.name}`}
-            >
-              <div className="flex items-center gap-4">
-                <img src={r.avatar} alt={r.name} className="h-14 w-14 rounded-full object-cover" />
-                <div>
-                  <div className="font-semibold">{r.name}</div>
-                  <div className="text-sm text-muted-foreground">{r.location}</div>
+          {reviews.map((r, idx) => {
+            const itemStyle: React.CSSProperties | undefined = visible === 1 ? { minWidth: 'calc(100% - 48px)' } : undefined;
+            return (
+              <article
+                key={r.name + idx}
+                data-item
+                style={itemStyle}
+                className="snap-center sm:min-w-[60%] md:min-w-[380px] flex-shrink-0 min-h-[160px] md:min-h-[200px] rounded-2xl bg-white p-5 sm:p-6 shadow-sm ring-1 ring-border flex flex-col"
+                aria-label={`Review by ${r.name}`}
+              >
+                <div className="flex items-center gap-4">
+                  <img src={r.avatar} alt={r.name} className="h-14 w-14 rounded-full object-cover" />
+                  <div>
+                    <div className="font-semibold">{r.name}</div>
+                    <div className="text-sm text-muted-foreground">{r.location}</div>
+                  </div>
                 </div>
-              </div>
-              <p className="mt-4 text-sm text-muted-foreground whitespace-normal break-words leading-relaxed w-full max-w-full overflow-visible">{r.text}</p>
-              <div className="mt-4 flex items-center gap-1 text-amber-400">
-                {Array.from({ length: 5 }).map((_, i) => (
-                  <svg
-                    key={i}
-                    className={`h-4 w-4 ${i < r.rating ? "fill-current" : "opacity-30"}`}
-                    viewBox="0 0 20 20"
-                    xmlns="http://www.w3.org/2000/svg"
-                  >
-                    <path d="M10 15l-5.878 3.09 1.122-6.545L.488 6.91l6.562-.955L10 0l2.95 5.955 6.562.955-4.756 4.635 1.122 6.545z" />
-                  </svg>
-                ))}
-              </div>
-            </article>
-          ))}
+                <p className="mt-4 text-sm text-muted-foreground whitespace-normal break-words leading-relaxed w-full max-w-full overflow-visible">{r.text}</p>
+                <div className="mt-4 flex items-center gap-1 text-amber-400">
+                  {Array.from({ length: 5 }).map((_, i) => (
+                    <svg
+                      key={i}
+                      className={`h-4 w-4 ${i < r.rating ? "fill-current" : "opacity-30"}`}
+                      viewBox="0 0 20 20"
+                      xmlns="http://www.w3.org/2000/svg"
+                    >
+                      <path d="M10 15l-5.878 3.09 1.122-6.545L.488 6.91l6.562-.955L10 0l2.95 5.955 6.562.955-4.756 4.635 1.122 6.545z" />
+                    </svg>
+                  ))}
+                </div>
+              </article>
+            );
+          })}
         </div>
 
         {/* Dots */}
