@@ -64,7 +64,7 @@ export default function ReviewsCarousel({ reviews }: { reviews: Review[] }) {
         <div
           ref={containerRef}
           className="flex items-start gap-6 overflow-x-auto scroll-smooth snap-x snap-mandatory px-4 py-4"
-          style={{ scrollBehavior: "smooth", paddingInline: 24, scrollPaddingInline: 24 }}
+          style={{ scrollBehavior: "smooth", paddingInline: 32, scrollPaddingInline: 32 }}
         >
           {reviews.map((r, idx) => {
             // extra margin to avoid clipping on small viewports
