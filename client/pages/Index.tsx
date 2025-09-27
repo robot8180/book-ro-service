@@ -118,6 +118,31 @@ export default function Index() {
         {/* Promo carousel */}
         <PromoCarousel offers={promoOffers} />
 
+        {/* Live counters below promo */}
+        <div className="mx-auto mt-6 max-w-6xl">
+          <div className="rounded-2xl bg-white/5 backdrop-blur-md p-4 shadow-sm flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div className="flex items-center gap-4">
+              <div>
+                <div className="text-sm text-muted-foreground">ROs Installed</div>
+                <ContinuousCounter base={47000} label="Total Installed" />
+              </div>
+              <div className="hidden sm:block border-l h-8 w-px border-muted/30" />
+              <div>
+                <div className="text-sm text-muted-foreground">Total Services</div>
+                <LiveChangingNumber base={124500} label="Services Done" />
+              </div>
+              <div className="hidden sm:block border-l h-8 w-px border-muted/30" />
+              <div>
+                <div className="text-sm text-muted-foreground">Active AMCs</div>
+                <LiveChangingNumber base={8600} label="Active AMC" />
+              </div>
+            </div>
+            <div>
+              <a href="tel:+911169314185" className="inline-flex items-center gap-2 rounded-full bg-accent px-5 py-2 font-semibold text-white shadow hover:bg-accent/90">Talk to Sales</a>
+            </div>
+          </div>
+        </div>
+
         <div className="bg-primary/90 text-primary-foreground">
           <div className="container grid gap-6 py-4 md:grid-cols-3">
             <Feature icon={<BadgePercent />} title="Save More" subtitle="on AMC Package" />
