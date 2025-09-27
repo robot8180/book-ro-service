@@ -296,20 +296,34 @@ const why = [
 
 function StatCounter({ value, label }: { value: number; label: string }) {
   const [num, setNum] = useState(0);
+  const raf = React.useRef<number | null>(null);
+
   useEffect(() => {
-    let start = 0;
-    const duration = 1200;
-    const stepTime = Math.max(10, Math.floor(duration / value));
-    const timer = setInterval(() => {
-      start += Math.max(1, Math.floor(value / (duration / stepTime)));
-      if (start >= value) {
-        setNum(value);
-        clearInterval(timer);
+    const duration = 1400;
+    let startTime: number | null = null;
+
+    function easeOutCubic(t: number) {
+      return 1 - Math.pow(1 - t, 3);
+    }
+
+    function step(timestamp: number) {
+      if (startTime === null) startTime = timestamp;
+      const elapsed = timestamp - startTime;
+      const progress = Math.min(elapsed / duration, 1);
+      const eased = easeOutCubic(progress);
+      const current = Math.floor(eased * value);
+      setNum(current);
+      if (progress < 1) {
+        raf.current = requestAnimationFrame(step);
       } else {
-        setNum(start);
+        setNum(value);
       }
-    }, stepTime);
-    return () => clearInterval(timer);
+    }
+
+    raf.current = requestAnimationFrame(step);
+    return () => {
+      if (raf.current) cancelAnimationFrame(raf.current);
+    };
   }, [value]);
 
   return (
