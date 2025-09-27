@@ -1,3 +1,6 @@
+import { Link } from "react-router-dom";
+import { Droplets } from "lucide-react";
+
 export default function Footer() {
   return (
     <footer
@@ -11,8 +14,10 @@ export default function Footer() {
         {/* About / Logo */}
         <div className="md:col-span-2">
           <div className="flex items-center gap-3">
-            <img src="/hero-illustration.svg" alt="QuickROFix logo" className="h-10 w-10 rounded-md bg-white/10 p-1 object-contain" />
-            <span className="text-2xl font-extrabold text-primary">QuickROFix</span>
+            <Link to="/" className="flex items-center gap-2 font-extrabold text-xl md:text-2xl text-primary">
+              <Droplets className="h-6 w-6 text-accent" />
+              <span>RO Service</span>
+            </Link>
           </div>
           <p className="mt-4 text-sm" style={{ color: "hsl(var(--muted-foreground))" }}>
             We are one of the leading RO service providers, delivering reliable doorstep repair, installation and AMC services with transparent pricing and specially trained technicians.
