@@ -273,4 +273,40 @@
     transform: translateY(12px);
     animation: fadeInUp 600ms ease forwards;
   }
+
+  /* Slide down for promo */
+  @keyframes slideDown {
+    from { opacity: 0; transform: translateY(-8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .slide-down {
+    opacity: 0;
+    transform: translateY(-8px);
+    animation: slideDown 500ms cubic-bezier(.2,.9,.2,1) forwards;
+  }
+
+  /* subtle pulse for CTA dot */
+  @keyframes softPing {
+    0% { transform: scale(0.9); opacity: 1; }
+    80% { transform: scale(1.6); opacity: 0; }
+    100% { transform: scale(1.6); opacity: 0; }
+  }
+  .cta-dot {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    border-radius: 9999px;
+    background: hsl(var(--accent));
+    box-shadow: 0 6px 18px rgba(0,0,0,0.12);
+    position: relative;
+  }
+  .cta-dot::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 9999px;
+    animation: softPing 1.6s ease-out infinite;
+    background: hsl(var(--accent));
+    opacity: 0.28;
+  }
 }
