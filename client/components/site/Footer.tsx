@@ -4,6 +4,8 @@ export default function Footer() {
       style={{
         background: "linear-gradient(90deg, hsl(var(--sidebar-background)) 0%, hsl(var(--card)) 100%)",
         color: "hsl(var(--sidebar-foreground))",
+        paddingBottom: "calc(env(safe-area-inset-bottom, 0px) + 1rem)",
+        boxSizing: "border-box",
       }}
       className=""
     >
