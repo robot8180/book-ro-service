@@ -56,6 +56,16 @@ export default function Index() {
             </div>
           </div>
         </div>
+
+        {/* Promo ribbon */}
+        <div className="mx-auto mt-6 max-w-4xl text-center">
+          <div className="inline-flex items-center justify-center gap-3 rounded-full bg-gradient-to-r from-accent to-primary px-4 py-2 text-white shadow-lg animate-[pulse_2s_infinite]">
+            <span className="font-bold">Limited time offer:</span>
+            <span>Get up to <span className="font-extrabold">20% off</span> on Premium AMC — Call Now</span>
+            <a href="tel:+911169314185" className="ml-4 inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1 text-sm font-semibold text-white shadow hover:bg-white/20">Book/Call</a>
+          </div>
+        </div>
+
         <div className="bg-primary/90 text-primary-foreground">
           <div className="container grid gap-6 py-4 md:grid-cols-3">
             <Feature icon={<BadgePercent />} title="Save More" subtitle="on AMC Package" />
@@ -95,6 +105,13 @@ export default function Index() {
             Home Water Purifier Service Center stands out in Hyderabad for transparent pricing, trained technicians and
             quick doorstep service.
           </p>
+
+          {/* Animated stat */}
+          <div className="mx-auto mt-6 flex items-center justify-center gap-6">
+            <StatCounter value={47000} label="ROs Installed" />
+            <div className="text-sm text-muted-foreground">|</div>
+            <div className="text-sm text-muted-foreground">16+ Years Experience</div>
+          </div>
           <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {why.map((w) => (
               <div key={w.title} className="rounded-2xl bg-white p-6 shadow-sm ring-1 ring-border">
@@ -224,6 +241,32 @@ const why = [
   { title: "Affordable AMCs", subtitle: "Save with regular and timely service", icon: <Hammer className="h-6 w-6" /> },
   { title: "16+ Years Experience", subtitle: "Installed 47,000+ RO in Hyderabad", icon: <Cog className="h-6 w-6" /> },
 ];
+
+function StatCounter({ value, label }: { value: number; label: string }) {
+  const [num, setNum] = useState(0);
+  useEffect(() => {
+    let start = 0;
+    const duration = 1200;
+    const stepTime = Math.max(10, Math.floor(duration / value));
+    const timer = setInterval(() => {
+      start += Math.max(1, Math.floor(value / (duration / stepTime)));
+      if (start >= value) {
+        setNum(value);
+        clearInterval(timer);
+      } else {
+        setNum(start);
+      }
+    }, stepTime);
+    return () => clearInterval(timer);
+  }, [value]);
+
+  return (
+    <div className="text-center">
+      <div className="text-2xl font-extrabold text-primary">{num.toLocaleString()}+</div>
+      <div className="text-sm text-muted-foreground">{label}</div>
+    </div>
+  );
+}
 
 const plans = [
   { name: "AMC Plan 1", price: "Rs. 999", coverage: ["Includes Service", "Filter (Not Covered)", "Membrane (Not Covered)", "Electrical Parts (Not Covered)", "Faulty Parts (Not Covered)"] },
