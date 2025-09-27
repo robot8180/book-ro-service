@@ -57,12 +57,20 @@ export default function Index() {
           </div>
         </div>
 
-        {/* Promo ribbon */}
-        <div className="mx-auto mt-6 max-w-4xl text-center">
-          <div className="inline-flex items-center justify-center gap-3 rounded-full bg-gradient-to-r from-accent to-primary px-4 py-2 text-white shadow-lg animate-[pulse_2s_infinite]">
-            <span className="font-bold">Limited time offer:</span>
-            <span>Get up to <span className="font-extrabold">20% off</span> on Premium AMC — Call Now</span>
-            <a href="tel:+911169314185" className="ml-4 inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1 text-sm font-semibold text-white shadow hover:bg-white/20">Book/Call</a>
+        {/* Promo card */}
+        <div className="mx-auto mt-6 max-w-4xl">
+          <div className="slide-down rounded-2xl bg-gradient-to-r from-primary/10 to-accent/10 p-4 shadow-md flex items-center justify-between gap-4">
+            <div className="flex items-center gap-3">
+              <BadgePercent className="h-6 w-6 text-accent" />
+              <div>
+                <div className="text-sm font-semibold">Limited time offer</div>
+                <div className="text-xs text-muted-foreground">Get up to <span className="font-extrabold text-primary">20% off</span> on Premium AMC</div>
+              </div>
+            </div>
+            <div className="flex items-center gap-3">
+              <a href="tel:+911169314185" className="inline-flex items-center gap-2 rounded-full bg-primary px-5 py-2 text-sm font-semibold text-primary-foreground shadow hover:bg-primary/90 transition">Book/Call</a>
+              <span className="cta-dot" aria-hidden />
+            </div>
           </div>
         </div>
 
