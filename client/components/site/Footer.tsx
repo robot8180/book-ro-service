@@ -41,7 +41,7 @@ export default function Footer() {
         <div>
           <h4 className="font-semibold text-primary">More Link</h4>
           <ul className="mt-3 space-y-2 text-sm text-foreground/70">
-            <li><a href="/contact" className="hover:underline">Contact Us</a></li>
+            <li><Link to="/contact" className="hover:underline">Contact Us</Link></li>
             <li><a href="#" className="hover:underline">Privacy Policy</a></li>
             <li><a href="#" className="hover:underline">Terms &amp; Conditions</a></li>
           </ul>
