@@ -52,8 +52,8 @@ export default function BookingPrompt() {
   return (
     <>
       {/* Sticky booking banner */}
-      <div style={{ position: 'fixed', left: 0, right: 0, bottom: 'calc(env(safe-area-inset-bottom) + 0.75rem)', zIndex: 9999, display: 'flex', justifyContent: 'center', paddingLeft: 'max(0.75rem, env(safe-area-inset-left))', paddingRight: 'max(0.75rem, env(safe-area-inset-right))', pointerEvents: 'auto' }}>
-        <div className="max-w-[1100px] w-full rounded-xl bg-gradient-to-r from-accent to-primary p-4 shadow-xl ring-1 ring-border text-white md:px-6 md:py-4 flex items-center justify-between gap-4 overflow-visible" style={{ paddingBottom: 'calc(1rem + env(safe-area-inset-bottom))' }}>
+      <div style={{ position: 'fixed', left: '8px', right: '8px', bottom: 'calc(env(safe-area-inset-bottom, 0px) + 12px)', zIndex: 99999, display: 'flex', justifyContent: 'center', pointerEvents: 'auto' }}>
+        <div className="w-full max-w-[1100px] rounded-lg sm:rounded-xl bg-gradient-to-r from-accent to-primary p-3 sm:p-4 shadow-xl ring-1 ring-border text-white flex items-center justify-between gap-3 sm:gap-4 overflow-visible" style={{ paddingBottom: 'calc(0.75rem + env(safe-area-inset-bottom, 0px))' }}>
           <div className="flex items-center gap-4">
             <div className="rounded-full bg-white/10 p-3">
               <svg width="28" height="28" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
