@@ -51,39 +51,26 @@ export default function BookingPrompt() {
 
   return (
     <>
-      {/* Sticky booking banner for md+ */}
-      <div className="hidden md:flex fixed inset-x-0 bottom-4 justify-center z-50 pointer-events-auto px-4">
-        <div className="w-full max-w-[1100px] rounded-xl bg-gradient-to-r from-accent to-primary p-4 shadow-xl ring-1 ring-border text-white flex items-center justify-between gap-4" style={{ paddingBottom: 'env(safe-area-inset-bottom, 12px)' }}>
-          <div className="flex items-center gap-4">
-            <div className="rounded-full bg-white/10 p-3">
-              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+      {/* Sticky booking banner (visible on all sizes) */}
+      <div style={{ position: 'fixed', left: '8px', right: '8px', bottom: 'calc(env(safe-area-inset-bottom, 12px) + 8px)', zIndex: 99999, display: 'flex', justifyContent: 'center', pointerEvents: 'auto' }}>
+        <div className="w-full max-w-[1100px] rounded-lg bg-gradient-to-r from-accent to-primary p-3 shadow-xl ring-1 ring-border text-white flex items-center justify-between gap-3 overflow-visible" style={{ paddingBottom: 'calc(0.75rem + env(safe-area-inset-bottom, 0px))' }}>
+          <div className="flex items-center gap-3">
+            <div className="rounded-full bg-white/10 p-2 sm:p-3">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                 <path d="M22 16.92V21a1 1 0 0 1-1.11 1 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2 3.11 1 1 0 0 1 3 2h4.09a1 1 0 0 1 1 .75c.12.56.37 1.46.8 2.6a1 1 0 0 1-.24 1L7.91 8.91a16 16 0 0 0 6 6l1.56-1.56a1 1 0 0 1 1-.24c1.13.43 2.03.68 2.59.8a1 1 0 0 1 .75 1V21z" fill="currentColor"/>
               </svg>
             </div>
-            <div>
-              <div className="text-sm font-semibold">Limited slots — Book a call now</div>
-              <div className="text-xs opacity-90">AMC plans from <span className="font-bold">Rs. 999</span>. <span className="ml-2 inline-block bg-white/20 px-2 py-0.5 rounded text-xs">Only {slots} slots left</span></div>
+            <div className="min-w-0">
+              <div className="text-sm font-semibold truncate">Limited slots — Book a call now</div>
+              <div className="text-xs opacity-90 truncate">AMC plans from <span className="font-bold">Rs. 999</span>. <span className="ml-2 inline-block bg-white/20 px-2 py-0.5 rounded text-xs">Only {slots} slots left</span></div>
             </div>
           </div>
 
-          <div className="flex items-center gap-3">
-            <a href="tel:+911169314185" className="rounded-full bg-white/90 px-4 py-2 text-sm font-semibold text-accent shadow hover:scale-105 transform transition">Call Now</a>
-            <button onClick={openModal} className="rounded-full border border-white/30 bg-white/10 px-4 py-2 text-sm font-semibold hover:bg-white/20 transition">Book a Call</button>
+          <div className="flex items-center gap-2 sm:gap-3">
+            <a href="tel:+911169314185" className="rounded-full bg-white/90 px-3 py-2 text-sm font-semibold text-accent shadow hover:scale-105 transform transition">Call</a>
+            <button onClick={openModal} className="rounded-full border border-white/30 bg-white/10 px-3 py-2 text-sm font-semibold hover:bg-white/20 transition">Book</button>
           </div>
         </div>
-      </div>
-
-      {/* Mobile floating button */}
-      <div className="md:hidden fixed right-4 bottom-[calc(env(safe-area-inset-bottom,12px)+12px)] z-50 flex flex-col items-end gap-3 pointer-events-auto">
-        <div className="flex items-center gap-3">
-          <a href="tel:+911169314185" className="inline-flex items-center gap-2 rounded-full bg-accent px-3 py-3 text-sm font-semibold text-white shadow-lg">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" className="-ml-0.5">
-              <path d="M22 16.92V21a1 1 0 0 1-1.11 1 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2 3.11 1 1 0 0 1 3 2h4.09a1 1 0 0 1 1 .75c.12.56.37 1.46.8 2.6a1 1 0 0 1-.24 1L7.91 8.91a16 16 0 0 0 6 6l1.56-1.56a1 1 0 0 1 1-.24c1.13.43 2.03.68 2.59.8a1 1 0 0 1 .75 1V21z" fill="currentColor"/>
-            </svg>
-          </a>
-          <button onClick={openModal} className="rounded-full bg-white/90 px-3 py-2 text-sm font-semibold text-accent shadow-lg">Book</button>
-        </div>
-        <div className="w-[140px] rounded-md bg-gradient-to-r from-accent to-primary text-white px-3 py-2 text-xs text-center shadow">Only {slots} slots left • AMC from Rs. 999</div>
       </div>
 
       {/* Modal */}
