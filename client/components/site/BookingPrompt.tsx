@@ -52,7 +52,7 @@ export default function BookingPrompt() {
   return (
     <>
       {/* Sticky booking banner */}
-      <div className="fixed bottom-4 left-0 right-0 z-50 flex justify-center px-4">
+      <div className="fixed left-0 right-0 z-60 flex justify-center px-4" style={{ bottom: 'calc(env(safe-area-inset-bottom) + 0.75rem)' }}>
         <div className="max-w-[1100px] w-full rounded-xl bg-gradient-to-r from-accent to-primary p-4 shadow-xl ring-1 ring-border text-white md:px-6 md:py-4 flex items-center justify-between gap-4" style={{ paddingBottom: 'calc(1rem + env(safe-area-inset-bottom))' }}>
           <div className="flex items-center gap-4">
             <div className="rounded-full bg-white/10 p-3">
