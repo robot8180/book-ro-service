@@ -59,9 +59,9 @@ export default function Footer() {
         <div className="container flex flex-col items-center justify-between gap-4 md:flex-row">
           <div className="text-sm" style={{ color: "hsl(var(--muted-foreground))" }}>© 2025 QuickROFix. All Rights Reserved. Designed & Maintained by QuickROFix Team</div>
           <div className="flex items-center gap-3">
-            <a href="#" className="hover:text-current" style={{ color: "hsl(var(--muted-foreground))" }}>Privacy Policy</a>
-            <span style={{ color: "hsl(var(--muted-foreground))" }}>•</span>
-            <a href="#" className="hover:text-current" style={{ color: "hsl(var(--muted-foreground))" }}>Terms</a>
+            <a href="#" className="hover:text-accent text-white/80">Privacy Policy</a>
+            <span className="text-white/40">•</span>
+            <a href="#" className="hover:text-accent text-white/80">Terms</a>
           </div>
         </div>
       </div>
