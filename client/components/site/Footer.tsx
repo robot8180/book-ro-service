@@ -2,12 +2,10 @@ export default function Footer() {
   return (
     <footer
       style={{
-        background: "linear-gradient(90deg, hsl(var(--primary)) 0%, hsl(var(--accent)) 100%)",
-        color: "hsl(var(--primary-foreground))",
         paddingBottom: "calc(env(safe-area-inset-bottom, 0px) + 1rem)",
         boxSizing: "border-box",
       }}
-      className=""
+      className="bg-[#0f1724] text-white"
     >
       <div className="container py-12 grid gap-8 sm:grid-cols-2 md:grid-cols-5">
         {/* About / Logo */}
