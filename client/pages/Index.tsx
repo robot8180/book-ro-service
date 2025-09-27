@@ -157,8 +157,12 @@ export default function Index() {
               </ul>
 
               <div className="mt-6 flex items-center justify-between">
-                <a href="tel:+911169314185" className="rounded-full bg-primary px-6 py-2 font-semibold text-primary-foreground shadow hover:bg-primary/90">Book Now</a>
-                {pl.popular && <div className="text-sm text-muted-foreground">Save up to 20% with this plan</div>}
+                <a href="tel:+911169314185" className="rounded-full bg-primary px-6 py-2 font-semibold text-primary-foreground shadow hover:bg-primary/90 transform transition-all duration-300 hover:scale-105 animate-pulse hover:animate-none motion-reduce:animate-none">Book Now</a>
+                {pl.popular && (
+                  <div className="text-sm font-semibold text-accent bg-accent/10 px-3 py-1 rounded-md animate-pulse motion-reduce:animate-none">
+                    Save up to 20% with this plan
+                  </div>
+                )}
               </div>
             </div>
           ))}
