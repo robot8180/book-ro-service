@@ -31,9 +31,9 @@ export default function Footer() {
         <div>
           <h4 className="font-semibold text-primary">Information</h4>
           <ul className="mt-3 space-y-2 text-sm text-foreground/70">
-            <li><a href="/" className="hover:underline text-primary">Home</a></li>
-            <li><a href="/about" className="hover:underline">About</a></li>
-            <li><a href="/services" className="hover:underline">Services</a></li>
+            <li><Link to="/" className="hover:underline text-primary">Home</Link></li>
+            <li><Link to="/about" className="hover:underline">About</Link></li>
+            <li><Link to="/services" className="hover:underline">Services</Link></li>
           </ul>
         </div>
 
