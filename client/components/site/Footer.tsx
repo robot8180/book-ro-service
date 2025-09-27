@@ -44,13 +44,13 @@ export default function Footer() {
 
         {/* Get in touch */}
         <div>
-          <h4 className="font-semibold" style={{ color: "hsl(var(--foreground))" }}>Get In Touch</h4>
-          <div className="mt-3 text-sm" style={{ color: "hsl(var(--muted-foreground))" }}>
+          <h4 className="font-semibold text-primary">Get In Touch</h4>
+          <div className="mt-3 text-sm text-white/80">
             <div className="font-semibold">RO SERVICES</div>
             <div>A1 Spaze IT Plaza, Madhapur</div>
             <div>Hyderabad, Andhra Pradesh - 500081</div>
-            <div className="mt-3">Phone: <a className="text-primary hover:underline" href="tel:+911169314185">+91 11 6934 185</a></div>
-            <div>Email: <a className="text-primary hover:underline" href="mailto:info@bookroservice.com">info@bookroservice.com</a></div>
+            <div className="mt-3">Phone: <a className="text-accent hover:underline" href="tel:+911169314185">+91 11 6934 185</a></div>
+            <div>Email: <a className="text-accent hover:underline" href="mailto:info@bookroservice.com">info@bookroservice.com</a></div>
           </div>
         </div>
       </div>
