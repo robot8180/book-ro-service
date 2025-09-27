@@ -62,7 +62,7 @@ export default function Footer() {
 
       <div style={{ borderTop: "1px solid rgba(15,23,36,0.06)" }} className="py-6">
         <div className="container flex flex-col items-center justify-between gap-4 md:flex-row">
-          <div className="text-sm text-foreground/70">© 2025 RO Service. All Rights Reserved. Designed & Maintained by RO Service Team</div>
+          <div className="text-sm text-foreground/70">© 2025 QuickROFix. All Rights Reserved Designed & Maintained by QuickROFix Team</div>
           <div className="flex items-center gap-3">
             <a href="#" className="hover:text-accent text-foreground/70">Privacy Policy</a>
             <span className="text-foreground/40">•</span>
