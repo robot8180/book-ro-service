@@ -28,7 +28,7 @@ function PromoCarousel({ offers }: { offers: { title: string; subtitle: string; 
   }, [offers.length, paused]);
 
   return (
-    <div className="mx-auto mt-6 max-w-4xl">
+    <div className="mx-auto mt-2 max-w-4xl">
       <div className="relative overflow-hidden rounded-2xl">
         <div
           className="flex transition-transform duration-700"
