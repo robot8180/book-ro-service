@@ -125,13 +125,13 @@ export default function Index() {
           <div className="rounded-2xl bg-white/5 backdrop-blur-md p-4 shadow-sm flex flex-col sm:flex-row items-center justify-between gap-4">
             <div className="flex items-center gap-4">
               <div>
-                <div className="text-sm text-muted-foreground">ROs Installed</div>
-                <ContinuousCounter base={47000} label="Total Installed" />
+                <div className="text-sm text-muted-foreground">Total Services</div>
+                <LiveChangingNumber base={124500} label="Services Done" />
               </div>
               <div className="hidden sm:block border-l h-8 w-px border-muted/30" />
               <div>
-                <div className="text-sm text-muted-foreground">Total Services</div>
-                <LiveChangingNumber base={124500} label="Services Done" />
+                <div className="text-sm text-muted-foreground">ROs Installed</div>
+                <ContinuousCounter base={47000} label="Total Installed" />
               </div>
               <div className="hidden sm:block border-l h-8 w-px border-muted/30" />
               <div>
