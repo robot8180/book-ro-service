@@ -9,7 +9,7 @@ const Bullet = ({ children }: { children: React.ReactNode }) => (
   </li>
 );
 
-const planButtonClass = "inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3 font-semibold text-primary-foreground shadow hover:bg-primary/90 transform transition-all duration-300 hover:scale-105 animate-pulse hover:animate-none motion-reduce:animate-none";
+const planButtonClass = "inline-flex items-center justify-center gap-2 rounded-full bg-primary px-6 py-3 min-w-[120px] font-semibold text-primary-foreground shadow hover:bg-primary/90 transform transition-all duration-300 hover:scale-105 animate-pulse hover:animate-none motion-reduce:animate-none";
 
 const promoOffers = [
   { title: 'Limited time: Premium AMC', subtitle: 'Get up to 20% off on Premium AMC', cta: 'Book/Call', href: 'tel:+911169314185' },
