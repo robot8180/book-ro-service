@@ -12,7 +12,7 @@ export default function Footer() {
         <div className="md:col-span-2">
           <div className="flex items-center gap-3">
             <img src="/hero-illustration.svg" alt="QuickROFix logo" className="h-10 w-10 rounded-md bg-white/10 p-1 object-contain" />
-            <span className="text-2xl font-extrabold" style={{ color: "hsl(var(--foreground))" }}>QuickROFix</span>
+            <span className="text-2xl font-extrabold text-primary">QuickROFix</span>
           </div>
           <p className="mt-4 text-sm" style={{ color: "hsl(var(--muted-foreground))" }}>
             We are one of the leading RO service providers, delivering reliable doorstep repair, installation and AMC services with transparent pricing and specially trained technicians.
