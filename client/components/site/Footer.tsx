@@ -2,8 +2,8 @@ export default function Footer() {
   return (
     <footer
       style={{
-        background: "linear-gradient(90deg, hsl(var(--sidebar-background)) 0%, hsl(var(--card)) 100%)",
-        color: "hsl(var(--sidebar-foreground))",
+        background: "linear-gradient(90deg, hsl(var(--primary)) 0%, hsl(var(--accent)) 100%)",
+        color: "hsl(var(--primary-foreground))",
         paddingBottom: "calc(env(safe-area-inset-bottom, 0px) + 1rem)",
         boxSizing: "border-box",
       }}
