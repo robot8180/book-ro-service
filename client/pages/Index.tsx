@@ -184,4 +184,5 @@ const reviews = [
   { name: "Suresh K.", location: "HITEC City, Hyderabad", avatar: "/avatar1.svg", rating: 5, text: "Quick and professional service. Technician fixed our RO in under 30 minutes. Highly recommend!" },
   { name: "Neha R.", location: "Secunderabad", avatar: "/avatar2.svg", rating: 4, text: "Good pricing and transparent charges. The team replaced the filters quickly." },
   { name: "Amit P.", location: "Madhapur", avatar: "/avatar3.svg", rating: 5, text: "Excellent AMC plans. Regular servicing solved our water taste issue." },
+  { name: "Priya S.", location: "Banjara Hills", avatar: "/avatar1.svg", rating: 5, text: "Very professional and punctual team. They explained the issue clearly and left the place clean. Highly satisfied with the service." },
 ];
