@@ -141,9 +141,19 @@ export default function Index() {
                 <div className={`text-2xl font-extrabold ${pl.popular ? 'text-accent animate-pulse' : 'text-accent'}`}>{pl.price}</div>
               </div>
               <ul className="mt-4 space-y-2 text-sm">
-                {pl.coverage.map((c) => (
-                  <li key={c} className="flex items-start gap-2"><CheckCircle2 className="mt-0.5 h-4 w-4 text-green-600" /> {c}</li>
-                ))}
+                {pl.coverage.map((c) => {
+                  const notCovered = /not covered/i.test(c);
+                  return (
+                    <li key={c} className="flex items-start gap-2">
+                      {notCovered ? (
+                        <XCircle className="mt-0.5 h-4 w-4 text-red-500" />
+                      ) : (
+                        <CheckCircle2 className="mt-0.5 h-4 w-4 text-green-600" />
+                      )}
+                      <span className={notCovered ? 'opacity-70' : ''}>{c}</span>
+                    </li>
+                  );
+                })}
               </ul>
 
               <div className="mt-6 flex items-center justify-between">
