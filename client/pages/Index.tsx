@@ -128,7 +128,12 @@ export default function Index() {
           {plans.map((pl) => (
             <div key={pl.name} className={`relative rounded-2xl bg-white p-6 shadow-sm ring-1 ring-border transform transition-all duration-300 hover:scale-105 hover:shadow-lg hover:ring-2 ${pl.popular ? 'border-primary' : ''}`}>
               {pl.popular && (
-                <div className="absolute -left-3 -top-3 rotate-12 rounded-md bg-primary px-3 py-1 text-xs font-bold text-primary-foreground shadow-lg">Most Popular</div>
+                <div className="absolute -left-3 -top-3 rotate-12 rounded-md bg-primary px-3 py-1 text-xs font-bold text-primary-foreground shadow-lg animate-bounce motion-reduce:animate-none">
+                  <span className="inline-flex items-center gap-1">
+                    <span className="hidden sm:inline">🔥</span>
+                    Most Popular
+                  </span>
+                </div>
               )}
 
               <div className="flex items-baseline justify-between">
@@ -200,11 +205,11 @@ const why = [
 
 const plans = [
   { name: "AMC Plan 1", price: "Rs. 999", coverage: ["Includes Service", "Filter (Not Covered)", "Membrane (Not Covered)", "Electrical Parts (Not Covered)", "Faulty Parts (Not Covered)"] },
-  { name: "AMC Plan 2", price: "Rs. 2500", coverage: ["Includes Service", "Electrical Parts Covered", "Filter (Not Covered)", "Membrane (Not Covered)", "Faulty Parts (Not Covered)"], popular: true },
+  { name: "AMC Plan 2", price: "Rs. 2500", coverage: ["Includes Service", "Electrical Parts Covered", "Filter (Not Covered)", "Membrane (Not Covered)", "Faulty Parts (Not Covered)"] },
   { name: "AMC Plan 3", price: "Rs. 2450", coverage: ["Includes Service", "Filter Covered", "Electrical Parts (Not Covered)", "Membrane (Not Covered)", "Faulty Parts (Not Covered)"] },
   { name: "AMC Plan 4", price: "Rs. 4000", coverage: ["Includes Service", "Filter Covered", "Membrane Covered", "Electrical Parts (Not Covered)", "Faulty Parts (Not Covered)"] },
   { name: "AMC Plan 5", price: "Rs. 5000", coverage: ["Includes Service", "Electrical Parts Covered", "Filter Covered", "Membrane Covered", "Faulty Parts (Not Covered)"] },
-  { name: "AMC Plan 6", price: "Rs. 6000", coverage: ["Includes Service", "Filter Covered", "Electrical Parts Covered", "Membrane Covered", "Faulty Parts Covered"] },
+  { name: "AMC Plan 6", price: "Rs. 6000", coverage: ["Includes Service", "Filter Covered", "Electrical Parts Covered", "Membrane Covered", "Faulty Parts Covered"], popular: true },
 ];
 
 const reviews = [
