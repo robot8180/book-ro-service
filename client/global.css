@@ -309,4 +309,17 @@
     background: hsl(var(--accent));
     opacity: 0.28;
   }
+
+  .ticker-number {
+    display: inline-block;
+    transform-origin: center;
+    transition: transform 220ms ease, color 220ms ease;
+  }
+  .ticker-number:where(:is) {
+    /* no-op to satisfy formatting */
+  }
+  .ticker-number.animate {
+    transform: scale(1.06);
+    color: hsl(var(--accent));
+  }
 }
