@@ -108,7 +108,10 @@ export default function Index() {
             </div>
           </div>
           <div className="relative">
-            <img src="/hero-illustration.svg" alt="RO Service illustration" className="w-full rounded-2xl object-cover ring-1 ring-border" />
+            {/* Decorative placeholder removed the original illustrative SVG to avoid blank visual on mobile */}
+            <div className="w-full rounded-2xl bg-gradient-to-r from-primary/6 to-accent/6 h-64 md:h-auto flex items-center justify-center">
+              <div className="h-40 w-60 rounded-md bg-white/60" aria-hidden />
+            </div>
             <div className="pointer-events-none absolute -right-2 -top-3 hidden select-none md:block">
               <span className="rotate-12 text-2xl font-bold text-sky-600">Stay Healthy</span>
             </div>
