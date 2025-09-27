@@ -1,4 +1,5 @@
 import { CheckCircle2, Droplet, Wrench, ShieldCheck, BadgePercent, WrenchIcon, Hammer, Cog, Phone, XCircle } from "lucide-react";
+import React, { useEffect, useState } from "react";
 import ReviewsCarousel from "@/components/site/ReviewsCarousel";
 
 const Bullet = ({ children }: { children: React.ReactNode }) => (
