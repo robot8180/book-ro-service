@@ -109,7 +109,7 @@ export default function Index() {
           </div>
           <div className="relative">
             <div className="w-full rounded-2xl overflow-hidden bg-gradient-to-r from-primary/6 to-accent/6">
-              <img src="/purifier1.svg" alt="Water purifier" className="w-full h-44 md:h-72 lg:h-96 object-contain" />
+              <img src="https://cdn.builder.io/api/v1/image/assets%2F149006f4100f464682006e677a9bbb4c%2Fe10cd6a67a52405ba85b0c3a7fa6135c?format=webp&width=800" alt="Water purifier" className="w-full h-44 md:h-72 lg:h-96 object-contain" />
             </div>
             <div className="pointer-events-none absolute -right-2 -top-3 hidden select-none md:block">
               <span className="rotate-12 text-2xl font-bold text-sky-600">Stay Healthy</span>
