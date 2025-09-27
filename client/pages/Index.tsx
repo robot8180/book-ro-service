@@ -175,9 +175,12 @@ const why = [
 ];
 
 const plans = [
-  { name: "AMC Basic", price: "Rs. 999", coverage: ["Includes Service", "Filter (Not Covered)", "Membrane (Not Covered)", "Electrical Parts (Not Covered)"] },
-  { name: "AMC Standard", price: "Rs. 2500", coverage: ["Includes Service", "Electrical Parts Covered", "Filter (Not Covered)", "Membrane (Not Covered)"] },
-  { name: "AMC Comprehensive", price: "Rs. 6000", coverage: ["Includes Service", "Filter Covered", "Electrical Parts Covered", "Membrane Covered", "Faulty Parts Covered"] },
+  { name: "AMC Plan 1", price: "Rs. 999", coverage: ["Includes Service", "Filter (Not Covered)", "Membrane (Not Covered)", "Electrical Parts (Not Covered)", "Faulty Parts (Not Covered)"] },
+  { name: "AMC Plan 2", price: "Rs. 2500", coverage: ["Includes Service", "Electrical Parts Covered", "Filter (Not Covered)", "Membrane (Not Covered)", "Faulty Parts (Not Covered)"] },
+  { name: "AMC Plan 3", price: "Rs. 2450", coverage: ["Includes Service", "Filter Covered", "Electrical Parts (Not Covered)", "Membrane (Not Covered)", "Faulty Parts (Not Covered)"] },
+  { name: "AMC Plan 4", price: "Rs. 4000", coverage: ["Includes Service", "Filter Covered", "Membrane Covered", "Electrical Parts (Not Covered)", "Faulty Parts (Not Covered)"] },
+  { name: "AMC Plan 5", price: "Rs. 5000", coverage: ["Includes Service", "Electrical Parts Covered", "Filter Covered", "Membrane Covered", "Faulty Parts (Not Covered)"] },
+  { name: "AMC Plan 6", price: "Rs. 6000", coverage: ["Includes Service", "Filter Covered", "Electrical Parts Covered", "Membrane Covered", "Faulty Parts Covered"] },
 ];
 
 const reviews = [
