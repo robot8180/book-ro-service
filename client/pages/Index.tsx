@@ -297,9 +297,31 @@ const why = [
 function StatCounter({ value, label }: { value: number; label: string }) {
   const [num, setNum] = useState(0);
   const raf = React.useRef<number | null>(null);
+  const containerRef = React.useRef<HTMLDivElement | null>(null);
+  const [started, setStarted] = useState(false);
 
   useEffect(() => {
-    const duration = 1400;
+    if (started) return;
+    const el = containerRef.current;
+    if (!el) return;
+    const obs = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting && entry.intersectionRatio >= 0.2) {
+            setStarted(true);
+            obs.disconnect();
+          }
+        });
+      },
+      { threshold: [0.2] }
+    );
+    obs.observe(el);
+    return () => obs.disconnect();
+  }, [started]);
+
+  useEffect(() => {
+    if (!started) return;
+    const duration = 2400;
     let startTime: number | null = null;
 
     function easeOutCubic(t: number) {
@@ -324,10 +346,10 @@ function StatCounter({ value, label }: { value: number; label: string }) {
     return () => {
       if (raf.current) cancelAnimationFrame(raf.current);
     };
-  }, [value]);
+  }, [started, value]);
 
   return (
-    <div className="text-center">
+    <div className="text-center" ref={containerRef}>
       <div className="text-2xl font-extrabold text-primary">{num.toLocaleString()}+</div>
       <div className="text-sm text-muted-foreground">{label}</div>
     </div>
