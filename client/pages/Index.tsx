@@ -385,16 +385,24 @@ function StatCounter({ value, label }: { value: number; label: string }) {
 
 function LiveChangingNumber({ base, label }: { base: number; label?: string }) {
   const [display, setDisplay] = useState(base);
+  const [bump, setBump] = useState(false);
+
   useEffect(() => {
     let mounted = true;
     function tick() {
       if (!mounted) return;
-      // vary within +-2% range
-      const variance = Math.max(1, Math.floor(base * 0.02));
-      const change = Math.floor((Math.random() * variance * 2) - variance);
-      setDisplay((d) => Math.max(0, d + change));
+      // increase by a small percentage of base (between 0.02% and 0.08%) to keep increments modest and monotonic
+      const pct = Math.random() * (0.0008 - 0.0002) + 0.0002;
+      const inc = Math.max(1, Math.floor(base * pct));
+      setDisplay((d) => {
+        const next = d + inc;
+        return next;
+      });
+      // trigger small slide animation
+      setBump(true);
+      window.setTimeout(() => setBump(false), 420);
     }
-    const id = setInterval(tick, 1800);
+    const id = setInterval(tick, 2200);
     return () => {
       mounted = false;
       clearInterval(id);
@@ -403,7 +411,7 @@ function LiveChangingNumber({ base, label }: { base: number; label?: string }) {
 
   return (
     <div>
-      <div className="text-2xl font-extrabold text-primary ticker-number">{display.toLocaleString()}</div>
+      <div className={`text-2xl font-extrabold text-primary ticker-number ${bump ? 'slide' : ''}`}>{display.toLocaleString()}</div>
       {label && <div className="text-xs text-muted-foreground">{label}</div>}
     </div>
   );
