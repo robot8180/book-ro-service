@@ -108,23 +108,47 @@ export default function Index() {
         <p className="mx-auto mt-4 max-w-2xl text-center text-muted-foreground">
           Pick a plan that matches your family size. Save with our AMCs and keep water pure year-round.
         </p>
+
+        {/* Benefits highlight */}
+        <div className="mx-auto mt-6 max-w-4xl rounded-2xl bg-gradient-to-r from-primary/10 to-accent/10 p-6 shadow-md ring-1 ring-border flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div>
+            <div className="text-lg font-semibold">Why AMC? Benefits of subscribing</div>
+            <ul className="mt-3 space-y-2 text-sm text-muted-foreground">
+              <li className="flex items-start gap-3"><CheckCircle2 className="h-5 w-5 text-green-600" /> <span className="font-medium">Priority service & faster response</span></li>
+              <li className="flex items-start gap-3"><ShieldCheck className="h-5 w-5 text-sky-600" /> <span className="font-medium">Discount on spare parts</span></li>
+              <li className="flex items-start gap-3"><BadgePercent className="h-5 w-5 text-amber-500" /> <span className="font-medium">Free periodic health check</span></li>
+            </ul>
+          </div>
+          <div className="text-right">
+            <a href="tel:+911169314185" className="inline-flex items-center gap-2 rounded-full bg-accent px-5 py-3 font-semibold text-white shadow animate-pulse hover:animate-none">Call to Subscribe</a>
+          </div>
+        </div>
+
         <div className="mx-auto mt-10 grid max-w-6xl gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {plans.map((pl) => (
-            <div key={pl.name} className="rounded-2xl bg-white p-6 shadow-sm ring-1 ring-border">
+            <div key={pl.name} className={`relative rounded-2xl bg-white p-6 shadow-sm ring-1 ring-border transform transition-all duration-300 hover:scale-105 hover:shadow-lg hover:ring-2 ${pl.popular ? 'border-primary' : ''}`}>
+              {pl.popular && (
+                <div className="absolute -left-3 -top-3 rotate-12 rounded-md bg-primary px-3 py-1 text-xs font-bold text-primary-foreground shadow-lg">Most Popular</div>
+              )}
+
               <div className="flex items-baseline justify-between">
                 <h3 className="text-lg font-semibold">{pl.name}</h3>
-                <div className="text-2xl font-extrabold text-accent">{pl.price}</div>
+                <div className={`text-2xl font-extrabold ${pl.popular ? 'text-accent animate-pulse' : 'text-accent'}`}>{pl.price}</div>
               </div>
               <ul className="mt-4 space-y-2 text-sm">
                 {pl.coverage.map((c) => (
-                  <li key={c} className="flex items-start gap-2">
-                    <CheckCircle2 className="mt-0.5 h-4 w-4 text-green-600" /> {c}
-                  </li>
+                  <li key={c} className="flex items-start gap-2"><CheckCircle2 className="mt-0.5 h-4 w-4 text-green-600" /> {c}</li>
                 ))}
               </ul>
+
+              <div className="mt-6 flex items-center justify-between">
+                <a href="tel:+911169314185" className="rounded-full bg-primary px-6 py-2 font-semibold text-primary-foreground shadow hover:bg-primary/90">Book Now</a>
+                {pl.popular && <div className="text-sm text-muted-foreground">Save up to 20% with this plan</div>}
+              </div>
             </div>
           ))}
         </div>
+
         <div className="mt-10 text-center">
           <a href="tel:+911169314185" className="rounded-full bg-accent px-8 py-3 font-semibold text-white shadow hover:bg-accent/90">
             Call to Subscribe
@@ -176,7 +200,7 @@ const why = [
 
 const plans = [
   { name: "AMC Plan 1", price: "Rs. 999", coverage: ["Includes Service", "Filter (Not Covered)", "Membrane (Not Covered)", "Electrical Parts (Not Covered)", "Faulty Parts (Not Covered)"] },
-  { name: "AMC Plan 2", price: "Rs. 2500", coverage: ["Includes Service", "Electrical Parts Covered", "Filter (Not Covered)", "Membrane (Not Covered)", "Faulty Parts (Not Covered)"] },
+  { name: "AMC Plan 2", price: "Rs. 2500", coverage: ["Includes Service", "Electrical Parts Covered", "Filter (Not Covered)", "Membrane (Not Covered)", "Faulty Parts (Not Covered)"], popular: true },
   { name: "AMC Plan 3", price: "Rs. 2450", coverage: ["Includes Service", "Filter Covered", "Electrical Parts (Not Covered)", "Membrane (Not Covered)", "Faulty Parts (Not Covered)"] },
   { name: "AMC Plan 4", price: "Rs. 4000", coverage: ["Includes Service", "Filter Covered", "Membrane Covered", "Electrical Parts (Not Covered)", "Faulty Parts (Not Covered)"] },
   { name: "AMC Plan 5", price: "Rs. 5000", coverage: ["Includes Service", "Electrical Parts Covered", "Filter Covered", "Membrane Covered", "Faulty Parts (Not Covered)"] },
