@@ -1,14 +1,7 @@
-import { Link, useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
 import { Droplets } from "lucide-react";
 
 export default function Footer() {
-  const navigate = useNavigate();
-  function goContact(e: React.MouseEvent) {
-    e.preventDefault();
-    navigate('/contact');
-    window.scrollTo(0, 0);
-  }
-
   return (
     <footer
       style={{
