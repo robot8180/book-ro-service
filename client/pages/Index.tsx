@@ -70,8 +70,12 @@ export default function Index() {
           Facing the Below Problems?
         </h2>
         <div className="mx-auto mt-10 grid max-w-5xl grid-cols-1 gap-8 sm:grid-cols-2">
-          {problems.map((p) => (
-            <div key={p.title} className="flex items-start gap-4 rounded-xl bg-white p-5 shadow-sm ring-1 ring-border">
+          {problems.map((p, i) => (
+            <div
+              key={p.title}
+              className="flex items-start gap-4 rounded-xl bg-white p-5 shadow-sm ring-1 ring-border transform transition-all duration-500 hover:-translate-y-1 hover:shadow-lg reveal"
+              style={{ animationDelay: `${i * 120}ms` }}
+            >
               <Droplet className="h-6 w-6 text-accent" />
               <div>
                 <h3 className="font-semibold text-foreground">{p.title}</h3>
