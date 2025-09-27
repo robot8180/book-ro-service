@@ -109,8 +109,8 @@ export default function Index() {
           </div>
           <div className="relative">
             {/* Decorative placeholder removed the original illustrative SVG to avoid blank visual on mobile */}
-            <div className="w-full rounded-2xl bg-gradient-to-r from-primary/6 to-accent/6 h-64 md:h-auto flex items-center justify-center">
-              <div className="h-40 w-60 rounded-md bg-white/60" aria-hidden />
+            <div className="w-full rounded-2xl bg-gradient-to-r from-primary/6 to-accent/6 h-28 md:h-64 flex items-center justify-center">
+              <div className="h-24 w-40 md:h-40 md:w-60 rounded-md bg-white/60" aria-hidden />
             </div>
             <div className="pointer-events-none absolute -right-2 -top-3 hidden select-none md:block">
               <span className="rotate-12 text-2xl font-bold text-sky-600">Stay Healthy</span>
