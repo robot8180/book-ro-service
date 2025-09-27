@@ -241,7 +241,10 @@ export default function Index() {
 
               <div className="flex items-baseline justify-between">
                 <h3 className="text-lg font-semibold">{pl.name}</h3>
-                <div className={`text-2xl font-extrabold ${pl.popular ? 'text-accent animate-pulse' : 'text-accent'}`}>{pl.price}</div>
+                <div className="flex flex-col items-end">
+                  {pl.originalPrice && <span className="text-sm line-through text-muted-foreground/70">{pl.originalPrice}</span>}
+                  <div className={`text-2xl font-extrabold ${pl.popular ? 'text-accent animate-pulse' : 'text-accent'}`}>{pl.price}</div>
+                </div>
               </div>
               <ul className="mt-4 space-y-2 text-sm">
                 {pl.coverage.map((c) => {
@@ -420,12 +423,12 @@ function ContinuousCounter({ base, label }: { base: number; label?: string }) {
 }
 
 const plans = [
-  { name: "AMC Plan 1", price: "Rs. 999", coverage: ["Includes Service", "Filter (Not Covered)", "Membrane (Not Covered)", "Electrical Parts (Not Covered)", "Faulty Parts (Not Covered)"] },
-  { name: "AMC Plan 2", price: "Rs. 2500", coverage: ["Includes Service", "Electrical Parts Covered", "Filter (Not Covered)", "Membrane (Not Covered)", "Faulty Parts (Not Covered)"] },
-  { name: "AMC Plan 3", price: "Rs. 2450", coverage: ["Includes Service", "Filter Covered", "Electrical Parts (Not Covered)", "Membrane (Not Covered)", "Faulty Parts (Not Covered)"] },
-  { name: "AMC Plan 4", price: "Rs. 4000", coverage: ["Includes Service", "Filter Covered", "Membrane Covered", "Electrical Parts (Not Covered)", "Faulty Parts (Not Covered)"] },
-  { name: "AMC Plan 5", price: "Rs. 5000", coverage: ["Includes Service", "Electrical Parts Covered", "Filter Covered", "Membrane Covered", "Faulty Parts (Not Covered)"] },
-  { name: "AMC Plan 6", price: "Rs. 6000", coverage: ["Includes Service", "Filter Covered", "Electrical Parts Covered", "Membrane Covered", "Faulty Parts Covered"], popular: true },
+  { name: "AMC Plan 1", price: "Rs. 999", originalPrice: "Rs. 1,299", coverage: ["Includes Service", "Filter (Not Covered)", "Membrane (Not Covered)", "Electrical Parts (Not Covered)", "Faulty Parts (Not Covered)"] },
+  { name: "AMC Plan 2", price: "Rs. 2,499", originalPrice: "Rs. 2,999", coverage: ["Includes Service", "Electrical Parts Covered", "Filter (Not Covered)", "Membrane (Not Covered)", "Faulty Parts (Not Covered)"] },
+  { name: "AMC Plan 3", price: "Rs. 3,499", originalPrice: "Rs. 3,899", coverage: ["Includes Service", "Filter Covered", "Electrical Parts (Not Covered)", "Membrane (Not Covered)", "Faulty Parts (Not Covered)"] },
+  { name: "AMC Plan 4", price: "Rs. 4,499", originalPrice: "Rs. 4,999", coverage: ["Includes Service", "Filter Covered", "Membrane Covered", "Electrical Parts (Not Covered)", "Faulty Parts (Not Covered)"] },
+  { name: "AMC Plan 5", price: "Rs. 5,499", originalPrice: "Rs. 6,199", coverage: ["Includes Service", "Electrical Parts Covered", "Filter Covered", "Membrane Covered", "Faulty Parts (Not Covered)"] },
+  { name: "AMC Plan 6", price: "Rs. 6,999", originalPrice: "Rs. 8,999", coverage: ["Includes Service", "Filter Covered", "Electrical Parts Covered", "Membrane Covered", "Faulty Parts Covered"], popular: true },
 ];
 
 const reviews = [
