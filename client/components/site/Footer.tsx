@@ -24,9 +24,9 @@ export default function Footer() {
 
         {/* Information */}
         <div>
-          <h4 className="font-semibold" style={{ color: "hsl(var(--foreground))" }}>Information</h4>
-          <ul className="mt-3 space-y-2 text-sm" style={{ color: "hsl(var(--muted-foreground))" }}>
-            <li><a href="/" className="hover:underline">Home</a></li>
+          <h4 className="font-semibold text-primary">Information</h4>
+          <ul className="mt-3 space-y-2 text-sm text-white/80">
+            <li><a href="/" className="hover:underline text-primary">Home</a></li>
             <li><a href="/about" className="hover:underline">About</a></li>
             <li><a href="/services" className="hover:underline">Services</a></li>
           </ul>
