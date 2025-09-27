@@ -71,9 +71,9 @@ export default function Footer() {
         <div className="container flex flex-col items-center justify-between gap-4 md:flex-row">
           <div className="text-sm text-foreground/70">© 2025 QuickROFix. All Rights Reserved Designed & Maintained by QuickROFix Team</div>
           <div className="flex items-center gap-3">
-            <a href="#" className="hover:text-accent text-foreground/70">Privacy Policy</a>
+            <Link to="/privacy" className="hover:text-accent text-foreground/70">Privacy Policy</Link>
             <span className="text-foreground/40">•</span>
-            <a href="#" className="hover:text-accent text-foreground/70">Terms</a>
+            <Link to="/terms" className="hover:text-accent text-foreground/70">Terms</Link>
           </div>
         </div>
       </div>
