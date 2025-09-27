@@ -322,4 +322,12 @@
     transform: scale(1.06);
     color: hsl(var(--accent));
   }
+
+  @keyframes slideInNum {
+    from { transform: translateY(8px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+  }
+  .ticker-number.slide {
+    animation: slideInNum 420ms cubic-bezier(.2,.9,.2,1);
+  }
 }
