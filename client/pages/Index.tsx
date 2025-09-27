@@ -11,6 +11,64 @@ const Bullet = ({ children }: { children: React.ReactNode }) => (
 
 const planButtonClass = "inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3 font-semibold text-primary-foreground shadow hover:bg-primary/90 transform transition-all duration-300 hover:scale-105 animate-pulse hover:animate-none motion-reduce:animate-none";
 
+const promoOffers = [
+  { title: 'Limited time: Premium AMC', subtitle: 'Get up to 20% off on Premium AMC', cta: 'Book/Call', href: 'tel:+911169314185' },
+  { title: 'Free Health Check', subtitle: 'Free periodic health check for 6 months with AMC', cta: 'Claim Now', href: 'tel:+911169314185' },
+  { title: 'Priority Support', subtitle: 'Priority service & faster response for AMC customers', cta: 'Enroll', href: 'tel:+911169314185' },
+];
+
+function PromoCarousel({ offers }: { offers: { title: string; subtitle: string; cta: string; href: string }[] }) {
+  const [index, setIndex] = React.useState(0);
+  const [paused, setPaused] = React.useState(false);
+
+  React.useEffect(() => {
+    if (paused) return;
+    const id = setInterval(() => setIndex((s) => (s + 1) % offers.length), 3500);
+    return () => clearInterval(id);
+  }, [offers.length, paused]);
+
+  return (
+    <div className="mx-auto mt-6 max-w-4xl">
+      <div className="relative overflow-hidden rounded-2xl">
+        <div
+          className="flex transition-transform duration-700"
+          style={{ transform: `translateX(-${index * 100}%)` }}
+          onMouseEnter={() => setPaused(true)}
+          onMouseLeave={() => setPaused(false)}
+        >
+          {offers.map((o, i) => (
+            <div key={i} className="min-w-full p-4 bg-gradient-to-r from-primary/6 to-accent/6 flex items-center justify-between gap-4">
+              <div className="flex items-center gap-3">
+                <BadgePercent className="h-6 w-6 text-accent" />
+                <div>
+                  <div className="text-sm font-semibold">{o.title}</div>
+                  <div className="text-xs text-muted-foreground">{o.subtitle}</div>
+                </div>
+              </div>
+              <div className="flex items-center gap-3">
+                <a href={o.href} className={planButtonClass}>{o.cta}</a>
+                <span className="cta-dot" aria-hidden />
+              </div>
+            </div>
+          ))}
+        </div>
+
+        {/* Dots */}
+        <div className="absolute left-1/2 bottom-2 -translate-x-1/2 flex items-center gap-2">
+          {offers.map((_, i) => (
+            <button
+              key={i}
+              aria-label={`Go to promo ${i + 1}`}
+              onClick={() => setIndex(i)}
+              className={`h-2 w-8 rounded-full transition-all ${i === index ? 'bg-primary' : 'bg-muted/40'}`}
+            />
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}
+
 export default function Index() {
   return (
     <div>
@@ -57,22 +115,8 @@ export default function Index() {
           </div>
         </div>
 
-        {/* Promo card */}
-        <div className="mx-auto mt-6 max-w-4xl">
-          <div className="slide-down rounded-2xl bg-gradient-to-r from-primary/10 to-accent/10 p-4 shadow-md flex items-center justify-between gap-4">
-            <div className="flex items-center gap-3">
-              <BadgePercent className="h-6 w-6 text-accent" />
-              <div>
-                <div className="text-sm font-semibold">Limited time offer</div>
-                <div className="text-xs text-muted-foreground">Get up to <span className="font-extrabold text-primary">20% off</span> on Premium AMC</div>
-              </div>
-            </div>
-            <div className="flex items-center gap-3">
-              <a href="tel:+911169314185" className="inline-flex items-center gap-2 rounded-full bg-primary px-5 py-2 text-sm font-semibold text-primary-foreground shadow hover:bg-primary/90 transition">Book/Call</a>
-              <span className="cta-dot" aria-hidden />
-            </div>
-          </div>
-        </div>
+        {/* Promo carousel */}
+        <PromoCarousel offers={promoOffers} />
 
         <div className="bg-primary/90 text-primary-foreground">
           <div className="container grid gap-6 py-4 md:grid-cols-3">
