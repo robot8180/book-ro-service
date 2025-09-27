@@ -318,16 +318,12 @@
   .ticker-number:where(:is) {
     /* no-op to satisfy formatting */
   }
+  @keyframes popNum {
+    0% { transform: scale(1) translateY(0); color: inherit; }
+    40% { transform: scale(1.08) translateY(-4px); color: hsl(var(--accent)); }
+    100% { transform: scale(1) translateY(0); color: inherit; }
+  }
   .ticker-number.animate {
-    transform: scale(1.06);
-    color: hsl(var(--accent));
-  }
-
-  @keyframes slideInNum {
-    from { transform: translateY(8px); opacity: 0; }
-    to { transform: translateY(0); opacity: 1; }
-  }
-  .ticker-number.slide {
-    animation: slideInNum 420ms cubic-bezier(.2,.9,.2,1);
+    animation: popNum 420ms cubic-bezier(.2,.9,.2,1);
   }
 }
