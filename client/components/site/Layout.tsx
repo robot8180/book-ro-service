@@ -2,6 +2,7 @@ import { Outlet } from "react-router-dom";
 import Header from "./Header";
 import Footer from "./Footer";
 import SlidingCTA from "./SlidingCTA";
+import BookingPrompt from "./BookingPrompt";
 
 export default function Layout() {
   return (
@@ -10,6 +11,7 @@ export default function Layout() {
       <main id="main-content" tabIndex={-1} className="flex-1">
         <Outlet />
       </main>
+      <BookingPrompt />
       <Footer />
       <SlidingCTA />
     </div>
