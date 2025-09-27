@@ -13,7 +13,7 @@ const planButtonClass = "inline-flex items-center justify-center gap-2 rounded-f
 
 const promoOffers = [
   { title: 'Limited time: Premium AMC', subtitle: 'Get up to 20% off on Premium AMC', cta: 'Book/Call', href: 'tel:+911169314185' },
-  { title: 'Free Health Check', subtitle: 'Free periodic health check for 6 months with AMC', cta: 'Claim Now', href: 'tel:+911169314185' },
+  { title: 'Free Health Check', subtitle: 'Free periodic health check for 6 months with AMC', cta: 'Call Now', href: 'tel:+911169314185' },
   { title: 'Priority Support', subtitle: 'Priority service & faster response for AMC customers', cta: 'Enroll', href: 'tel:+911169314185' },
 ];
 
