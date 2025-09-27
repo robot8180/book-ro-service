@@ -52,22 +52,24 @@ export default function BookingPrompt() {
   return (
     <>
       {/* Sticky booking banner */}
-      <div className="fixed bottom-6 left-1/2 z-50 w-[min(1100px,calc(100%-2rem))] -translate-x-1/2 rounded-xl bg-gradient-to-r from-accent to-primary p-4 shadow-xl ring-1 ring-border text-white md:px-6 md:py-4 flex items-center justify-between gap-4">
-        <div className="flex items-center gap-4">
-          <div className="rounded-full bg-white/10 p-3">
-            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <path d="M22 16.92V21a1 1 0 0 1-1.11 1 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2 3.11 1 1 0 0 1 3 2h4.09a1 1 0 0 1 1 .75c.12.56.37 1.46.8 2.6a1 1 0 0 1-.24 1L7.91 8.91a16 16 0 0 0 6 6l1.56-1.56a1 1 0 0 1 1-.24c1.13.43 2.03.68 2.59.8a1 1 0 0 1 .75 1V21z" fill="currentColor"/>
-            </svg>
+      <div className="fixed bottom-4 left-0 right-0 z-50 flex justify-center px-4">
+        <div className="max-w-[1100px] w-full rounded-xl bg-gradient-to-r from-accent to-primary p-4 shadow-xl ring-1 ring-border text-white md:px-6 md:py-4 flex items-center justify-between gap-4" style={{ paddingBottom: 'calc(1rem + env(safe-area-inset-bottom))' }}>
+          <div className="flex items-center gap-4">
+            <div className="rounded-full bg-white/10 p-3">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M22 16.92V21a1 1 0 0 1-1.11 1 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2 3.11 1 1 0 0 1 3 2h4.09a1 1 0 0 1 1 .75c.12.56.37 1.46.8 2.6a1 1 0 0 1-.24 1L7.91 8.91a16 16 0 0 0 6 6l1.56-1.56a1 1 0 0 1 1-.24c1.13.43 2.03.68 2.59.8a1 1 0 0 1 .75 1V21z" fill="currentColor"/>
+              </svg>
+            </div>
+            <div>
+              <div className="text-sm font-semibold">Limited slots — Book a call now</div>
+              <div className="text-xs opacity-90">AMC plans from <span className="font-bold">Rs. 999</span>. <span className="ml-2 inline-block bg-white/20 px-2 py-0.5 rounded text-xs">Only {slots} slots left</span></div>
+            </div>
           </div>
-          <div>
-            <div className="text-sm font-semibold">Limited slots — Book a call now</div>
-            <div className="text-xs opacity-90">AMC plans from <span className="font-bold">Rs. 999</span>. <span className="ml-2 inline-block bg-white/20 px-2 py-0.5 rounded text-xs">Only {slots} slots left</span></div>
-          </div>
-        </div>
 
-        <div className="flex items-center gap-3">
-          <a href="tel:+911169314185" className="rounded-full bg-white/90 px-4 py-2 text-sm font-semibold text-accent shadow hover:scale-105 transform transition">Call Now</a>
-          <button onClick={openModal} className="rounded-full border border-white/30 bg-white/10 px-4 py-2 text-sm font-semibold hover:bg-white/20 transition">Book a Call</button>
+          <div className="flex items-center gap-3">
+            <a href="tel:+911169314185" className="rounded-full bg-white/90 px-4 py-2 text-sm font-semibold text-accent shadow hover:scale-105 transform transition">Call Now</a>
+            <button onClick={openModal} className="rounded-full border border-white/30 bg-white/10 px-4 py-2 text-sm font-semibold hover:bg-white/20 transition">Book a Call</button>
+          </div>
         </div>
       </div>
 
