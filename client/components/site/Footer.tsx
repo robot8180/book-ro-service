@@ -19,7 +19,7 @@ export default function Footer() {
               <span>RO Service</span>
             </Link>
           </div>
-          <p className="mt-4 text-sm" style={{ color: "hsl(var(--muted-foreground))" }}>
+          <p className="mt-4 text-sm text-muted-foreground">
             We are one of the leading RO service providers, delivering reliable doorstep repair, installation and AMC services with transparent pricing and specially trained technicians.
           </p>
           <p className="mt-4 text-sm">
@@ -30,7 +30,7 @@ export default function Footer() {
         {/* Information */}
         <div>
           <h4 className="font-semibold text-primary">Information</h4>
-          <ul className="mt-3 space-y-2 text-sm text-white/80">
+          <ul className="mt-3 space-y-2 text-sm text-foreground/70">
             <li><a href="/" className="hover:underline text-primary">Home</a></li>
             <li><a href="/about" className="hover:underline">About</a></li>
             <li><a href="/services" className="hover:underline">Services</a></li>
@@ -40,7 +40,7 @@ export default function Footer() {
         {/* More Link */}
         <div>
           <h4 className="font-semibold text-primary">More Link</h4>
-          <ul className="mt-3 space-y-2 text-sm text-white/80">
+          <ul className="mt-3 space-y-2 text-sm text-foreground/70">
             <li><a href="/contact" className="hover:underline">Contact Us</a></li>
             <li><a href="#" className="hover:underline">Privacy Policy</a></li>
             <li><a href="#" className="hover:underline">Terms &amp; Conditions</a></li>
@@ -50,7 +50,7 @@ export default function Footer() {
         {/* Get in touch */}
         <div>
           <h4 className="font-semibold text-primary">Get In Touch</h4>
-          <div className="mt-3 text-sm text-white/80">
+          <div className="mt-3 text-sm text-foreground/70">
             <div className="font-semibold">RO SERVICES</div>
             <div>A1 Spaze IT Plaza, Madhapur</div>
             <div>Hyderabad, Andhra Pradesh - 500081</div>
@@ -60,13 +60,13 @@ export default function Footer() {
         </div>
       </div>
 
-      <div style={{ borderTop: "1px solid rgba(255,255,255,0.06)" }} className="py-6">
+      <div style={{ borderTop: "1px solid rgba(15,23,36,0.06)" }} className="py-6">
         <div className="container flex flex-col items-center justify-between gap-4 md:flex-row">
-          <div className="text-sm" style={{ color: "hsl(var(--muted-foreground))" }}>© 2025 QuickROFix. All Rights Reserved. Designed & Maintained by QuickROFix Team</div>
+          <div className="text-sm text-foreground/70">© 2025 RO Service. All Rights Reserved. Designed & Maintained by RO Service Team</div>
           <div className="flex items-center gap-3">
-            <a href="#" className="hover:text-accent text-white/80">Privacy Policy</a>
-            <span className="text-white/40">•</span>
-            <a href="#" className="hover:text-accent text-white/80">Terms</a>
+            <a href="#" className="hover:text-accent text-foreground/70">Privacy Policy</a>
+            <span className="text-foreground/40">•</span>
+            <a href="#" className="hover:text-accent text-foreground/70">Terms</a>
           </div>
         </div>
       </div>
