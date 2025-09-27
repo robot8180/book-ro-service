@@ -381,6 +381,37 @@ function StatCounter({ value, label }: { value: number; label: string }) {
   );
 }
 
+function LiveChangingNumber({ base, label }: { base: number; label?: string }) {
+  const [display, setDisplay] = useState(base);
+  useEffect(() => {
+    let mounted = true;
+    function tick() {
+      if (!mounted) return;
+      // vary within +-2% range
+      const variance = Math.max(1, Math.floor(base * 0.02));
+      const change = Math.floor((Math.random() * variance * 2) - variance);
+      setDisplay((d) => Math.max(0, d + change));
+    }
+    const id = setInterval(tick, 1800);
+    return () => {
+      mounted = false;
+      clearInterval(id);
+    };
+  }, [base]);
+
+  return (
+    <div>
+      <div className="text-2xl font-extrabold text-primary ticker-number">{display.toLocaleString()}</div>
+      {label && <div className="text-xs text-muted-foreground">{label}</div>}
+    </div>
+  );
+}
+
+function ContinuousCounter({ base, label }: { base: number; label?: string }) {
+  // show a smooth counting once, then hold value
+  return <StatCounter value={base} label={label || ''} />;
+}
+
 const plans = [
   { name: "AMC Plan 1", price: "Rs. 999", coverage: ["Includes Service", "Filter (Not Covered)", "Membrane (Not Covered)", "Electrical Parts (Not Covered)", "Faulty Parts (Not Covered)"] },
   { name: "AMC Plan 2", price: "Rs. 2500", coverage: ["Includes Service", "Electrical Parts Covered", "Filter (Not Covered)", "Membrane (Not Covered)", "Faulty Parts (Not Covered)"] },
