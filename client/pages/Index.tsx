@@ -394,15 +394,12 @@ function LiveChangingNumber({ base, label }: { base: number; label?: string }) {
       // increase by a small percentage of base (between 0.02% and 0.08%) to keep increments modest and monotonic
       const pct = Math.random() * (0.0008 - 0.0002) + 0.0002;
       const inc = Math.max(1, Math.floor(base * pct));
-      setDisplay((d) => {
-        const next = d + inc;
-        return next;
-      });
-      // trigger small slide animation
+      setDisplay((d) => d + inc);
+      // trigger small pop animation
       setBump(true);
-      window.setTimeout(() => setBump(false), 420);
+      window.setTimeout(() => setBump(false), 360);
     }
-    const id = setInterval(tick, 2200);
+    const id = setInterval(tick, 2400);
     return () => {
       mounted = false;
       clearInterval(id);
@@ -411,7 +408,7 @@ function LiveChangingNumber({ base, label }: { base: number; label?: string }) {
 
   return (
     <div>
-      <div className={`text-2xl font-extrabold text-primary ticker-number ${bump ? 'slide' : ''}`}>{display.toLocaleString()}</div>
+      <div className={`text-2xl font-extrabold text-primary ticker-number ${bump ? 'animate' : ''}`}>{display.toLocaleString()}</div>
       {label && <div className="text-xs text-muted-foreground">{label}</div>}
     </div>
   );
