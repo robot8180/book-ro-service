@@ -108,9 +108,8 @@ export default function Index() {
             </div>
           </div>
           <div className="relative">
-            {/* Decorative placeholder removed the original illustrative SVG to avoid blank visual on mobile */}
-            <div className="w-full rounded-2xl bg-gradient-to-r from-primary/6 to-accent/6 h-28 md:h-64 flex items-center justify-center">
-              <div className="h-24 w-40 md:h-40 md:w-60 rounded-md bg-white/60" aria-hidden />
+            <div className="w-full rounded-2xl overflow-hidden bg-gradient-to-r from-primary/6 to-accent/6">
+              <img src="/purifier1.svg" alt="Water purifier" className="w-full h-44 md:h-72 lg:h-96 object-contain" />
             </div>
             <div className="pointer-events-none absolute -right-2 -top-3 hidden select-none md:block">
               <span className="rotate-12 text-2xl font-bold text-sky-600">Stay Healthy</span>
