@@ -262,4 +262,15 @@
     .floating-cta .ring { height: 48px; width: 48px; left: 0.5rem; transform: translateY(-50%); }
     .floating-cta .click-badge { display: none; }
   }
+
+  /* Reveal animation for problem cards */
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .reveal {
+    opacity: 0;
+    transform: translateY(12px);
+    animation: fadeInUp 600ms ease forwards;
+  }
 }
