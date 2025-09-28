@@ -54,8 +54,8 @@ export default function PromoRibbon() {
     >
       <div className="rounded-3xl overflow-visible" style={{ boxSizing: "border-box" }}>
         <div
-          className="relative bg-gradient-to-r from-amber-400 via-amber-300 to-sky-500 text-white rounded-3xl p-3 sm:p-4 shadow-2xl ring-1 ring-border flex items-center justify-between gap-4"
-          style={{ minHeight: 64 }}
+          className={`relative bg-gradient-to-r from-amber-400 via-amber-300 to-sky-500 text-white rounded-3xl p-3 sm:p-4 shadow-2xl ring-1 ring-border flex items-center justify-between gap-4 ${visible ? 'promo-visible' : ''}`}
+          style={{ minHeight: 64, transform: visible ? 'translateY(-46%)' : undefined }}
         >
           <button
             onClick={closeAndDismiss}
