@@ -38,7 +38,7 @@ export default function PromoBadge() {
       </button>
 
       {open && (
-        <div className="fixed inset-0 z-60 flex items-end justify-center sm:items-center sm:justify-center p-4">
+        <div className="fixed inset-0 flex items-end justify-center sm:items-center sm:justify-center p-4" style={{ zIndex: 130000 }}>
           <div className="absolute inset-0 bg-black/40" onClick={() => setOpen(false)} />
           <div className="relative w-full max-w-md rounded-xl bg-white p-6 shadow-lg ring-1 ring-border">
             <h3 className="text-lg font-bold">Book a Call</h3>
