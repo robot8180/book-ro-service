@@ -1,6 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
 import React, { useEffect, useRef, useState } from "react";
-import ReactDOM from "react-dom";
 import { toast } from "sonner";
 
 export default function BookingPrompt() {
