@@ -42,8 +42,8 @@ export default function PromoRibbon() {
       style={{
         position: "fixed",
         right: 16,
-        top: "50%",
-        transform: visible ? "translateY(-50%) translateX(0)" : "translateY(-50%) translateX(120%)",
+        bottom: "calc(env(safe-area-inset-bottom, 12px) + 96px)",
+        transform: visible ? "translateX(0)" : "translateX(120%)",
         transition: "transform 420ms cubic-bezier(.2,.9,.2,1), opacity 300ms ease",
         opacity: visible ? 1 : 0,
         zIndex: 140000,
