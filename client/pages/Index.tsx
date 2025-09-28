@@ -70,6 +70,40 @@ function PromoCarousel({ offers }: { offers: { title: string; subtitle: string; 
 }
 
 export default function Index() {
+  const problemsRef = React.useRef<HTMLDivElement | null>(null);
+
+  React.useEffect(() => {
+    const root = problemsRef.current;
+    if (!root) return;
+    const cards = Array.from(root.querySelectorAll('.problem-card')) as HTMLElement[];
+    if (!cards.length) return;
+
+    const timeouts: number[] = [];
+    let triggered = false;
+
+    const obs = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting && entry.intersectionRatio >= 0.25 && !triggered) {
+          triggered = true;
+          // highlight one by one
+          cards.forEach((card, i) => {
+            const id = window.setTimeout(() => {
+              card.classList.add('highlight');
+            }, i * 420);
+            timeouts.push(id);
+          });
+        }
+      });
+    }, { threshold: [0.25] });
+
+    obs.observe(root);
+
+    return () => {
+      obs.disconnect();
+      timeouts.forEach((t) => window.clearTimeout(t));
+    };
+  }, []);
+
   return (
     <div>
       {/* Hero */}
