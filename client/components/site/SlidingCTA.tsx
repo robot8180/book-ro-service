@@ -1,11 +1,14 @@
 import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { Phone } from "lucide-react";
 
 export default function SlidingCTA() {
   const [menuVisible, setMenuVisible] = useState(false);
   const [pos, setPos] = useState({ x: 0, y: 0 });
   const [highlight, setHighlight] = useState(false);
+  const [promoVisible, setPromoVisible] = useState(false);
   const menuRef = useRef<HTMLDivElement | null>(null);
+  const promoTimer = useRef<number | null>(null);
 
   useEffect(() => {
     function onDown(e: MouseEvent) {
@@ -23,9 +26,17 @@ export default function SlidingCTA() {
     }
     document.addEventListener("mousedown", onDown);
     document.addEventListener("keydown", onEsc);
+
+    // show promo briefly every 10s
+    promoTimer.current = window.setInterval(() => {
+      setPromoVisible(true);
+      window.setTimeout(() => setPromoVisible(false), 4200);
+    }, 10000) as unknown as number;
+
     return () => {
       document.removeEventListener("mousedown", onDown);
       document.removeEventListener("keydown", onEsc);
+      if (promoTimer.current) window.clearInterval(promoTimer.current);
     };
   }, []);
 
@@ -48,7 +59,7 @@ export default function SlidingCTA() {
         aria-label="Call Now +91 11 6934 185"
         role="button"
         onContextMenu={onContextMenu}
-        onMouseEnter={() => setHighlight(true)}
+        onMouseEnter={() => { setHighlight(true); setPromoVisible(false); }}
         onMouseLeave={() => setHighlight(false)}
       >
         <span className="bg flex items-center justify-center">
@@ -61,6 +72,9 @@ export default function SlidingCTA() {
           <span className="text-xs font-medium">+91 11 6934 185</span>
         </span>
         <span className="click-badge">Click to call</span>
+
+        {/* promo bubble */}
+        <span className={`absolute -right-24 top-1/2 hidden sm:flex w-44 p-2 rounded-lg items-center justify-center text-sm font-semibold text-white transform -translate-y-1/2 transition-all ${promoVisible ? 'opacity-100 scale-100' : 'opacity-0 scale-95'} bg-gradient-to-r from-accent to-primary`}>AMC from ₹999 — Book Now</span>
       </a>
 
       {menuVisible && (
