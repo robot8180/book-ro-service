@@ -118,7 +118,7 @@ export default function Index() {
             </h1>
             <div className="mt-3 flex items-center gap-4">
               <div className="flex items-baseline gap-3">
-                <span className="text-sm line-through text-muted-foreground/60">₹ 399</span>
+                <span className="line-through text-muted-foreground/60 text-2xl font-black">₹ 399</span>
                 <span className="text-3xl sm:text-4xl font-extrabold text-accent animate-pulse">₹ 299*</span>
                 <span className="ml-3 inline-block rounded-full bg-accent/10 text-accent px-3 py-1 text-xs font-semibold">Limited time offer</span>
               </div>
