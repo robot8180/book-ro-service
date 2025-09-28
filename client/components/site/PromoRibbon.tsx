@@ -1,16 +1,59 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 
 export default function PromoRibbon() {
-  const [visible, setVisible] = useState(true);
+  const [visible, setVisible] = useState(false); // controls whether the popup is shown
+  const [mounted, setMounted] = useState(false);
 
-  if (!visible) return null;
+  useEffect(() => {
+    // avoid running during SSR
+    setMounted(true);
+    if (typeof window === "undefined") return;
+    if (localStorage.getItem("promoDismissed") === "1") return; // don't auto-show if dismissed
+    const id = window.setTimeout(() => setVisible(true), 5000); // show after 5s
+    return () => window.clearTimeout(id);
+  }, []);
+
+  function closeAndDismiss() {
+    setVisible(false);
+    try {
+      localStorage.setItem("promoDismissed", "1");
+    } catch (e) {
+      // ignore
+    }
+  }
+
+  if (!mounted) return null; // don't render on server
 
   return (
-    <div style={{ position: 'fixed', left: 12, right: 12, bottom: 'calc(env(safe-area-inset-bottom, 12px) + 12px)', zIndex: 140000, display: 'flex', justifyContent: 'center', pointerEvents: 'auto', transform: 'translateY(-4px)' }}>
-      <div className="mx-auto w-full max-w-[980px] rounded-3xl overflow-visible" style={{ boxSizing: 'border-box', paddingLeft: 6, paddingRight: 6 }}>
-        <div className="relative bg-gradient-to-r from-amber-400 via-amber-300 to-sky-500 text-white rounded-3xl p-3 sm:p-4 shadow-2xl ring-1 ring-border flex items-center justify-between gap-4" style={{ minHeight: 64 }}>
-          <button onClick={() => setVisible(false)} className="absolute right-3 top-3 rounded-full bg-white/20 p-1 text-white hover:bg-white/30">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M18 6L6 18M6 6l12 12" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/></svg>
+    <div
+      aria-hidden={!visible}
+      style={{
+        position: "fixed",
+        right: 16,
+        top: "50%",
+        transform: visible ? "translateY(-50%) translateX(0)" : "translateY(-50%) translateX(120%)",
+        transition: "transform 420ms cubic-bezier(.2,.9,.2,1), opacity 300ms ease",
+        opacity: visible ? 1 : 0,
+        zIndex: 140000,
+        pointerEvents: visible ? "auto" : "none",
+        width: "min(520px, calc(100% - 48px))",
+        maxWidth: 520,
+      }}
+    >
+      <div className="rounded-3xl overflow-visible" style={{ boxSizing: "border-box" }}>
+        <div
+          className="relative bg-gradient-to-r from-amber-400 via-amber-300 to-sky-500 text-white rounded-3xl p-3 sm:p-4 shadow-2xl ring-1 ring-border flex items-center justify-between gap-4"
+          style={{ minHeight: 64 }}
+        >
+          <button
+            onClick={closeAndDismiss}
+            aria-label="Close promo"
+            className="absolute right-3 top-3 rounded-full bg-white/20 p-1 text-white hover:bg-white/30"
+            style={{ zIndex: 2 }}
+          >
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M18 6L6 18M6 6l12 12" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
           </button>
 
           <div className="flex items-center gap-4">
