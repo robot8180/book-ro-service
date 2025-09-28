@@ -152,6 +152,7 @@ export default function Index() {
         </div>
 
         {/* Promo carousel */}
+        <DiscountTicker days={3} />
         <PromoCarousel offers={promoOffers} />
 
         {/* Live counters below promo */}
