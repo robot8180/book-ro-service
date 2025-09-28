@@ -1,8 +1,11 @@
 import React, { useEffect, useState } from "react";
 
+import React, { useEffect, useState } from "react";
+
 export default function PromoRibbon() {
   const [visible, setVisible] = useState(false); // controls whether the popup is shown
   const [mounted, setMounted] = useState(false);
+  const [slots, setSlots] = useState<number>(5); // dynamic slots counter
 
   useEffect(() => {
     // avoid running during SSR
@@ -18,8 +21,15 @@ export default function PromoRibbon() {
     document.head.appendChild(styleEl);
 
     const id = window.setTimeout(() => setVisible(true), 5000); // show after 5s
+
+    // decrement slots slowly to simulate limited availability (but never below 1)
+    const slotsInterval = window.setInterval(() => {
+      setSlots((s) => Math.max(1, s - (Math.random() > 0.78 ? 1 : 0)));
+    }, 8000);
+
     return () => {
       window.clearTimeout(id);
+      window.clearInterval(slotsInterval);
       const el = document.getElementById('promo-ribbon-styles');
       if (el) el.remove();
     };
@@ -55,7 +65,7 @@ export default function PromoRibbon() {
       <div className="rounded-3xl overflow-visible" style={{ boxSizing: "border-box" }}>
         <div
           className={`relative bg-gradient-to-r from-amber-400 via-amber-300 to-sky-500 text-white rounded-3xl p-3 sm:p-4 shadow-2xl ring-1 ring-border flex items-center justify-between gap-4 ${visible ? 'promo-visible' : ''}`}
-          style={{ minHeight: 64, transform: visible ? 'translateY(-46%)' : undefined }}
+          style={{ minHeight: 72, transform: visible ? 'translateY(0)' : undefined }}
         >
           <button
             onClick={closeAndDismiss}
@@ -75,13 +85,13 @@ export default function PromoRibbon() {
               </svg>
             </div>
             <div>
-              <div className="text-sm font-semibold">Limited slots — Book a call now</div>
-              <div className="text-xs opacity-95 mt-1">AMC plans from <span className="font-bold">Rs. 999</span>. <span className="ml-2 inline-block bg-white/20 px-2 py-0.5 rounded text-xs">Only few slots left</span></div>
+              <div className="text-lg sm:text-xl font-semibold leading-snug">Limited slots — <span className="underline decoration-white/30">Book a call now</span></div>
+              <div className="text-sm sm:text-base opacity-95 mt-1">AMC plans from <span className="font-bold">Rs. 999</span>. <span className="ml-2 inline-block bg-white text-accent px-2 py-0.5 rounded text-xs font-semibold">{slots} slots left</span></div>
             </div>
           </div>
 
           <div className="flex items-center gap-3">
-            <a href="tel:+911169314185" className="rounded-full bg-white text-accent px-4 py-2 font-semibold shadow">Call</a>
+            <a href="tel:+911169314185" className="rounded-full bg-white text-accent px-4 py-2 font-semibold shadow promo-call">Call</a>
             <a href="tel:+911169314185" className="rounded-full border border-white/30 bg-white/10 px-4 py-2 text-white font-semibold">Book</a>
           </div>
         </div>
