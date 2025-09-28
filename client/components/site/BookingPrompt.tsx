@@ -53,7 +53,9 @@ export default function BookingPrompt() {
     <>
       {/* Sticky booking banner (visible on all sizes) */}
       <div style={{ position: 'fixed', left: '8px', right: '8px', bottom: 'calc(env(safe-area-inset-bottom, 12px) + 8px)', zIndex: 99999, display: 'flex', justifyContent: 'center', pointerEvents: 'auto' }}>
-        <div className="w-full max-w-[1100px] rounded-lg bg-gradient-to-r from-accent to-primary p-3 shadow-xl ring-1 ring-border text-white flex items-center justify-between gap-3 overflow-visible" style={{ paddingBottom: 'calc(0.75rem + env(safe-area-inset-bottom, 0px))' }}>
+        <div className="w-full max-w-[1100px] rounded-lg bg-gradient-to-r from-accent to-primary p-3 shadow-xl ring-1 ring-border text-white flex items-center justify-between gap-3 overflow-visible relative" style={{ paddingBottom: 'calc(0.75rem + env(safe-area-inset-bottom, 0px))' }}>
+          {/* decorative image */}
+          <img src="https://cdn.builder.io/api/v1/image/assets%2F149006f4100f464682006e677a9bbb4c%2Fca90f8a7ee5b4f8fac338bae0e78c080?format=webp&width=400" alt="water decor" className="pointer-events-none absolute right-3 top-1/2 hidden sm:block w-24 opacity-30 -translate-y-1/2" />
           <div className="flex items-center gap-3">
             <div className="rounded-full bg-white/10 p-2 sm:p-3">
               <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
