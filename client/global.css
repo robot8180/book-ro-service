@@ -279,6 +279,8 @@
   .problem-card {
     will-change: transform, box-shadow;
     transition: transform 260ms ease, box-shadow 260ms ease;
+    position: relative;
+    overflow: visible;
   }
   .problem-card:hover, .problem-card:focus-within {
     transform: translateY(-8px);
@@ -296,6 +298,28 @@
   }
   .problem-card:hover .problem-icon {
     animation: iconPulse 1400ms ease-in-out infinite;
+  }
+
+  /* Scroll-triggered highlight */
+  .problem-card.highlight {
+    transform: translateY(-10px) scale(1.03);
+    box-shadow: 0 22px 54px rgba(2,6,23,0.14);
+    border-left: 4px solid hsl(var(--accent));
+    background: linear-gradient(180deg, rgba(255,255,255,1), rgba(255,255,255,0.98));
+    transition: transform 360ms cubic-bezier(.2,.9,.2,1), box-shadow 360ms ease, border-left-color 360ms ease;
+  }
+  .problem-card.highlight .problem-icon {
+    animation: iconPulse 1200ms ease-in-out 2;
+  }
+  .problem-card .highlight-badge {
+    margin-left: 8px;
+    display: inline-block;
+    background: hsl(var(--accent));
+    color: white;
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-weight: 700;
+    font-size: 12px;
   }
 
   /* Slide down for promo */
