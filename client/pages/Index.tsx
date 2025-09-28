@@ -116,9 +116,12 @@ export default function Index() {
               Get <span className="text-primary">RO Service Technician</span>
               <br /> at Your Doorstep
             </h1>
-            <div className="mt-3 flex items-baseline gap-3 text-2xl font-black">
-              <span className="line-through text-muted-foreground/60">₹ 399</span>
-              <span className="text-accent">₹ 299*</span>
+            <div className="mt-3 flex items-center gap-4">
+              <div className="flex items-baseline gap-3">
+                <span className="text-sm line-through text-muted-foreground/60">₹ 399</span>
+                <span className="text-3xl sm:text-4xl font-extrabold text-accent animate-pulse">₹ 299*</span>
+                <span className="ml-3 inline-block rounded-full bg-accent/10 text-accent px-3 py-1 text-xs font-semibold">Limited time offer</span>
+              </div>
             </div>
             <ul className="mt-6 space-y-3 text-base">
               <Bullet>Includes Full Water Purifier Checkup</Bullet>
