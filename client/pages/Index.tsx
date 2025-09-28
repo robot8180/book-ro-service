@@ -163,13 +163,13 @@ export default function Index() {
           {problems.map((p, i) => (
             <div
               key={p.title}
-              className="flex items-start gap-4 rounded-xl bg-white p-5 shadow-sm ring-1 ring-border transform transition-all duration-500 hover:-translate-y-1 hover:shadow-lg reveal"
+              className="flex items-start gap-4 rounded-xl bg-white p-5 shadow-sm ring-1 ring-border transform transition-all duration-500 reveal problem-card group"
               style={{ animationDelay: `${i * 120}ms` }}
             >
-              <Droplet className="h-6 w-6 text-accent" />
+              <Droplet className="h-6 w-6 text-accent problem-icon" />
               <div>
-                <h3 className="font-semibold text-foreground">{p.title}</h3>
-                <p className="text-sm text-muted-foreground">{p.subtitle}</p>
+                <h3 className="font-semibold text-foreground text-lg group-hover:text-accent">{p.title}</h3>
+                <p className="text-sm text-muted-foreground mt-1">{p.subtitle}</p>
               </div>
             </div>
           ))}
