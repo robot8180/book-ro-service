@@ -1,6 +1,7 @@
 import { CheckCircle2, Droplet, Wrench, ShieldCheck, BadgePercent, WrenchIcon, Hammer, Cog, Phone, XCircle } from "lucide-react";
 import React, { useEffect, useState } from "react";
 import ReviewsCarousel from "@/components/site/ReviewsCarousel";
+import DiscountTicker from "@/components/site/DiscountTicker";
 
 const Bullet = ({ children }: { children: React.ReactNode }) => (
   <li className="flex items-start gap-3">
