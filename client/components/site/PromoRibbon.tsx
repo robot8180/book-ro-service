@@ -11,7 +11,7 @@ export default function PromoRibbon() {
     if (localStorage.getItem("promoDismissed") === "1") return; // don't auto-show if dismissed
 
     // inject animation CSS once
-    const css = `@keyframes promoPop {0%{transform:translateY(-50%) translateX(120%) scale(.98);opacity:0;}60%{transform:translateY(-50%) translateX(-6%) scale(1.02);opacity:1;}100%{transform:translateY(-46%) translateX(0) scale(1);opacity:1;}} .promo-visible{animation:promoPop 650ms cubic-bezier(.2,.9,.2,1);} @keyframes promoPulse{0%{transform:scale(1);}50%{transform:scale(1.04);}100%{transform:scale(1);} } .promo-call{animation:promoPulse 2200ms infinite;}`;
+    const css = `@keyframes promoPop {0%{transform:translateY(12px) translateX(120%) scale(.98);opacity:0;}60%{transform:translateY(-6px) translateX(-6%) scale(1.02);opacity:1;}100%{transform:translateY(0) translateX(0) scale(1);opacity:1;}} .promo-visible{animation:promoPop 650ms cubic-bezier(.2,.9,.2,1);} @keyframes promoPulse{0%{transform:scale(1);}50%{transform:scale(1.04);}100%{transform:scale(1);} } .promo-call{animation:promoPulse 2200ms infinite;}`;
     const styleEl = document.createElement('style');
     styleEl.id = 'promo-ribbon-styles';
     styleEl.innerHTML = css;
