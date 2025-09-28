@@ -28,7 +28,8 @@ export default function PromoBadge() {
       <button
         aria-label="Open promotion"
         onClick={() => setOpen(true)}
-        className="fixed right-4 bottom-4 z-50 inline-flex items-center gap-3 rounded-full bg-accent px-4 py-2 text-white shadow-lg hover:scale-105 transition-transform"
+        style={{ position: 'fixed', right: 16, bottom: 16, zIndex: 120000 }}
+        className="inline-flex items-center gap-3 rounded-full bg-accent px-4 py-2 text-white shadow-lg hover:scale-105 transition-transform"
       >
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" className="-ml-0.5">
           <path d="M22 16.92V21a1 1 0 0 1-1.11 1 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2 3.11 1 1 0 0 1 3 2h4.09a1 1 0 0 1 1 .75c.12.56.37 1.46.8 2.6a1 1 0 0 1-.24 1L7.91 8.91a16 16 0 0 0 6 6l1.56-1.56a1 1 0 0 1 1-.24c1.13.43 2.03.68 2.59.8a1 1 0 0 1 .75 1V21z" fill="currentColor"/>
