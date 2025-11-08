@@ -59,7 +59,7 @@ export default function PromoModal() {
 
             <div className="mt-4 flex items-center gap-3">
               <a href="tel:+911169314185" onClick={close} className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-accent to-amber-400 px-4 py-2 text-white font-semibold shadow">Book Now</a>
-              <button onClick={close} className="px-3 py-2 text-sm rounded-md border border-border text-foreground">Maybe later</button>
+              <button onClick={maybeLater} className="px-3 py-2 text-sm rounded-md border border-border text-foreground">Maybe later</button>
             </div>
 
             <div className="mt-3 text-xs text-muted-foreground">You won't see this again this session.</div>
