@@ -2,10 +2,10 @@ import { useEffect, useRef, useState } from "react";
 
 export default function PromoModal() {
   const [open, setOpen] = useState(false);
+  const [visible, setVisible] = useState(false);
   const timeoutRef = useRef<number | null>(null);
 
   useEffect(() => {
-    // Show popup after 5 seconds if not already shown in this session
     try {
       const shown = sessionStorage.getItem("promo_shown");
       if (shown) return;
@@ -17,19 +17,30 @@ export default function PromoModal() {
     };
   }, []);
 
+  useEffect(() => {
+    if (!open) return;
+    // small delay to trigger entrance transition
+    const id = window.setTimeout(() => setVisible(true), 20);
+    return () => window.clearTimeout(id);
+  }, [open]);
+
   function close() {
-    setOpen(false);
-    try {
-      sessionStorage.setItem("promo_shown", "1");
-    } catch (e) {}
+    setVisible(false);
+    // allow exit animation before unmounting
+    setTimeout(() => {
+      setOpen(false);
+      try {
+        sessionStorage.setItem("promo_shown", "1");
+      } catch (e) {}
+    }, 220);
   }
 
   if (!open) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center">
+    <div className="fixed inset-0 z-50 flex items-start justify-center pt-16">
       <div className="absolute inset-0 bg-black/40 backdrop-blur-sm" onClick={close} />
-      <div className="relative z-10 max-w-md w-[90%] bg-white rounded-2xl shadow-2xl p-6 transform animate-[translateY(.6rem)_0.35s_ease]">
+      <div className={"relative z-10 max-w-md w-[90%] bg-white rounded-2xl shadow-2xl p-6 transform transition-all duration-200 " + (visible ? "opacity-100 translate-y-0 scale-100" : "opacity-0 translate-y-6 scale-95")} role="dialog" aria-modal="true">
         <button aria-label="close" onClick={close} className="absolute top-3 right-3 rounded-full p-2 text-muted-foreground hover:bg-muted/20">
           <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" className="text-foreground"><path d="M18 6L6 18M6 6l12 12" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/></svg>
         </button>
