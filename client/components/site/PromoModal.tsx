@@ -26,6 +26,41 @@ export default function PromoModal() {
     return () => window.clearTimeout(id);
   }, [open]);
 
+  function maybeLater() {
+    // Trigger a playful nudge and show a toast reminding about limited slots
+    try {
+      toast({
+        title: "Wait — limited slots!",
+        description: "You might miss out. Tap Call Now to book at ₹299.",
+        // simple action element that dials
+        action: (
+          <a href="tel:+911169314185" className="inline-flex px-2 py-1 rounded bg-accent text-white text-sm font-semibold">Call</a>
+        ),
+      });
+    } catch (e) {}
+
+    const cta = document.querySelector('.floating-cta') as HTMLElement | null;
+    const ticker = document.querySelector('.discount-ticker') as HTMLElement | null;
+    const headerCall = document.querySelector('a[aria-label="Call Now +911169314185"]') as HTMLElement | null;
+
+    if (cta) {
+      cta.classList.add('highlight', 'nudge');
+      setTimeout(() => cta.classList.remove('nudge'), 1500);
+      setTimeout(() => cta.classList.remove('highlight'), 3000);
+    }
+    if (ticker) {
+      ticker.classList.add('highlight');
+      setTimeout(() => ticker.classList.remove('highlight'), 3000);
+    }
+    if (headerCall) {
+      headerCall.classList.add('nudge');
+      setTimeout(() => headerCall.classList.remove('nudge'), 1200);
+    }
+
+    // then close modal with existing close animation
+    close();
+  }
+
   function close() {
     setVisible(false);
     // allow exit animation before unmounting
