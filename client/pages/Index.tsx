@@ -50,7 +50,7 @@ export default function Index() {
     <div>
       {/* Hero */}
       <section className="relative">
-        <div className="container grid gap-8 py-8 md:py-12 md:grid-cols-2 md:items-center">
+        <div className="container grid gap-6 py-6 md:py-8 md:grid-cols-2 md:items-center">
           <div>
             <p className="text-sm font-semibold text-accent">at Just</p>
             <h1 className="mt-2 text-4xl font-extrabold tracking-tight md:text-5xl">
