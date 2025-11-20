@@ -71,7 +71,7 @@ export default function Index() {
               <Bullet>Branded & Non-Branded RO Authentic Service</Bullet>
               <Bullet>Installation, Repair & Relocation Services</Bullet>
             </ul>
-            <div className="mt-8 flex flex-wrap gap-3">
+            <div className="mt-4 flex flex-wrap gap-3">
               <a
                 href="tel:+911169314185"
                 className="inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3 font-semibold text-primary-foreground shadow hover:bg-primary/90"
