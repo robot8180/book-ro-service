@@ -57,7 +57,7 @@ export default function Index() {
               Get <span className="text-primary">RO Service Technician</span>
               <br /> at Your Doorstep
             </h1>
-            <div className="mt-3 flex items-center gap-4">
+            <div className="mt-2 flex items-center gap-4">
               <div className="flex items-baseline gap-3">
                 <span className="line-through text-muted-foreground/60 text-2xl font-black">₹ 399</span>
                 <span className="text-3xl sm:text-4xl font-extrabold text-accent animate-pulse">₹ 299*</span>
