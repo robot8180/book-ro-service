@@ -11,64 +11,6 @@ const Bullet = ({ children }: { children: React.ReactNode }) => (
 
 const planButtonClass = "inline-flex items-center justify-center gap-2 rounded-full bg-primary px-6 py-3 min-w-[120px] font-semibold text-primary-foreground shadow hover:bg-primary/90 transform transition-all duration-300 hover:scale-105 animate-pulse hover:animate-none motion-reduce:animate-none";
 
-const promoOffers = [
-  { title: 'Limited time: Premium AMC', subtitle: 'Get up to 20% off on Premium AMC', cta: 'Book/Call', href: 'tel:+911169314185' },
-  { title: 'Free Health Check', subtitle: 'Free periodic health check for 6 months with AMC', cta: 'Call Now', href: 'tel:+911169314185' },
-  { title: 'Priority Support', subtitle: 'Priority service & faster response for AMC customers', cta: 'Enroll', href: 'tel:+911169314185' },
-];
-
-function PromoCarousel({ offers }: { offers: { title: string; subtitle: string; cta: string; href: string }[] }) {
-  const [index, setIndex] = React.useState(0);
-  const [paused, setPaused] = React.useState(false);
-
-  React.useEffect(() => {
-    if (paused) return;
-    const id = setInterval(() => setIndex((s) => (s + 1) % offers.length), 3500);
-    return () => clearInterval(id);
-  }, [offers.length, paused]);
-
-  return (
-    <div className="mx-auto mt-2 max-w-4xl">
-      <div className="relative overflow-hidden rounded-2xl">
-        <div
-          className="flex transition-transform duration-700"
-          style={{ transform: `translateX(-${index * 100}%)` }}
-          onMouseEnter={() => setPaused(true)}
-          onMouseLeave={() => setPaused(false)}
-        >
-          {offers.map((o, i) => (
-            <div key={i} className="min-w-full p-4 bg-gradient-to-r from-primary/6 to-accent/6 flex items-center justify-between gap-4">
-              <div className="flex items-center gap-3">
-                <BadgePercent className="h-6 w-6 text-accent" />
-                <div>
-                  <div className="text-sm font-semibold">{o.title}</div>
-                  <div className="text-xs text-muted-foreground">{o.subtitle}</div>
-                </div>
-              </div>
-              <div className="flex items-center gap-3">
-                <a href={o.href} className={planButtonClass}>{o.cta}</a>
-                <span className="cta-dot" aria-hidden />
-              </div>
-            </div>
-          ))}
-        </div>
-
-        {/* Dots */}
-        <div className="absolute left-1/2 bottom-2 -translate-x-1/2 flex items-center gap-2">
-          {offers.map((_, i) => (
-            <button
-              key={i}
-              aria-label={`Go to promo ${i + 1}`}
-              onClick={() => setIndex(i)}
-              className={`h-2 w-8 rounded-full transition-all ${i === index ? 'bg-primary' : 'bg-muted/40'}`}
-            />
-          ))}
-        </div>
-      </div>
-    </div>
-  );
-}
-
 export default function Index() {
   const problemsRef = React.useRef<HTMLDivElement | null>(null);
 
