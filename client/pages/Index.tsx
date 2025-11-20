@@ -235,9 +235,9 @@ export default function Index() {
       <section className="bg-gradient-to-b from-transparent via-primary/5 to-transparent py-8 md:py-12">
         <div className="container">
           <div className="mx-auto max-w-4xl">
-            <div className="text-center mb-16">
-              <h2 className="text-3xl md:text-4xl font-extrabold tracking-tight mb-4">Our Service Commitment</h2>
-              <p className="text-lg text-muted-foreground">What sets us apart from other service centers</p>
+            <div className="text-center mb-10">
+              <h2 className="text-2xl md:text-3xl font-extrabold tracking-tight mb-2">Our Service Commitment</h2>
+              <p className="text-base text-muted-foreground">What sets us apart from other service centers</p>
             </div>
             <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
               {why.map((w, i) => (
