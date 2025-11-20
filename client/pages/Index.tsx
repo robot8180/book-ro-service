@@ -211,10 +211,10 @@ export default function Index() {
 
       {/* Problems */}
       <section className="container py-6 md:py-8">
-        <h2 className="text-center text-3xl font-extrabold tracking-tight text-primary md:text-4xl">
+        <h2 className="text-center text-2xl md:text-3xl font-extrabold tracking-tight text-primary">
           Facing the Below Problems?
         </h2>
-        <div className="mx-auto mt-10 grid max-w-5xl grid-cols-1 gap-8 sm:grid-cols-2">
+        <div className="mx-auto mt-6 grid max-w-5xl grid-cols-1 gap-6 sm:grid-cols-2">
           {problems.map((p, i) => (
             <div
               key={p.title}
