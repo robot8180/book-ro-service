@@ -64,7 +64,7 @@ export default function Index() {
                 <span className="ml-3 inline-block rounded-full bg-accent/10 text-accent px-3 py-1 text-xs font-semibold">Limited time offer</span>
               </div>
             </div>
-            <ul className="mt-6 space-y-3 text-base">
+            <ul className="mt-4 space-y-2 text-base">
               <Bullet>Includes Full Water Purifier Checkup</Bullet>
               <Bullet>Service & spare part charges extra as per rate card</Bullet>
               <Bullet>Save Up To 50% on Annual Maintenance (AMC)</Bullet>
