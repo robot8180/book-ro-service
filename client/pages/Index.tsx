@@ -188,7 +188,7 @@ export default function Index() {
               </div>
             </div>
           </div>
-          <div className="mt-12 pt-12 border-t border-border">
+          <div className="mt-8 pt-8 border-t border-border">
             <div className="bg-gradient-to-r from-primary/5 to-accent/5 rounded-xl p-8 text-center">
               <p className="text-lg text-foreground mb-8">
                 <span className="font-bold text-primary">Professional Service Center</span> — We provide <span className="font-semibold">authentic RO service</span> with specially trained technicians, <span className="font-semibold">transparent pricing</span>, and <span className="font-semibold text-green-600">customer satisfaction guarantee</span>.
