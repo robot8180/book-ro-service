@@ -327,7 +327,7 @@ export default function Index() {
           ))}
         </div>
 
-        <div className="mt-10 text-center">
+        <div className="mt-6 text-center">
           <a href="tel:+911169314185" className="rounded-full bg-accent px-8 py-3 font-semibold text-white shadow hover:bg-accent/90">
             Call to Subscribe
           </a>
