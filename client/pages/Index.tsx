@@ -197,7 +197,7 @@ export default function Index() {
       </section>
 
       {/* Problems */}
-      <section className="container py-16 md:py-24">
+      <section className="container py-6 md:py-8">
         <h2 className="text-center text-3xl font-extrabold tracking-tight text-primary md:text-4xl">
           Facing the Below Problems?
         </h2>
