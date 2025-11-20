@@ -132,7 +132,7 @@ export default function Index() {
       </section>
 
       {/* Trust & Credibility */}
-      <section className="bg-gradient-to-br from-primary/8 via-accent/5 to-primary/8 py-16 md:py-20 pb-8 md:pb-10 relative overflow-hidden">
+      <section className="bg-gradient-to-br from-primary/8 via-accent/5 to-primary/8 py-10 md:py-14 pb-4 md:pb-6 relative overflow-hidden">
         <div className="absolute inset-0 opacity-30">
           <div className="absolute top-10 left-10 w-72 h-72 bg-primary/10 rounded-full blur-3xl"></div>
           <div className="absolute bottom-10 right-10 w-96 h-96 bg-accent/10 rounded-full blur-3xl"></div>
@@ -232,7 +232,7 @@ export default function Index() {
       </section>
 
       {/* Our Service Commitment */}
-      <section className="bg-gradient-to-b from-transparent via-primary/5 to-transparent py-16 md:py-24">
+      <section className="bg-gradient-to-b from-transparent via-primary/5 to-transparent py-8 md:py-12">
         <div className="container">
           <div className="mx-auto max-w-4xl">
             <div className="text-center mb-16">
@@ -258,7 +258,7 @@ export default function Index() {
       </section>
 
       {/* Plans summary */}
-      <section className="container py-16 md:py-24">
+      <section className="container py-8 md:py-12">
         <h2 className="text-center text-3xl font-extrabold tracking-tight md:text-4xl">Subscription Plans</h2>
         <p className="mx-auto mt-4 max-w-2xl text-center text-muted-foreground">
           Pick a plan that matches your family size. Save with our AMCs and keep water pure year-round.
@@ -335,7 +335,7 @@ export default function Index() {
       </section>
 
       {/* Reviews */}
-      <section className="container py-16 md:py-24">
+      <section className="container py-8 md:py-12">
         <h2 className="text-center text-3xl font-extrabold tracking-tight md:text-4xl">What our customers say</h2>
         <p className="mx-auto mt-4 max-w-2xl text-center text-muted-foreground">Real reviews from customers who booked our service.</p>
         <div className="mx-auto mt-8">
