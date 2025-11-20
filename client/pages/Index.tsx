@@ -146,44 +146,44 @@ export default function Index() {
           </div>
           <div className="grid gap-8 md:grid-cols-3">
             <div className="group relative">
-              <div className="absolute inset-0 bg-gradient-to-r from-primary/20 to-accent/20 rounded-2xl blur-lg opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
-              <div className="relative rounded-2xl bg-white p-8 shadow-md ring-1 ring-border transform transition-all duration-300 group-hover:scale-105 group-hover:shadow-xl">
+              <div className="absolute inset-0 bg-gradient-to-br from-primary/20 to-primary/5 rounded-2xl blur-lg opacity-0 group-hover:opacity-100 transition-all duration-300"></div>
+              <div className="relative rounded-2xl bg-white p-8 shadow-md ring-1 ring-border transform transition-all duration-300 group-hover:shadow-2xl group-hover:-translate-y-2">
                 <div className="flex items-center justify-center mb-6">
-                  <div className="w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center animate-bounce" style={{ animationDelay: '0s' }}>
-                    <span className="text-3xl font-extrabold text-primary">16</span>
+                  <div className="w-20 h-20 rounded-full bg-gradient-to-br from-primary/10 to-primary/5 flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
+                    <span className="text-4xl font-extrabold text-primary animate-pulse">16+</span>
                   </div>
                 </div>
                 <div className="text-center">
-                  <div className="text-lg font-semibold text-foreground">Years of Experience</div>
-                  <div className="mt-2 text-sm text-muted-foreground">Serving Hyderabad & nearby regions with excellence</div>
+                  <h3 className="text-lg font-bold text-foreground">Years of Experience</h3>
+                  <p className="mt-3 text-sm text-muted-foreground leading-relaxed">Serving Hyderabad & nearby regions with consistent excellence and customer satisfaction</p>
                 </div>
               </div>
             </div>
             <div className="group relative">
-              <div className="absolute inset-0 bg-gradient-to-r from-green-200/30 to-emerald-200/30 rounded-2xl blur-lg opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
-              <div className="relative rounded-2xl bg-white p-8 shadow-md ring-1 ring-border transform transition-all duration-300 group-hover:scale-105 group-hover:shadow-xl">
+              <div className="absolute inset-0 bg-gradient-to-br from-green-200/30 to-emerald-100/20 rounded-2xl blur-lg opacity-0 group-hover:opacity-100 transition-all duration-300"></div>
+              <div className="relative rounded-2xl bg-white p-8 shadow-md ring-1 ring-border transform transition-all duration-300 group-hover:shadow-2xl group-hover:-translate-y-2">
                 <div className="flex items-center justify-center mb-6">
-                  <div className="w-16 h-16 rounded-full bg-green-100 flex items-center justify-center animate-pulse">
-                    <CheckCircle2 className="h-8 w-8 text-green-600" />
+                  <div className="w-20 h-20 rounded-full bg-green-100 flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
+                    <CheckCircle2 className="h-10 w-10 text-green-600 animate-pulse" />
                   </div>
                 </div>
                 <div className="text-center">
-                  <div className="text-lg font-semibold text-foreground">Registered & Authorized</div>
-                  <div className="mt-2 text-sm text-muted-foreground">Fully registered with GST & official certifications</div>
+                  <h3 className="text-lg font-bold text-foreground">Registered & Authorized</h3>
+                  <p className="mt-3 text-sm text-muted-foreground leading-relaxed">Startup India & MSME registered with GST and official government certifications</p>
                 </div>
               </div>
             </div>
             <div className="group relative">
-              <div className="absolute inset-0 bg-gradient-to-r from-accent/20 to-primary/20 rounded-2xl blur-lg opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
-              <div className="relative rounded-2xl bg-white p-8 shadow-md ring-1 ring-border transform transition-all duration-300 group-hover:scale-105 group-hover:shadow-xl">
+              <div className="absolute inset-0 bg-gradient-to-br from-accent/20 to-amber/10 rounded-2xl blur-lg opacity-0 group-hover:opacity-100 transition-all duration-300"></div>
+              <div className="relative rounded-2xl bg-white p-8 shadow-md ring-1 ring-border transform transition-all duration-300 group-hover:shadow-2xl group-hover:-translate-y-2">
                 <div className="flex items-center justify-center mb-6">
-                  <div className="w-16 h-16 rounded-full bg-accent/10 flex items-center justify-center animate-bounce" style={{ animationDelay: '0.2s' }}>
-                    <span className="text-3xl font-extrabold text-accent">47K</span>
+                  <div className="w-20 h-20 rounded-full bg-gradient-to-br from-accent/10 to-amber/5 flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
+                    <span className="text-4xl font-extrabold text-accent animate-pulse">47K+</span>
                   </div>
                 </div>
                 <div className="text-center">
-                  <div className="text-lg font-semibold text-foreground">ROs Installed</div>
-                  <div className="mt-2 text-sm text-muted-foreground">Trusted by thousands of families across the region</div>
+                  <h3 className="text-lg font-bold text-foreground">ROs Installed</h3>
+                  <p className="mt-3 text-sm text-muted-foreground leading-relaxed">Trusted by thousands of families across Hyderabad and neighboring regions</p>
                 </div>
               </div>
             </div>
