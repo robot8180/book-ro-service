@@ -144,7 +144,7 @@ export default function Index() {
             </h2>
             <p className="text-base text-muted-foreground max-w-3xl mx-auto">Over 16 years of proven expertise, government registrations, and thousands of satisfied customers across Hyderabad.</p>
           </div>
-          <div className="grid gap-8 md:grid-cols-3">
+          <div className="grid gap-6 md:grid-cols-3">
             <div className="group relative">
               <div className="absolute inset-0 bg-gradient-to-br from-primary/20 to-primary/5 rounded-2xl blur-lg opacity-0 group-hover:opacity-100 transition-all duration-300"></div>
               <div className="relative rounded-2xl bg-white p-8 shadow-md ring-1 ring-border transform transition-all duration-300 group-hover:shadow-2xl group-hover:-translate-y-2">
