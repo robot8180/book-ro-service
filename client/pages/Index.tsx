@@ -138,11 +138,11 @@ export default function Index() {
           <div className="absolute bottom-10 right-10 w-96 h-96 bg-accent/10 rounded-full blur-3xl"></div>
         </div>
         <div className="container relative z-10">
-          <div className="text-center mb-16">
-            <h2 className="text-3xl md:text-4xl font-extrabold tracking-tight mb-4">
+          <div className="text-center mb-10">
+            <h2 className="text-2xl md:text-3xl font-extrabold tracking-tight mb-2">
               <span className="text-primary">Why Trust</span> <span className="text-foreground">Water Purifier Service Centre?</span>
             </h2>
-            <p className="text-lg text-muted-foreground max-w-3xl mx-auto">Over 16 years of proven expertise, government registrations, and thousands of satisfied customers across Hyderabad. We are the most trusted and authentic water purifier service provider in the region.</p>
+            <p className="text-base text-muted-foreground max-w-3xl mx-auto">Over 16 years of proven expertise, government registrations, and thousands of satisfied customers across Hyderabad.</p>
           </div>
           <div className="grid gap-8 md:grid-cols-3">
             <div className="group relative">
