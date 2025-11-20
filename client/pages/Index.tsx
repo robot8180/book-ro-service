@@ -188,9 +188,20 @@ export default function Index() {
           </div>
           <div className="mt-12 pt-12 border-t border-border">
             <div className="bg-gradient-to-r from-primary/5 to-accent/5 rounded-xl p-8 text-center">
-              <p className="text-lg text-foreground">
+              <p className="text-lg text-foreground mb-8">
                 <span className="font-bold text-primary">Professional Service Center</span> — We provide <span className="font-semibold">authentic RO service</span> with specially trained technicians, <span className="font-semibold">transparent pricing</span>, and <span className="font-semibold text-green-600">customer satisfaction guarantee</span>.
               </p>
+              <div className="flex flex-col sm:flex-row items-center justify-center gap-8">
+                <div className="flex flex-col items-center">
+                  <img src="https://cdn.builder.io/api/v1/image/assets%2F149006f4100f464682006e677a9bbb4c%2F5182dd5fc3444fa39e95bc80963d2f70?format=webp&width=800" alt="Startup India Logo" className="h-20 object-contain mb-2" />
+                  <span className="text-xs font-semibold text-muted-foreground">Startup India Registered</span>
+                </div>
+                <div className="h-16 w-px bg-border hidden sm:block"></div>
+                <div className="flex flex-col items-center">
+                  <img src="https://cdn.builder.io/api/v1/image/assets%2F149006f4100f464682006e677a9bbb4c%2Fd00e1b273e9746f69f6a5a7dd9733915?format=webp&width=800" alt="MSME Logo" className="h-20 object-contain mb-2" />
+                  <span className="text-xs font-semibold text-muted-foreground">MSME Registered</span>
+                </div>
+              </div>
             </div>
           </div>
         </div>
