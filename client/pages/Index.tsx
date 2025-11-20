@@ -259,8 +259,8 @@ export default function Index() {
 
       {/* Plans summary */}
       <section className="container py-8 md:py-12">
-        <h2 className="text-center text-3xl font-extrabold tracking-tight md:text-4xl">Subscription Plans</h2>
-        <p className="mx-auto mt-4 max-w-2xl text-center text-muted-foreground">
+        <h2 className="text-center text-2xl md:text-3xl font-extrabold tracking-tight">Subscription Plans</h2>
+        <p className="mx-auto mt-2 max-w-2xl text-center text-sm text-muted-foreground">
           Pick a plan that matches your family size. Save with our AMCs and keep water pure year-round.
         </p>
 
