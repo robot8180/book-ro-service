@@ -5,7 +5,10 @@ function Brand() {
   return (
     <Link to="/" className="flex items-center gap-2 font-extrabold text-base md:text-lg text-primary">
       <Droplets className="h-8 w-8 text-accent" />
-      <span>Water Purifier Service Centre</span>
+      <div className="flex flex-col leading-tight">
+        <span>Water Purifier</span>
+        <span>Service Centre</span>
+      </div>
     </Link>
   );
 }
