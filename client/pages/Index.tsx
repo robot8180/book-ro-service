@@ -265,7 +265,7 @@ export default function Index() {
         </p>
 
         {/* Benefits highlight */}
-        <div className="mx-auto mt-6 max-w-4xl rounded-2xl bg-gradient-to-r from-primary/10 to-accent/10 p-6 shadow-md ring-1 ring-border flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div className="mx-auto mt-4 max-w-4xl rounded-2xl bg-gradient-to-r from-primary/10 to-accent/10 p-6 shadow-md ring-1 ring-border flex flex-col sm:flex-row items-center justify-between gap-4">
           <div>
             <div className="text-lg font-semibold">Why AMC? Benefits of subscribing</div>
             <ul className="mt-3 space-y-2 text-sm text-muted-foreground">
