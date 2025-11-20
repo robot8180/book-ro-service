@@ -132,31 +132,64 @@ export default function Index() {
       </section>
 
       {/* Trust & Credibility */}
-      <section className="bg-muted/40 py-12 md:py-16">
-        <div className="container">
-          <div className="rounded-2xl bg-white p-8 md:p-12 shadow-sm ring-1 ring-border">
-            <div className="grid gap-8 md:grid-cols-3">
-              <div className="text-center">
-                <div className="text-4xl font-extrabold text-primary">16+</div>
-                <div className="mt-2 text-sm font-semibold text-foreground">Years of Experience</div>
-                <div className="mt-1 text-xs text-muted-foreground">Serving Hyderabad & nearby regions</div>
-              </div>
-              <div className="text-center">
-                <div className="flex items-center justify-center gap-2 mb-2">
-                  <CheckCircle2 className="h-6 w-6 text-green-600" />
+      <section className="bg-gradient-to-br from-primary/8 via-accent/5 to-primary/8 py-16 md:py-24 relative overflow-hidden">
+        <div className="absolute inset-0 opacity-30">
+          <div className="absolute top-10 left-10 w-72 h-72 bg-primary/10 rounded-full blur-3xl"></div>
+          <div className="absolute bottom-10 right-10 w-96 h-96 bg-accent/10 rounded-full blur-3xl"></div>
+        </div>
+        <div className="container relative z-10">
+          <div className="text-center mb-12">
+            <h2 className="text-3xl md:text-4xl font-extrabold text-primary mb-3">Why Trust Us?</h2>
+            <p className="text-muted-foreground max-w-2xl mx-auto">Established professional service center with years of proven expertise and customer satisfaction</p>
+          </div>
+          <div className="grid gap-8 md:grid-cols-3">
+            <div className="group relative">
+              <div className="absolute inset-0 bg-gradient-to-r from-primary/20 to-accent/20 rounded-2xl blur-lg opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+              <div className="relative rounded-2xl bg-white p-8 shadow-md ring-1 ring-border transform transition-all duration-300 group-hover:scale-105 group-hover:shadow-xl">
+                <div className="flex items-center justify-center mb-6">
+                  <div className="w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center animate-bounce" style={{ animationDelay: '0s' }}>
+                    <span className="text-3xl font-extrabold text-primary">16</span>
+                  </div>
                 </div>
-                <div className="text-sm font-semibold text-foreground">Registered & Authorized</div>
-                <div className="mt-1 text-xs text-muted-foreground">Fully registered business with GST & official certifications</div>
-              </div>
-              <div className="text-center">
-                <div className="text-4xl font-extrabold text-primary">47K+</div>
-                <div className="mt-2 text-sm font-semibold text-foreground">ROs Installed</div>
-                <div className="mt-1 text-xs text-muted-foreground">Trusted by thousands of families</div>
+                <div className="text-center">
+                  <div className="text-lg font-semibold text-foreground">Years of Experience</div>
+                  <div className="mt-2 text-sm text-muted-foreground">Serving Hyderabad & nearby regions with excellence</div>
+                </div>
               </div>
             </div>
-            <div className="mt-8 pt-8 border-t text-center">
-              <p className="text-muted-foreground">
-                <span className="font-semibold text-foreground">Professional Service Center</span> — We provide authentic RO service with specially trained technicians, transparent pricing, and customer satisfaction guarantee.
+            <div className="group relative">
+              <div className="absolute inset-0 bg-gradient-to-r from-green-200/30 to-emerald-200/30 rounded-2xl blur-lg opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+              <div className="relative rounded-2xl bg-white p-8 shadow-md ring-1 ring-border transform transition-all duration-300 group-hover:scale-105 group-hover:shadow-xl">
+                <div className="flex items-center justify-center mb-6">
+                  <div className="w-16 h-16 rounded-full bg-green-100 flex items-center justify-center animate-pulse">
+                    <CheckCircle2 className="h-8 w-8 text-green-600" />
+                  </div>
+                </div>
+                <div className="text-center">
+                  <div className="text-lg font-semibold text-foreground">Registered & Authorized</div>
+                  <div className="mt-2 text-sm text-muted-foreground">Fully registered with GST & official certifications</div>
+                </div>
+              </div>
+            </div>
+            <div className="group relative">
+              <div className="absolute inset-0 bg-gradient-to-r from-accent/20 to-primary/20 rounded-2xl blur-lg opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+              <div className="relative rounded-2xl bg-white p-8 shadow-md ring-1 ring-border transform transition-all duration-300 group-hover:scale-105 group-hover:shadow-xl">
+                <div className="flex items-center justify-center mb-6">
+                  <div className="w-16 h-16 rounded-full bg-accent/10 flex items-center justify-center animate-bounce" style={{ animationDelay: '0.2s' }}>
+                    <span className="text-3xl font-extrabold text-accent">47K</span>
+                  </div>
+                </div>
+                <div className="text-center">
+                  <div className="text-lg font-semibold text-foreground">ROs Installed</div>
+                  <div className="mt-2 text-sm text-muted-foreground">Trusted by thousands of families across the region</div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div className="mt-12 pt-12 border-t border-border">
+            <div className="bg-gradient-to-r from-primary/5 to-accent/5 rounded-xl p-8 text-center">
+              <p className="text-lg text-foreground">
+                <span className="font-bold text-primary">Professional Service Center</span> — We provide <span className="font-semibold">authentic RO service</span> with specially trained technicians, <span className="font-semibold">transparent pricing</span>, and <span className="font-semibold text-green-600">customer satisfaction guarantee</span>.
               </p>
             </div>
           </div>
