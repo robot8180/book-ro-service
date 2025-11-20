@@ -96,9 +96,6 @@ export default function Index() {
           </div>
         </div>
 
-        {/* Promo carousel */}
-        <DiscountTicker days={3} />
-        <PromoCarousel offers={promoOffers} />
 
         {/* Live counters below promo */}
         <div className="mx-auto mt-6 max-w-6xl">
