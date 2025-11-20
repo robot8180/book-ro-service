@@ -131,6 +131,38 @@ export default function Index() {
         </div>
       </section>
 
+      {/* Trust & Credibility */}
+      <section className="bg-muted/40 py-12 md:py-16">
+        <div className="container">
+          <div className="rounded-2xl bg-white p-8 md:p-12 shadow-sm ring-1 ring-border">
+            <div className="grid gap-8 md:grid-cols-3">
+              <div className="text-center">
+                <div className="text-4xl font-extrabold text-primary">16+</div>
+                <div className="mt-2 text-sm font-semibold text-foreground">Years of Experience</div>
+                <div className="mt-1 text-xs text-muted-foreground">Serving Hyderabad & nearby regions</div>
+              </div>
+              <div className="text-center">
+                <div className="flex items-center justify-center gap-2 mb-2">
+                  <CheckCircle2 className="h-6 w-6 text-green-600" />
+                </div>
+                <div className="text-sm font-semibold text-foreground">Registered & Authorized</div>
+                <div className="mt-1 text-xs text-muted-foreground">Fully registered business with GST & official certifications</div>
+              </div>
+              <div className="text-center">
+                <div className="text-4xl font-extrabold text-primary">47K+</div>
+                <div className="mt-2 text-sm font-semibold text-foreground">ROs Installed</div>
+                <div className="mt-1 text-xs text-muted-foreground">Trusted by thousands of families</div>
+              </div>
+            </div>
+            <div className="mt-8 pt-8 border-t text-center">
+              <p className="text-muted-foreground">
+                <span className="font-semibold text-foreground">Professional Service Center</span> — We provide authentic RO service with specially trained technicians, transparent pricing, and customer satisfaction guarantee.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* Problems */}
       <section className="container py-16 md:py-24">
         <h2 className="text-center text-3xl font-extrabold tracking-tight text-primary md:text-4xl">
