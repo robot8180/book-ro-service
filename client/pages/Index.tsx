@@ -336,9 +336,9 @@ export default function Index() {
 
       {/* Reviews */}
       <section className="container py-8 md:py-12">
-        <h2 className="text-center text-3xl font-extrabold tracking-tight md:text-4xl">What our customers say</h2>
-        <p className="mx-auto mt-4 max-w-2xl text-center text-muted-foreground">Real reviews from customers who booked our service.</p>
-        <div className="mx-auto mt-8">
+        <h2 className="text-center text-2xl md:text-3xl font-extrabold tracking-tight">What our customers say</h2>
+        <p className="mx-auto mt-2 max-w-2xl text-center text-sm text-muted-foreground">Real reviews from customers who booked our service.</p>
+        <div className="mx-auto mt-6">
           <ReviewsCarousel reviews={reviews} />
         </div>
       </section>
