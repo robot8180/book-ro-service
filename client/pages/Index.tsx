@@ -229,31 +229,28 @@ export default function Index() {
         </div>
       </section>
 
-      {/* Why choose us */}
-      <section className="bg-muted/30 py-16 md:py-24">
+      {/* Our Service Commitment */}
+      <section className="bg-gradient-to-b from-transparent via-primary/5 to-transparent py-16 md:py-24">
         <div className="container">
-          <h2 className="text-center text-3xl font-extrabold tracking-tight md:text-4xl">Why Choose us?</h2>
-          <p className="mx-auto mt-4 max-w-3xl text-center text-muted-foreground">
-            Home Water Purifier Service Center stands out in Hyderabad for transparent pricing, trained technicians and
-            quick doorstep service.
-          </p>
-
-          {/* Animated stat */}
-          <div className="mx-auto mt-6 flex items-center justify-center gap-6">
-            <StatCounter value={47000} label="ROs Installed" />
-            <div className="text-sm text-muted-foreground">|</div>
-            <div className="text-sm text-muted-foreground">16+ Years Experience</div>
-          </div>
-          <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {why.map((w) => (
-              <div key={w.title} className="rounded-2xl bg-white p-6 shadow-sm ring-1 ring-border">
-                <div className="mb-4 inline-flex h-12 w-12 items-center justify-center rounded-full bg-primary/10 text-primary">
-                  {w.icon}
+          <div className="mx-auto max-w-4xl">
+            <div className="text-center mb-16">
+              <h2 className="text-3xl md:text-4xl font-extrabold tracking-tight mb-4">Our Service Commitment</h2>
+              <p className="text-lg text-muted-foreground">What sets us apart from other service centers</p>
+            </div>
+            <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+              {why.map((w, i) => (
+                <div key={w.title} className="group relative">
+                  <div className="absolute inset-0 bg-gradient-to-b from-primary/10 to-transparent rounded-2xl blur opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                  <div className="relative rounded-2xl bg-white p-8 shadow-sm ring-1 ring-border transform transition-all duration-300 group-hover:shadow-lg group-hover:-translate-y-1 h-full">
+                    <div className="mb-6 inline-flex h-14 w-14 items-center justify-center rounded-full bg-primary/10 text-primary group-hover:scale-110 transition-transform duration-300">
+                      {w.icon}
+                    </div>
+                    <h3 className="font-bold text-lg mb-2 text-foreground">{w.title}</h3>
+                    <p className="text-sm text-muted-foreground leading-relaxed">{w.subtitle}</p>
+                  </div>
                 </div>
-                <h3 className="font-semibold">{w.title}</h3>
-                <p className="mt-1 text-sm text-muted-foreground">{w.subtitle}</p>
-              </div>
-            ))}
+              ))}
+            </div>
           </div>
         </div>
       </section>
