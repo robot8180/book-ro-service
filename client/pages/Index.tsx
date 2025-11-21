@@ -485,7 +485,7 @@ const plans = [
 
 const reviews = [
   { name: "Suresh K.", location: "HITEC City, Hyderabad", avatar: "https://cdn.builder.io/api/v1/image/assets%2F149006f4100f464682006e677a9bbb4c%2Ff9259890be324aaab65ad2e4eb9d3e7c?format=webp&width=800", rating: 5, text: "Quick and professional service. Technician fixed our RO in under 30 minutes. Highly recommend!" },
-  { name: "Neha R.", location: "Secunderabad", avatar: "/avatar2.svg", rating: 4, text: "Good pricing and transparent charges. The team replaced the filters quickly." },
+  { name: "Neha R.", location: "Secunderabad", avatar: "https://cdn.builder.io/api/v1/image/assets%2F149006f4100f464682006e677a9bbb4c%2F320bbe073f2843cb809710d2089dbf3f?format=webp&width=800", rating: 4, text: "Good pricing and transparent charges. The team replaced the filters quickly." },
   { name: "Amit P.", location: "Madhapur", avatar: "/avatar3.svg", rating: 5, text: "Excellent AMC plans. Regular servicing solved our water taste issue." },
   { name: "Priya S.", location: "Banjara Hills", avatar: "/avatar1.svg", rating: 5, text: "Very professional and punctual team. They explained the issue clearly and left the place clean. Highly satisfied with the service." },
 ];
