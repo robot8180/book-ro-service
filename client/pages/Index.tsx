@@ -258,14 +258,12 @@ export default function Index() {
 
         <div className="mx-auto mt-8 grid max-w-6xl gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {plans.map((pl) => (
-            <div key={pl.name} className={`relative rounded-2xl overflow-hidden transition-all duration-300 hover:shadow-xl hover:-translate-y-1 ${pl.popular ? 'ring-2 ring-accent shadow-lg bg-gradient-to-br from-white to-accent/5' : 'bg-white border border-primary/20 hover:border-primary/40'}`}>
+            <div key={pl.name} className={`relative rounded-2xl overflow-hidden transition-all duration-300 hover:shadow-xl hover:-translate-y-1 p-6 ${pl.popular ? 'ring-2 ring-accent shadow-lg bg-gradient-to-br from-white to-accent/5' : 'bg-white border border-primary/20 hover:border-primary/40'}`}>
               {pl.popular && (
-                <div className="absolute -left-3 -top-3 rotate-12 rounded-md bg-primary px-3 py-1 text-xs font-bold text-primary-foreground shadow-lg animate-bounce motion-reduce:animate-none">
-                  <span className="inline-flex items-center gap-1">
-                    <span className="hidden sm:inline">🔥</span>
-                    Most Popular
-                  </span>
-                </div>
+                <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-primary to-accent"></div>
+              )}
+              {pl.popular && (
+                <div className="inline-block mb-4 px-3 py-1 rounded-full bg-accent/10 text-accent text-xs font-bold">⭐ Best Value</div>
               )}
 
               <div className="flex items-baseline justify-between">
