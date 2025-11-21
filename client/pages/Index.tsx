@@ -49,49 +49,53 @@ export default function Index() {
   return (
     <div>
       {/* Hero */}
-      <section className="relative">
-        <div className="container grid gap-6 py-6 md:py-8 md:grid-cols-2 md:items-center">
+      <section className="relative overflow-hidden bg-gradient-to-b from-primary/10 via-transparent to-transparent">
+        <div className="absolute inset-0 opacity-20">
+          <div className="absolute top-0 left-0 w-96 h-96 bg-primary/30 rounded-full blur-3xl"></div>
+          <div className="absolute bottom-0 right-0 w-96 h-96 bg-accent/30 rounded-full blur-3xl"></div>
+        </div>
+        <div className="container relative z-10 grid gap-8 py-8 md:py-12 md:grid-cols-2 md:items-center">
           <div>
-            <p className="text-sm font-semibold text-accent">at Just</p>
-            <h1 className="mt-2 text-4xl font-extrabold tracking-tight md:text-5xl">
-              Get <span className="text-primary">RO Service Technician</span>
-              <br /> at Your Doorstep
+            <div className="inline-block mb-4 px-4 py-2 rounded-full bg-accent/15 text-accent text-xs font-bold uppercase tracking-wider">⚡ Expert Service · 16+ Years</div>
+            <h1 className="text-5xl md:text-6xl font-extrabold tracking-tight leading-tight">
+              Professional Water Purifier Service at Your <span className="text-accent">Doorstep</span>
             </h1>
-            <div className="mt-2 flex items-center gap-4">
-              <div className="flex items-baseline gap-3">
-                <span className="line-through text-muted-foreground/60 text-2xl font-black">₹ 399</span>
-                <span className="text-3xl sm:text-4xl font-extrabold text-accent animate-pulse">₹ 299*</span>
-                <span className="ml-3 inline-block rounded-full bg-accent/10 text-accent px-3 py-1 text-xs font-semibold">Limited time offer</span>
+            <p className="mt-4 text-lg text-muted-foreground max-w-lg">Get your RO serviced by certified technicians. Fast, transparent, and reliable.</p>
+
+            <div className="mt-6 p-4 rounded-2xl bg-white/50 backdrop-blur border border-white/20">
+              <div className="flex items-baseline gap-4">
+                <span className="line-through text-muted-foreground/50 text-xl font-semibold">₹ 399</span>
+                <span className="text-4xl md:text-5xl font-black text-accent">₹ 299</span>
+                <span className="text-sm font-semibold text-muted-foreground">*First Service</span>
               </div>
             </div>
-            <ul className="mt-4 space-y-2 text-base">
-              <Bullet>Includes Full Water Purifier Checkup</Bullet>
-              <Bullet>Service & spare part charges extra as per rate card</Bullet>
-              <Bullet>Save Up To 50% on Annual Maintenance (AMC)</Bullet>
-              <Bullet>Branded & Non-Branded RO Authentic Service</Bullet>
-              <Bullet>Installation, Repair & Relocation Services</Bullet>
+
+            <ul className="mt-6 space-y-3">
+              <Bullet>Full Water Purifier Checkup Included</Bullet>
+              <Bullet>Same-Day Service Available</Bullet>
+              <Bullet>Transparent & Upfront Pricing</Bullet>
+              <Bullet>Trained & Certified Technicians</Bullet>
             </ul>
-            <div className="mt-4 flex flex-wrap gap-3">
+
+            <div className="mt-8 flex flex-col sm:flex-row gap-4">
               <a
                 href="tel:+911169314185"
-                className="inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3 font-semibold text-primary-foreground shadow hover:bg-primary/90"
+                className="group inline-flex items-center justify-center gap-2 rounded-lg bg-gradient-to-r from-primary to-primary/80 px-8 py-4 font-semibold text-white shadow-lg hover:shadow-xl transition-all hover:scale-105"
               >
-                <Phone className="h-5 w-5" /> Book/Call Now
+                <Phone className="h-5 w-5" /> Book Now
               </a>
               <a
                 href="tel:+911169314185"
-                className="inline-flex items-center gap-2 rounded-full border border-primary px-6 py-3 font-semibold text-primary hover:bg-primary/5"
+                className="inline-flex items-center justify-center gap-2 rounded-lg border-2 border-primary px-8 py-4 font-semibold text-primary hover:bg-primary/5 transition-colors"
               >
-                For Booking Call +911169314185
+                Call: +911169314185
               </a>
             </div>
           </div>
-          <div className="relative">
-            <div className="w-full rounded-2xl overflow-hidden bg-gradient-to-r from-primary/6 to-accent/6">
-              <img src="https://cdn.builder.io/api/v1/image/assets%2F149006f4100f464682006e677a9bbb4c%2Fe10cd6a67a52405ba85b0c3a7fa6135c?format=webp&width=800" alt="Water purifier" className="w-full h-44 md:h-72 lg:h-96 object-contain" />
-            </div>
-            <div className="pointer-events-none absolute -right-2 -top-3 hidden select-none md:block">
-              <span className="rotate-12 text-2xl font-bold text-sky-600">Stay Healthy</span>
+          <div className="relative hidden md:block">
+            <div className="absolute -inset-4 bg-gradient-to-r from-primary/20 to-accent/20 rounded-3xl blur-2xl opacity-50"></div>
+            <div className="relative w-full rounded-3xl overflow-hidden bg-gradient-to-br from-primary/10 to-accent/10 p-8">
+              <img src="https://cdn.builder.io/api/v1/image/assets%2F149006f4100f464682006e677a9bbb4c%2Fe10cd6a67a52405ba85b0c3a7fa6135c?format=webp&width=800" alt="Water purifier" className="w-full h-96 object-contain" />
             </div>
           </div>
         </div>
