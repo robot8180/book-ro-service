@@ -8,7 +8,7 @@ export default function Footer() {
         paddingBottom: "calc(env(safe-area-inset-bottom, 0px) + 1rem)",
         boxSizing: "border-box",
       }}
-      className="bg-white/95 text-foreground"
+      className="bg-gradient-to-br from-primary/20 via-white to-accent/10 text-foreground border-t border-primary/15"
     >
       <div className="container py-12 grid gap-8 sm:grid-cols-2 md:grid-cols-5">
         {/* About / Logo */}
