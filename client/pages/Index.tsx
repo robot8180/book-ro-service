@@ -151,8 +151,8 @@ export default function Index() {
               <p className="text-sm text-muted-foreground">Serving Hyderabad & nearby regions with consistent excellence and customer satisfaction</p>
             </div>
             <div className="group rounded-2xl bg-gradient-to-br from-green-50 to-emerald-50 p-8 border border-green-200 hover:border-green-300 transition-all hover:shadow-lg hover:-translate-y-1">
-              <div className="inline-block mb-3 p-3 rounded-lg bg-green-100">
-                <CheckCircle2 className="h-6 w-6 text-green-600" />
+              <div className="inline-block mb-3">
+                <img src="https://cdn.builder.io/api/v1/image/assets%2F149006f4100f464682006e677a9bbb4c%2Fa2347fe24a7c4a41b7076f5928cfd6bd?format=webp&width=800" alt="Registered & Authorized" className="h-16 w-16 object-contain" />
               </div>
               <h3 className="text-lg font-bold text-foreground mb-2">Registered & Authorized</h3>
               <p className="text-sm text-muted-foreground">Startup India & MSME registered with GST and official government certifications</p>
