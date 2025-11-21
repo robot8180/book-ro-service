@@ -23,7 +23,7 @@ const nav = [
 
 export default function Header() {
   return (
-    <header className="sticky top-0 z-40 w-full border-b bg-white/90 backdrop-blur supports-[backdrop-filter]:bg-white/60">
+    <header className="sticky top-0 z-40 w-full border-b border-primary/15 bg-white/95 backdrop-blur supports-[backdrop-filter]:bg-white/80">
       <div className="container flex h-16 items-center justify-between">
         <Brand />
         <nav className="hidden md:flex items-center gap-6 text-sm font-medium">
