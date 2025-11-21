@@ -136,17 +136,13 @@ export default function Index() {
       </section>
 
       {/* Trust & Credibility */}
-      <section className="bg-gradient-to-br from-primary/8 via-accent/5 to-primary/8 py-10 md:py-14 pb-4 md:pb-6 relative overflow-hidden">
-        <div className="absolute inset-0 opacity-30">
-          <div className="absolute top-10 left-10 w-72 h-72 bg-primary/10 rounded-full blur-3xl"></div>
-          <div className="absolute bottom-10 right-10 w-96 h-96 bg-accent/10 rounded-full blur-3xl"></div>
-        </div>
-        <div className="container relative z-10">
-          <div className="text-center mb-10">
-            <h2 className="text-2xl md:text-3xl font-extrabold tracking-tight mb-2">
-              <span className="text-primary">Why Trust</span> <span className="text-foreground">Water Purifier Service Centre?</span>
+      <section className="bg-white py-12 md:py-16">
+        <div className="container">
+          <div className="text-center mb-12">
+            <h2 className="text-3xl md:text-4xl font-extrabold tracking-tight mb-3">
+              Why Choose <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-accent">Water Purifier Service Centre?</span>
             </h2>
-            <p className="text-base text-muted-foreground max-w-3xl mx-auto">Over 16 years of proven expertise, government registrations, and thousands of satisfied customers across Hyderabad.</p>
+            <p className="text-lg text-muted-foreground max-w-2xl mx-auto">Industry-leading expertise with government certifications and proven customer trust</p>
           </div>
           <div className="grid gap-6 md:grid-cols-3">
             <div className="group relative">
