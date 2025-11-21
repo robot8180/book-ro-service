@@ -170,12 +170,12 @@ export default function Index() {
               </p>
               <div className="flex flex-col sm:flex-row items-center justify-center gap-8">
                 <div className="flex flex-col items-center">
-                  <img src="https://cdn.builder.io/api/v1/image/assets%2F149006f4100f464682006e677a9bbb4c%2F5182dd5fc3444fa39e95bc80963d2f70?format=webp&width=800" alt="Startup India Logo" className="h-20 object-contain mb-2" style={{ mixBlendMode: 'lighten' }} />
+                  <img src="https://cdn.builder.io/api/v1/image/assets%2F149006f4100f464682006e677a9bbb4c%2F5182dd5fc3444fa39e95bc80963d2f70?format=webp&width=800" alt="Startup India Logo" className="h-20 object-contain mb-2" style={{ mixBlendMode: 'multiply', filter: 'brightness(0.95) contrast(1.1)' }} />
                   <span className="text-xs font-semibold text-muted-foreground">Startup India Registered</span>
                 </div>
                 <div className="h-16 w-px bg-border hidden sm:block"></div>
                 <div className="flex flex-col items-center">
-                  <img src="https://cdn.builder.io/api/v1/image/assets%2F149006f4100f464682006e677a9bbb4c%2Fd00e1b273e9746f69f6a5a7dd9733915?format=webp&width=800" alt="MSME Logo" className="h-20 object-contain mb-2" style={{ mixBlendMode: 'lighten' }} />
+                  <img src="https://cdn.builder.io/api/v1/image/assets%2F149006f4100f464682006e677a9bbb4c%2Fd00e1b273e9746f69f6a5a7dd9733915?format=webp&width=800" alt="MSME Logo" className="h-20 object-contain mb-2" style={{ mixBlendMode: 'multiply', filter: 'brightness(0.95) contrast(1.1)' }} />
                   <span className="text-xs font-semibold text-muted-foreground">MSME Registered</span>
                 </div>
               </div>
