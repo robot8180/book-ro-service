@@ -214,27 +214,22 @@ export default function Index() {
       </section>
 
       {/* Our Service Commitment */}
-      <section className="bg-gradient-to-b from-transparent via-primary/5 to-transparent py-8 md:py-12">
+      <section className="py-12 md:py-16 bg-white">
         <div className="container">
-          <div className="mx-auto max-w-4xl">
-            <div className="text-center mb-10">
-              <h2 className="text-2xl md:text-3xl font-extrabold tracking-tight mb-2">Our Service Commitment</h2>
-              <p className="text-base text-muted-foreground">What sets us apart from other service centers</p>
-            </div>
-            <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-              {why.map((w, i) => (
-                <div key={w.title} className="group relative">
-                  <div className="absolute inset-0 bg-gradient-to-b from-primary/10 to-transparent rounded-2xl blur opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
-                  <div className="relative rounded-2xl bg-white p-8 shadow-sm ring-1 ring-border transform transition-all duration-300 group-hover:shadow-lg group-hover:-translate-y-1 h-full">
-                    <div className="mb-6 inline-flex h-14 w-14 items-center justify-center rounded-full bg-primary/10 text-primary group-hover:scale-110 transition-transform duration-300">
-                      {w.icon}
-                    </div>
-                    <h3 className="font-bold text-lg mb-2 text-foreground">{w.title}</h3>
-                    <p className="text-sm text-muted-foreground leading-relaxed">{w.subtitle}</p>
-                  </div>
+          <div className="text-center mb-12">
+            <h2 className="text-3xl md:text-4xl font-extrabold tracking-tight mb-3">Why We Stand Out</h2>
+            <p className="text-lg text-muted-foreground max-w-2xl mx-auto">Quality service that goes beyond expectations</p>
+          </div>
+          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            {why.map((w) => (
+              <div key={w.title} className="group rounded-xl bg-gradient-to-br from-white to-primary/5 p-6 border border-primary/15 hover:border-primary/40 hover:shadow-lg transition-all hover:-translate-y-1">
+                <div className="mb-4 inline-flex h-12 w-12 items-center justify-center rounded-lg bg-primary/15 text-primary group-hover:bg-primary/25 transition-colors">
+                  {w.icon}
                 </div>
-              ))}
-            </div>
+                <h3 className="font-bold text-foreground mb-2">{w.title}</h3>
+                <p className="text-sm text-muted-foreground leading-relaxed">{w.subtitle}</p>
+              </div>
+            ))}
           </div>
         </div>
       </section>
