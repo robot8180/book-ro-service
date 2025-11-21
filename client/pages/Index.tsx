@@ -310,11 +310,15 @@ export default function Index() {
       </section>
 
       {/* Reviews */}
-      <section className="container py-8 md:py-12">
-        <h2 className="text-center text-2xl md:text-3xl font-extrabold tracking-tight">What our customers say</h2>
-        <p className="mx-auto mt-2 max-w-2xl text-center text-sm text-muted-foreground">Real reviews from customers who booked our service.</p>
-        <div className="mx-auto mt-6">
-          <ReviewsCarousel reviews={reviews} />
+      <section className="py-12 md:py-16 bg-gradient-to-br from-primary/5 to-accent/5">
+        <div className="container">
+          <div className="text-center mb-10">
+            <h2 className="text-3xl md:text-4xl font-extrabold tracking-tight mb-3">Loved by <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-accent">Our Customers</span></h2>
+            <p className="text-lg text-muted-foreground max-w-2xl mx-auto">Real experiences from families who trust us with their water purifiers</p>
+          </div>
+          <div className="mx-auto mt-8">
+            <ReviewsCarousel reviews={reviews} />
+          </div>
         </div>
       </section>
     </div>
