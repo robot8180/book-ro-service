@@ -256,9 +256,9 @@ export default function Index() {
           </div>
         </div>
 
-        <div className="mx-auto mt-6 grid max-w-6xl gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mx-auto mt-8 grid max-w-6xl gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {plans.map((pl) => (
-            <div key={pl.name} className={`relative rounded-2xl bg-white p-6 shadow-sm ring-1 ring-border transform transition-all duration-300 hover:scale-105 hover:shadow-lg hover:ring-2 ${pl.popular ? 'border-primary' : ''}`}>
+            <div key={pl.name} className={`relative rounded-2xl overflow-hidden transition-all duration-300 hover:shadow-xl hover:-translate-y-1 ${pl.popular ? 'ring-2 ring-accent shadow-lg bg-gradient-to-br from-white to-accent/5' : 'bg-white border border-primary/20 hover:border-primary/40'}`}>
               {pl.popular && (
                 <div className="absolute -left-3 -top-3 rotate-12 rounded-md bg-primary px-3 py-1 text-xs font-bold text-primary-foreground shadow-lg animate-bounce motion-reduce:animate-none">
                   <span className="inline-flex items-center gap-1">
