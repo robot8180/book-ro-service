@@ -16,7 +16,7 @@ export default function Footer() {
           <div className="flex items-center gap-3">
             <Link to="/" className="flex items-center gap-2 font-extrabold text-xl md:text-2xl text-primary">
               <Droplets className="h-6 w-6 text-accent" />
-              <span>RO Service</span>
+              <span>Water Purifier Service Centre</span>
             </Link>
           </div>
           <p className="mt-4 text-sm text-muted-foreground">
