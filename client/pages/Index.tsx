@@ -145,47 +145,22 @@ export default function Index() {
             <p className="text-lg text-muted-foreground max-w-2xl mx-auto">Industry-leading expertise with government certifications and proven customer trust</p>
           </div>
           <div className="grid gap-6 md:grid-cols-3">
-            <div className="group relative">
-              <div className="absolute inset-0 bg-gradient-to-br from-primary/20 to-primary/5 rounded-2xl blur-lg opacity-0 group-hover:opacity-100 transition-all duration-300"></div>
-              <div className="relative rounded-2xl bg-white p-8 shadow-md ring-1 ring-border transform transition-all duration-300 group-hover:shadow-2xl group-hover:-translate-y-2">
-                <div className="flex items-center justify-center mb-6">
-                  <div className="w-20 h-20 rounded-full bg-gradient-to-br from-primary/10 to-primary/5 flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
-                    <span className="text-4xl font-extrabold text-primary animate-pulse">16+</span>
-                  </div>
-                </div>
-                <div className="text-center">
-                  <h3 className="text-lg font-bold text-foreground">Years of Experience</h3>
-                  <p className="mt-3 text-sm text-muted-foreground leading-relaxed">Serving Hyderabad & nearby regions with consistent excellence and customer satisfaction</p>
-                </div>
-              </div>
+            <div className="group rounded-2xl bg-gradient-to-br from-primary/10 to-primary/5 p-8 border border-primary/20 hover:border-primary/40 transition-all hover:shadow-lg hover:-translate-y-1">
+              <div className="text-5xl font-black text-primary mb-3">16+</div>
+              <h3 className="text-lg font-bold text-foreground mb-2">Years of Experience</h3>
+              <p className="text-sm text-muted-foreground">Serving Hyderabad & nearby regions with consistent excellence and customer satisfaction</p>
             </div>
-            <div className="group relative">
-              <div className="absolute inset-0 bg-gradient-to-br from-green-200/30 to-emerald-100/20 rounded-2xl blur-lg opacity-0 group-hover:opacity-100 transition-all duration-300"></div>
-              <div className="relative rounded-2xl bg-white p-8 shadow-md ring-1 ring-border transform transition-all duration-300 group-hover:shadow-2xl group-hover:-translate-y-2">
-                <div className="flex items-center justify-center mb-6">
-                  <div className="w-20 h-20 rounded-full bg-green-100 flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
-                    <CheckCircle2 className="h-10 w-10 text-green-600 animate-pulse" />
-                  </div>
-                </div>
-                <div className="text-center">
-                  <h3 className="text-lg font-bold text-foreground">Registered & Authorized</h3>
-                  <p className="mt-3 text-sm text-muted-foreground leading-relaxed">Startup India & MSME registered with GST and official government certifications</p>
-                </div>
+            <div className="group rounded-2xl bg-gradient-to-br from-green-50 to-emerald-50 p-8 border border-green-200 hover:border-green-300 transition-all hover:shadow-lg hover:-translate-y-1">
+              <div className="inline-block mb-3 p-3 rounded-lg bg-green-100">
+                <CheckCircle2 className="h-6 w-6 text-green-600" />
               </div>
+              <h3 className="text-lg font-bold text-foreground mb-2">Registered & Authorized</h3>
+              <p className="text-sm text-muted-foreground">Startup India & MSME registered with GST and official government certifications</p>
             </div>
-            <div className="group relative">
-              <div className="absolute inset-0 bg-gradient-to-br from-accent/20 to-amber/10 rounded-2xl blur-lg opacity-0 group-hover:opacity-100 transition-all duration-300"></div>
-              <div className="relative rounded-2xl bg-white p-8 shadow-md ring-1 ring-border transform transition-all duration-300 group-hover:shadow-2xl group-hover:-translate-y-2">
-                <div className="flex items-center justify-center mb-6">
-                  <div className="w-20 h-20 rounded-full bg-gradient-to-br from-accent/10 to-amber/5 flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
-                    <span className="text-4xl font-extrabold text-accent animate-pulse">47K+</span>
-                  </div>
-                </div>
-                <div className="text-center">
-                  <h3 className="text-lg font-bold text-foreground">ROs Installed</h3>
-                  <p className="mt-3 text-sm text-muted-foreground leading-relaxed">Trusted by thousands of families across Hyderabad and neighboring regions</p>
-                </div>
-              </div>
+            <div className="group rounded-2xl bg-gradient-to-br from-accent/10 to-accent/5 p-8 border border-accent/20 hover:border-accent/40 transition-all hover:shadow-lg hover:-translate-y-1">
+              <div className="text-5xl font-black text-accent mb-3">47K+</div>
+              <h3 className="text-lg font-bold text-foreground mb-2">ROs Installed</h3>
+              <p className="text-sm text-muted-foreground">Trusted by thousands of families across Hyderabad and neighboring regions</p>
             </div>
           </div>
           <div className="mt-8 pt-8 border-t border-border">
