@@ -235,24 +235,24 @@ export default function Index() {
       </section>
 
       {/* Plans summary */}
-      <section className="container py-8 md:py-12">
-        <h2 className="text-center text-2xl md:text-3xl font-extrabold tracking-tight">Subscription Plans</h2>
-        <p className="mx-auto mt-2 max-w-2xl text-center text-sm text-muted-foreground">
-          Pick a plan that matches your family size. Save with our AMCs and keep water pure year-round.
-        </p>
+      <section className="container py-12 md:py-16">
+        <div className="text-center mb-10">
+          <h2 className="text-3xl md:text-4xl font-extrabold tracking-tight mb-3">Annual Maintenance Plans</h2>
+          <p className="text-lg text-muted-foreground max-w-2xl mx-auto">Professional servicing for long-lasting performance and pure water</p>
+        </div>
 
         {/* Benefits highlight */}
-        <div className="mx-auto mt-4 max-w-4xl rounded-2xl bg-gradient-to-r from-primary/10 to-accent/10 p-6 shadow-md ring-1 ring-border flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div className="mx-auto mb-8 max-w-4xl rounded-2xl bg-gradient-to-r from-primary/15 to-accent/15 p-8 border border-primary/30 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
           <div>
-            <div className="text-lg font-semibold">Why AMC? Benefits of subscribing</div>
-            <ul className="mt-3 space-y-2 text-sm text-muted-foreground">
-              <li className="flex items-start gap-3"><CheckCircle2 className="h-5 w-5 text-green-600" /> <span className="font-medium">Priority service & faster response</span></li>
-              <li className="flex items-start gap-3"><ShieldCheck className="h-5 w-5 text-sky-600" /> <span className="font-medium">Discount on spare parts</span></li>
-              <li className="flex items-start gap-3"><BadgePercent className="h-5 w-5 text-amber-500" /> <span className="font-medium">Free periodic health check</span></li>
+            <h3 className="text-lg font-bold text-foreground mb-3">Why Choose Our AMC Plans?</h3>
+            <ul className="space-y-2 text-sm">
+              <li className="flex items-center gap-3"><CheckCircle2 className="h-5 w-5 text-green-600 flex-shrink-0" /> <span className="font-medium">Priority service & faster response</span></li>
+              <li className="flex items-center gap-3"><ShieldCheck className="h-5 w-5 text-primary flex-shrink-0" /> <span className="font-medium">Discount on spare parts</span></li>
+              <li className="flex items-center gap-3"><BadgePercent className="h-5 w-5 text-accent flex-shrink-0" /> <span className="font-medium">Free periodic health check</span></li>
             </ul>
           </div>
-          <div className="text-right">
-            <a href="tel:+911169314185" className="inline-flex items-center gap-2 rounded-full bg-accent px-5 py-3 font-semibold text-white shadow animate-pulse hover:animate-none">Call to Subscribe</a>
+          <div>
+            <a href="tel:+911169314185" className="inline-flex items-center gap-2 rounded-lg bg-gradient-to-r from-primary to-primary/80 px-6 py-3 font-semibold text-white shadow-lg hover:shadow-xl transition-all whitespace-nowrap">Call to Subscribe</a>
           </div>
         </div>
 
