@@ -185,24 +185,31 @@ export default function Index() {
       </section>
 
       {/* Problems */}
-      <section className="container py-6 md:py-8">
-        <h2 className="text-center text-2xl md:text-3xl font-extrabold tracking-tight text-primary">
-          Facing the Below Problems?
-        </h2>
-        <div className="mx-auto mt-6 grid max-w-5xl grid-cols-1 gap-6 sm:grid-cols-2">
-          {problems.map((p, i) => (
-            <div
-              key={p.title}
-              className="flex items-start gap-4 rounded-xl bg-white p-5 shadow-sm ring-1 ring-border transform transition-all duration-500 reveal problem-card group"
-              style={{ animationDelay: `${i * 120}ms` }}
-            >
-              <Droplet className="h-6 w-6 text-accent problem-icon" />
-              <div>
-                <h3 className="font-semibold text-foreground text-lg group-hover:text-accent">{p.title}</h3>
-                <p className="text-sm text-muted-foreground mt-1">{p.subtitle}</p>
+      <section className="py-8 md:py-12 bg-gradient-to-b from-white via-primary/5 to-white">
+        <div className="container">
+          <div className="text-center mb-10">
+            <h2 className="text-3xl md:text-4xl font-extrabold tracking-tight mb-3">
+              Common Water Purifier <span className="text-accent">Issues We Fix</span>
+            </h2>
+            <p className="text-lg text-muted-foreground max-w-2xl mx-auto">Don't let these problems compromise your water quality</p>
+          </div>
+          <div className="mx-auto max-w-5xl grid grid-cols-1 gap-4 sm:grid-cols-2">
+            {problems.map((p, i) => (
+              <div
+                key={p.title}
+                className="group flex items-start gap-4 p-5 rounded-xl bg-white border border-primary/20 hover:border-primary/40 hover:shadow-lg transition-all duration-300 hover:-translate-y-1 problem-card"
+                style={{ animationDelay: `${i * 120}ms` }}
+              >
+                <div className="flex-shrink-0 p-3 rounded-lg bg-accent/10 group-hover:bg-accent/20 transition-colors">
+                  <Droplet className="h-5 w-5 text-accent" />
+                </div>
+                <div className="flex-1">
+                  <h3 className="font-bold text-foreground group-hover:text-accent transition-colors">{p.title}</h3>
+                  <p className="text-sm text-muted-foreground mt-1">{p.subtitle}</p>
+                </div>
               </div>
-            </div>
-          ))}
+            ))}
+          </div>
         </div>
       </section>
 
