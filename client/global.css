@@ -122,7 +122,7 @@
     z-index: 60;
     display: inline-flex;
     align-items: center;
-    gap: 0.25rem; /* reduced gap to bring badge closer */
+    gap: 0;
     background: transparent;
     text-decoration: none;
     pointer-events: auto;
