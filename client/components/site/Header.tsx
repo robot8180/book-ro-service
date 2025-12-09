@@ -1,5 +1,5 @@
 import { Link, NavLink } from "react-router-dom";
-import { Phone, Droplets } from "lucide-react";
+import { Phone } from "lucide-react";
 
 function Brand() {
   return (
