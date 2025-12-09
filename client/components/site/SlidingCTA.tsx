@@ -58,12 +58,12 @@ export default function SlidingCTA() {
           aria-label="Call actions"
         >
           <button className="w-full rounded-md px-3 py-2 text-left text-sm hover:bg-muted/10" onClick={handleCall}>
-            Call +91 11 6934 185
+            Call 022-6962-1807
           </button>
           <button
             className="mt-1 w-full rounded-md px-3 py-2 text-left text-sm hover:bg-muted/10"
             onClick={() => {
-              navigator.clipboard?.writeText("+911169314185");
+              navigator.clipboard?.writeText("02269621807");
               setMenuVisible(false);
             }}
           >
