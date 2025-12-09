@@ -101,23 +101,6 @@ export default function Index() {
         </div>
       </section>
 
-      {/* Quick Booking */}
-      <section id="booking" className="py-12 md:py-16 bg-white">
-        <div className="container">
-          <div className="max-w-2xl mx-auto">
-            <div className="text-center mb-10">
-              <h2 className="text-3xl md:text-4xl font-extrabold text-foreground mb-3">
-                Quick Service Booking
-              </h2>
-              <p className="text-lg text-muted-foreground">
-                Schedule your Kent RO service in 2 minutes
-              </p>
-            </div>
-            <BookingForm />
-          </div>
-        </div>
-      </section>
-
       {/* Kent Services */}
       <section className="py-12 md:py-16 bg-gradient-to-b from-primary/5 to-white">
         <div className="container">
