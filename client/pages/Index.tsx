@@ -1,6 +1,7 @@
 import { CheckCircle2, Shield, Zap, Users, MapPin, Phone, Star } from "lucide-react";
 import React, { useState, useEffect } from "react";
 import BookingForm from "@/components/site/BookingForm";
+import ImageCarousel from "@/components/site/ImageCarousel";
 
 const Bullet = ({ children }: { children: React.ReactNode }) => (
   <li className="flex items-start gap-3">
