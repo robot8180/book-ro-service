@@ -81,27 +81,6 @@ export default function Index() {
         </div>
       </section>
 
-      {/* Kent Product Carousel */}
-      <section className="py-8 md:py-12 bg-white">
-        <div className="container">
-          <div className="rounded-3xl overflow-hidden h-96 md:h-[500px]">
-            <ImageCarousel
-              images={[
-                {
-                  src: "https://cdn.builder.io/api/v1/image/assets%2F149006f4100f464682006e677a9bbb4c%2F16f1773f0de04fa3a88ebc680b1040ce?format=webp&width=800",
-                  alt: "NEXT-GEN RO Water Purifiers",
-                },
-                {
-                  src: "https://cdn.builder.io/api/v1/image/assets%2F149006f4100f464682006e677a9bbb4c%2F0112b7674b1746c4a0eb76fc0d6ef791?format=webp&width=800",
-                  alt: "Kent Water Purifier Banner",
-                },
-              ]}
-              autoSwipeInterval={5000}
-            />
-          </div>
-        </div>
-      </section>
-
       {/* Trust Badges */}
       <section className="bg-primary/10 py-8">
         <div className="container">
