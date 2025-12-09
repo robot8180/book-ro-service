@@ -45,13 +45,13 @@ export default function Header() {
           ))}
         </nav>
         <a
-          href="tel:+911169314185"
+          href="tel:02269621807"
           className="inline-flex items-center gap-2 rounded-full bg-accent px-4 py-2 text-sm font-semibold text-white shadow hover:bg-accent/90"
-          aria-label="Call Now +911169314185"
+          aria-label="Call Now 022-6962-1807"
         >
           <Phone className="h-4 w-4" />
           <span className="hidden sm:inline">Call Now:</span>
-          <span>+911169314185</span>
+          <span>022-6962-1807</span>
         </a>
       </div>
     </header>
