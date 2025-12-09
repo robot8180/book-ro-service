@@ -62,7 +62,7 @@ export default function Index() {
               </div>
             </div>
 
-            <div className="relative hidden md:block h-96">
+            <div className="relative h-80 md:h-96 mt-8 md:mt-0">
               <ImageCarousel
                 images={[
                   {
