@@ -3,11 +3,15 @@ import { Phone, Droplets } from "lucide-react";
 
 function Brand() {
   return (
-    <Link to="/" className="flex items-center gap-2 font-extrabold text-base md:text-lg text-primary">
-      <Droplets className="h-8 w-8 text-accent" />
-      <div className="flex flex-col leading-tight">
-        <span>Water Purifier</span>
-        <span>Service Centre</span>
+    <Link to="/" className="flex items-center gap-3 font-extrabold text-base md:text-lg text-primary">
+      <img
+        src="https://cdn.builder.io/api/v1/image/assets%2F149006f4100f464682006e677a9bbb4c%2Fa2025279d6a145a88fc604051581cf68?format=webp&width=800"
+        alt="Kent Logo"
+        className="h-12 object-contain"
+      />
+      <div className="hidden sm:flex flex-col leading-tight">
+        <span className="text-sm">Authorised</span>
+        <span className="text-sm">Service Partner</span>
       </div>
     </Link>
   );
