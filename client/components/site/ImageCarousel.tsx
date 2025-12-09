@@ -48,7 +48,7 @@ export default function ImageCarousel({
 
   return (
     <div
-      className="relative w-full h-full overflow-hidden rounded-2xl bg-black"
+      className="relative w-full h-full overflow-hidden rounded-3xl bg-black shadow-2xl"
       onMouseEnter={() => setIsAutoPlay(false)}
       onMouseLeave={() => setIsAutoPlay(true)}
     >
