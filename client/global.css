@@ -12,7 +12,7 @@
    * A different format will require also updating the theme in tailwind.config.ts.
   */
   :root {
-    --background: 200 40% 96%;
+    --background: 0 0% 100%;
     --foreground: 200 20% 15%;
 
     --card: 0 0% 100%;
@@ -21,24 +21,24 @@
     --popover: 0 0% 100%;
     --popover-foreground: 200 20% 15%;
 
-    --primary: 200 80% 35%;
+    --primary: 220 100% 44%;
     --primary-foreground: 0 0% 100%;
 
-    --secondary: 200 30% 88%;
-    --secondary-foreground: 200 20% 15%;
+    --secondary: 220 60% 50%;
+    --secondary-foreground: 0 0% 100%;
 
-    --muted: 200 20% 88%;
-    --muted-foreground: 200 20% 45%;
+    --muted: 220 15% 88%;
+    --muted-foreground: 220 10% 40%;
 
-    --accent: 12 95% 55%;
+    --accent: 220 100% 44%;
     --accent-foreground: 0 0% 100%;
 
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 210 40% 98%;
 
-    --border: 214.3 31.8% 91.4%;
-    --input: 214.3 31.8% 91.4%;
-    --ring: 211 100% 50%;
+    --border: 220 10% 92%;
+    --input: 220 10% 92%;
+    --ring: 220 100% 50%;
 
     --radius: 0.5rem;
 
