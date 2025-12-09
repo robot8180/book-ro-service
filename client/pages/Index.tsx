@@ -62,14 +62,20 @@ export default function Index() {
               </div>
             </div>
 
-            <div className="relative hidden md:block">
-              <div className="relative rounded-2xl overflow-hidden bg-white/10 backdrop-blur p-8">
-                <img
-                  src="https://cdn.builder.io/api/v1/image/assets%2F149006f4100f464682006e677a9bbb4c%2Fe10cd6a67a52405ba85b0c3a7fa6135c?format=webp&width=800"
-                  alt="Kent Water Purifier"
-                  className="w-full h-96 object-contain filter brightness-110"
-                />
-              </div>
+            <div className="relative hidden md:block h-96">
+              <ImageCarousel
+                images={[
+                  {
+                    src: "https://cdn.builder.io/api/v1/image/assets%2F149006f4100f464682006e677a9bbb4c%2F16f1773f0de04fa3a88ebc680b1040ce?format=webp&width=800",
+                    alt: "NEXT-GEN RO Water Purifiers",
+                  },
+                  {
+                    src: "https://cdn.builder.io/api/v1/image/assets%2F149006f4100f464682006e677a9bbb4c%2F0112b7674b1746c4a0eb76fc0d6ef791?format=webp&width=800",
+                    alt: "Kent Water Purifier Banner",
+                  },
+                ]}
+                autoSwipeInterval={5000}
+              />
             </div>
           </div>
         </div>
