@@ -22,15 +22,15 @@ export default function SlidingCTA() {
   }, []);
 
   function handleCall() {
-    window.location.href = "tel:+911169314185";
+    window.location.href = "tel:02269621807";
   }
 
   return (
     <>
       <a
-        href="tel:+911169314185"
+        href="tel:02269621807"
         className="floating-cta"
-        aria-label="Call Now +91 11 6934 185"
+        aria-label="Call Now 022-6962-1807"
         role="button"
         onClick={(e) => {
           e.currentTarget.blur();
@@ -43,7 +43,7 @@ export default function SlidingCTA() {
         <span className="label">
           Call Now
           <br />
-          <span className="text-xs font-medium">+91 11 6934 185</span>
+          <span className="text-xs font-medium">022-6962-1807</span>
         </span>
         <span className="click-badge">Click to call</span>
       </a>
