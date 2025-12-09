@@ -46,16 +46,16 @@ export default function Index() {
 
               <div className="flex flex-col sm:flex-row gap-4">
                 <a
-                  href="tel:+911169314185"
+                  href="tel:02269621807"
                   className="inline-flex items-center justify-center gap-2 rounded-lg bg-white text-primary px-8 py-4 font-bold shadow-lg hover:shadow-xl transition-all hover:scale-105"
                 >
-                  <Phone className="h-5 w-5" /> Call Technician
+                  <Phone className="h-5 w-5" /> Call Now: 022-6962-1807
                 </a>
                 <a
-                  href="#booking"
+                  href="tel:02269621807"
                   className="inline-flex items-center justify-center gap-2 rounded-lg border-2 border-white text-white px-8 py-4 font-bold hover:bg-white/10 transition-colors"
                 >
-                  Book Service Now
+                  <Phone className="h-5 w-5" /> Book Service Now
                 </a>
               </div>
             </div>
