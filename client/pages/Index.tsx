@@ -1,323 +1,251 @@
-import { CheckCircle2, Droplet, Wrench, ShieldCheck, BadgePercent, WrenchIcon, Hammer, Cog, Phone, XCircle } from "lucide-react";
-import React, { useEffect, useState } from "react";
-import ReviewsCarousel from "@/components/site/ReviewsCarousel";
+import { CheckCircle2, Shield, Zap, Users, MapPin, Phone, Star } from "lucide-react";
+import React, { useState, useEffect } from "react";
+import BookingForm from "@/components/site/BookingForm";
 
 const Bullet = ({ children }: { children: React.ReactNode }) => (
   <li className="flex items-start gap-3">
-    <CheckCircle2 className="mt-0.5 h-5 w-5 text-green-600" />
+    <CheckCircle2 className="mt-0.5 h-5 w-5 text-primary flex-shrink-0" />
     <span>{children}</span>
   </li>
 );
 
-const planButtonClass = "inline-flex items-center justify-center gap-2 rounded-full bg-primary px-6 py-3 min-w-[120px] font-semibold text-primary-foreground shadow hover:bg-primary/90 transform transition-all duration-300 hover:scale-105 animate-pulse hover:animate-none motion-reduce:animate-none";
-
 export default function Index() {
-  const problemsRef = React.useRef<HTMLDivElement | null>(null);
+  const [scrollY, setScrollY] = useState(0);
 
-  React.useEffect(() => {
-    const root = problemsRef.current;
-    if (!root) return;
-    const cards = Array.from(root.querySelectorAll('.problem-card')) as HTMLElement[];
-    if (!cards.length) return;
-
-    const timeouts: number[] = [];
-    let triggered = false;
-
-    const obs = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting && entry.intersectionRatio >= 0.25 && !triggered) {
-          triggered = true;
-          // highlight one by one
-          cards.forEach((card, i) => {
-            const id = window.setTimeout(() => {
-              card.classList.add('highlight');
-            }, i * 420);
-            timeouts.push(id);
-          });
-        }
-      });
-    }, { threshold: [0.25] });
-
-    obs.observe(root);
-
-    return () => {
-      obs.disconnect();
-      timeouts.forEach((t) => window.clearTimeout(t));
-    };
+  useEffect(() => {
+    const handleScroll = () => setScrollY(window.scrollY);
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
   return (
-    <div>
-      {/* Hero */}
-      <section className="relative overflow-hidden bg-gradient-to-b from-primary/10 via-transparent to-transparent">
-        <div className="absolute inset-0 opacity-20">
-          <div className="absolute top-0 left-0 w-96 h-96 bg-primary/30 rounded-full blur-3xl"></div>
-          <div className="absolute bottom-0 right-0 w-96 h-96 bg-accent/30 rounded-full blur-3xl"></div>
+    <div className="min-h-screen bg-gradient-to-b from-white via-primary/5 to-white">
+      {/* Hero Section */}
+      <section className="relative overflow-hidden bg-gradient-to-r from-primary to-primary/80 text-white py-12 md:py-20">
+        <div className="absolute inset-0 opacity-10">
+          <div className="absolute top-10 right-10 w-96 h-96 bg-white rounded-full blur-3xl"></div>
         </div>
-        <div className="container relative z-10 grid gap-8 py-8 md:py-12 md:grid-cols-2 md:items-center">
-          <div>
-            <div className="inline-block mb-4 px-4 py-2 rounded-full bg-accent/15 text-accent text-xs font-bold uppercase tracking-wider">⚡ Expert Service · 16+ Years</div>
-            <h1 className="text-5xl md:text-6xl font-extrabold tracking-tight leading-tight">
-              Professional Water Purifier Service at Your <span className="text-accent">Doorstep</span>
-            </h1>
-            <p className="mt-4 text-lg text-muted-foreground max-w-lg">Get your RO serviced by certified technicians. Fast, transparent, and reliable.</p>
-
-            <div className="mt-6 p-4 rounded-2xl bg-white/50 backdrop-blur border border-white/20">
-              <div className="flex items-baseline gap-4">
-                <span className="line-through text-muted-foreground/50 text-xl font-semibold">₹ 399</span>
-                <span className="text-4xl md:text-5xl font-black text-accent">₹ 299</span>
-                <span className="text-sm font-semibold text-muted-foreground">*First Service</span>
-              </div>
-            </div>
-
-            <ul className="mt-6 space-y-3">
-              <Bullet>Full Water Purifier Checkup Included</Bullet>
-              <Bullet>Same-Day Service Available</Bullet>
-              <Bullet>Transparent & Upfront Pricing</Bullet>
-              <Bullet>Trained & Certified Technicians</Bullet>
-            </ul>
-
-            <div className="mt-8 flex flex-col sm:flex-row gap-4">
-              <a
-                href="tel:+911169314185"
-                className="group inline-flex items-center justify-center gap-2 rounded-lg bg-gradient-to-r from-primary to-primary/80 px-8 py-4 font-semibold text-white shadow-lg hover:shadow-xl transition-all hover:scale-105"
-              >
-                <Phone className="h-5 w-5" /> Book Now
-              </a>
-              <a
-                href="tel:+911169314185"
-                className="inline-flex items-center justify-center gap-2 rounded-lg border-2 border-primary px-8 py-4 font-semibold text-primary hover:bg-primary/5 transition-colors"
-              >
-                Call: +911169314185
-              </a>
-            </div>
-          </div>
-          <div className="relative hidden md:block">
-            <div className="absolute -inset-4 bg-gradient-to-r from-primary/20 to-accent/20 rounded-3xl blur-2xl opacity-50"></div>
-            <div className="relative w-full rounded-3xl overflow-hidden bg-gradient-to-br from-primary/10 to-accent/10 p-8">
-              <img src="https://cdn.builder.io/api/v1/image/assets%2F149006f4100f464682006e677a9bbb4c%2Fe10cd6a67a52405ba85b0c3a7fa6135c?format=webp&width=800" alt="Water purifier" className="w-full h-96 object-contain" />
-            </div>
-          </div>
-        </div>
-
-
-        {/* Live counters below promo */}
-        <div className="mx-auto mt-6 max-w-6xl">
-          <div className="rounded-2xl bg-white/5 backdrop-blur-md p-4 shadow-sm flex flex-col sm:flex-row items-center justify-between gap-4">
-            <div className="flex items-center gap-4">
-              <div>
-                <div className="text-sm text-muted-foreground">Total Services</div>
-                <LiveChangingNumber base={124500} label="Services Done" />
-              </div>
-              <div className="hidden sm:block border-l h-8 w-px border-muted/30" />
-              <div>
-                <div className="text-sm text-muted-foreground">ROs Installed</div>
-                <ContinuousCounter base={47000} label="Total Installed" />
-              </div>
-              <div className="hidden sm:block border-l h-8 w-px border-muted/30" />
-              <div>
-                <div className="text-sm text-muted-foreground">Active AMCs</div>
-                <LiveChangingNumber base={8600} label="Active AMC" />
-              </div>
-            </div>
+        <div className="container relative z-10">
+          <div className="grid gap-8 md:grid-cols-2 md:items-center">
             <div>
-              <a href="tel:+911169314185" className="inline-flex items-center gap-2 rounded-full bg-accent px-5 py-2 font-semibold text-white shadow hover:bg-accent/90">Talk to Sales</a>
-            </div>
-          </div>
-        </div>
+              <div className="inline-block mb-4 px-4 py-2 rounded-full bg-white/20 text-white text-xs font-bold uppercase tracking-wider">
+                ✓ Authorised Kent Service Provider
+              </div>
+              <h1 className="text-4xl md:text-5xl font-extrabold leading-tight mb-4">
+                Authorised Kent Water Purifier Service & Repair
+              </h1>
+              <p className="text-lg text-white/90 mb-6">
+                Expert technicians trained by Kent. Genuine spare parts. Professional installation, repair, and maintenance services for all Kent RO models.
+              </p>
 
-        <div className="bg-primary/90 text-primary-foreground">
-          <div className="container grid gap-6 py-4 md:grid-cols-3">
-            <Feature icon={<BadgePercent />} title="Save More" subtitle="on AMC Package" />
-            <Feature icon={<WrenchIcon />} title="RO Installation" subtitle="Maintenance, Repair, Service" />
-            <Feature icon={<ShieldCheck />} title="Specially Trained" subtitle="Technicians" />
+              <ul className="space-y-3 mb-8">
+                <Bullet>Certified Kent Technicians</Bullet>
+                <Bullet>Genuine Spare Parts Only</Bullet>
+                <Bullet>Same-Day Service Available</Bullet>
+                <Bullet>24/7 Customer Support</Bullet>
+              </ul>
+
+              <div className="flex flex-col sm:flex-row gap-4">
+                <a
+                  href="tel:+911169314185"
+                  className="inline-flex items-center justify-center gap-2 rounded-lg bg-white text-primary px-8 py-4 font-bold shadow-lg hover:shadow-xl transition-all hover:scale-105"
+                >
+                  <Phone className="h-5 w-5" /> Call Technician
+                </a>
+                <a
+                  href="#booking"
+                  className="inline-flex items-center justify-center gap-2 rounded-lg border-2 border-white text-white px-8 py-4 font-bold hover:bg-white/10 transition-colors"
+                >
+                  Book Service Now
+                </a>
+              </div>
+            </div>
+
+            <div className="relative hidden md:block">
+              <div className="relative rounded-2xl overflow-hidden bg-white/10 backdrop-blur p-8">
+                <img
+                  src="https://cdn.builder.io/api/v1/image/assets%2F149006f4100f464682006e677a9bbb4c%2Fe10cd6a67a52405ba85b0c3a7fa6135c?format=webp&width=800"
+                  alt="Kent Water Purifier"
+                  className="w-full h-96 object-contain filter brightness-110"
+                />
+              </div>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* Trust & Credibility */}
-      <section className="bg-white py-12 md:py-16">
+      {/* Trust Badges */}
+      <section className="bg-primary/10 py-8">
+        <div className="container">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
+            <div className="text-center">
+              <div className="text-3xl font-bold text-primary mb-2">500+</div>
+              <p className="text-sm text-muted-foreground">Services Done</p>
+            </div>
+            <div className="text-center">
+              <div className="text-3xl font-bold text-primary mb-2">2K+</div>
+              <p className="text-sm text-muted-foreground">Happy Customers</p>
+            </div>
+            <div className="text-center">
+              <div className="text-3xl font-bold text-primary mb-2">16+</div>
+              <p className="text-sm text-muted-foreground">Years Experience</p>
+            </div>
+            <div className="text-center">
+              <div className="text-3xl font-bold text-primary mb-2">24/7</div>
+              <p className="text-sm text-muted-foreground">Support Available</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Quick Booking */}
+      <section id="booking" className="py-12 md:py-16 bg-white">
+        <div className="container">
+          <div className="max-w-2xl mx-auto">
+            <div className="text-center mb-10">
+              <h2 className="text-3xl md:text-4xl font-extrabold text-foreground mb-3">
+                Quick Service Booking
+              </h2>
+              <p className="text-lg text-muted-foreground">
+                Schedule your Kent RO service in 2 minutes
+              </p>
+            </div>
+            <BookingForm />
+          </div>
+        </div>
+      </section>
+
+      {/* Kent Services */}
+      <section className="py-12 md:py-16 bg-gradient-to-b from-primary/5 to-white">
         <div className="container">
           <div className="text-center mb-12">
-            <h2 className="text-3xl md:text-4xl font-extrabold tracking-tight mb-3">
-              Why Choose <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-accent">Water Purifier Service Centre?</span>
+            <h2 className="text-3xl md:text-4xl font-extrabold text-foreground mb-3">
+              Our Kent Water Purifier Services
             </h2>
-            <p className="text-lg text-muted-foreground max-w-2xl mx-auto">Industry-leading expertise with government certifications and proven customer trust</p>
+            <p className="text-lg text-muted-foreground">
+              Complete solutions for all your Kent RO water purifier needs
+            </p>
           </div>
-          <div className="grid gap-6 md:grid-cols-3">
-            <div className="group rounded-2xl bg-gradient-to-br from-primary/10 to-primary/5 p-8 border border-primary/20 hover:border-primary/40 transition-all hover:shadow-lg hover:-translate-y-1">
-              <div className="text-5xl font-black text-primary mb-3">16+</div>
-              <h3 className="text-lg font-bold text-foreground mb-2">Years of Experience</h3>
-              <p className="text-sm text-muted-foreground">Serving Hyderabad & nearby regions with consistent excellence and customer satisfaction</p>
-            </div>
-            <div className="group rounded-2xl bg-gradient-to-br from-green-50 to-emerald-50 p-8 border border-green-200 hover:border-green-300 transition-all hover:shadow-lg hover:-translate-y-1">
-              <div className="inline-block mb-3">
-                <img src="https://cdn.builder.io/api/v1/image/assets%2F149006f4100f464682006e677a9bbb4c%2Fa2347fe24a7c4a41b7076f5928cfd6bd?format=webp&width=800" alt="Registered & Authorized" className="h-20 w-20 object-contain" style={{ filter: 'saturate(0) brightness(0.3) contrast(2) drop-shadow(0 2px 4px rgba(0,0,0,0.1))', mixBlendMode: 'screen' }} />
-              </div>
-              <h3 className="text-lg font-bold text-foreground mb-2">Registered & Authorized</h3>
-              <p className="text-sm text-muted-foreground">Startup India & MSME registered with GST and official government certifications</p>
-            </div>
-            <div className="group rounded-2xl bg-gradient-to-br from-accent/10 to-accent/5 p-8 border border-accent/20 hover:border-accent/40 transition-all hover:shadow-lg hover:-translate-y-1">
-              <div className="text-5xl font-black text-accent mb-3">47K+</div>
-              <h3 className="text-lg font-bold text-foreground mb-2">ROs Installed</h3>
-              <p className="text-sm text-muted-foreground">Trusted by thousands of families across Hyderabad and neighboring regions</p>
-            </div>
-          </div>
-          <div className="mt-8 pt-8 border-t border-border">
-            <div className="bg-gradient-to-r from-primary/5 to-accent/5 rounded-xl p-6 text-center">
-              <p className="text-base text-foreground mb-6">
-                <span className="font-bold text-primary">Professional Service Center</span> — We provide <span className="font-semibold">authentic RO service</span> with specially trained technicians, <span className="font-semibold">transparent pricing</span>, and <span className="font-semibold text-green-600">customer satisfaction guarantee</span>.
-              </p>
-              <div className="flex flex-col sm:flex-row items-center justify-center gap-8">
-                <div className="flex flex-col items-center">
-                  <img src="https://cdn.builder.io/api/v1/image/assets%2F149006f4100f464682006e677a9bbb4c%2F5182dd5fc3444fa39e95bc80963d2f70?format=webp&width=800" alt="Startup India Logo" className="h-20 object-contain mb-2" style={{ mixBlendMode: 'multiply', filter: 'brightness(0.95) contrast(1.1)' }} />
-                  <span className="text-xs font-semibold text-muted-foreground">Startup India Registered</span>
-                </div>
-                <div className="h-16 w-px bg-border hidden sm:block"></div>
-                <div className="flex flex-col items-center">
-                  <img src="https://cdn.builder.io/api/v1/image/assets%2F149006f4100f464682006e677a9bbb4c%2Fd00e1b273e9746f69f6a5a7dd9733915?format=webp&width=800" alt="MSME Logo" className="h-20 object-contain mb-2" style={{ mixBlendMode: 'multiply', filter: 'brightness(0.95) contrast(1.1)' }} />
-                  <span className="text-xs font-semibold text-muted-foreground">MSME Registered</span>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
 
-      {/* Problems */}
-      <section className="py-8 md:py-12 bg-gradient-to-b from-white via-primary/5 to-white">
-        <div className="container">
-          <div className="text-center mb-10">
-            <h2 className="text-3xl md:text-4xl font-extrabold tracking-tight mb-3">
-              Common Water Purifier <span className="text-accent">Issues We Fix</span>
-            </h2>
-            <p className="text-lg text-muted-foreground max-w-2xl mx-auto">Don't let these problems compromise your water quality</p>
-          </div>
-          <div className="mx-auto max-w-5xl grid grid-cols-1 gap-4 sm:grid-cols-2">
-            {problems.map((p, i) => (
+          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-5">
+            {services.map((service) => (
               <div
-                key={p.title}
-                className="group flex items-start gap-4 p-5 rounded-xl bg-white border border-primary/20 hover:border-primary/40 hover:shadow-lg transition-all duration-300 hover:-translate-y-1 problem-card"
-                style={{ animationDelay: `${i * 120}ms` }}
+                key={service.title}
+                className="group rounded-xl bg-white border border-primary/20 p-6 hover:shadow-lg hover:border-primary/40 transition-all hover:-translate-y-1"
               >
-                <div className="flex-shrink-0 p-3 rounded-lg bg-accent/10 group-hover:bg-accent/20 transition-colors">
-                  <Droplet className="h-5 w-5 text-accent" />
+                <div className="inline-flex h-12 w-12 items-center justify-center rounded-lg bg-primary/10 text-primary group-hover:bg-primary/20 transition-colors mb-4">
+                  {service.icon}
                 </div>
-                <div className="flex-1">
-                  <h3 className="font-bold text-foreground group-hover:text-accent transition-colors">{p.title}</h3>
-                  <p className="text-sm text-muted-foreground mt-1">{p.subtitle}</p>
-                </div>
+                <h3 className="font-bold text-foreground mb-2">{service.title}</h3>
+                <p className="text-sm text-muted-foreground">{service.description}</p>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Our Service Commitment */}
+      {/* Why Choose Us */}
       <section className="py-12 md:py-16 bg-white">
         <div className="container">
           <div className="text-center mb-12">
-            <h2 className="text-3xl md:text-4xl font-extrabold tracking-tight mb-3">Why We Stand Out</h2>
-            <p className="text-lg text-muted-foreground max-w-2xl mx-auto">Quality service that goes beyond expectations</p>
+            <h2 className="text-3xl md:text-4xl font-extrabold text-foreground mb-3">
+              Why Choose Our Kent Service?
+            </h2>
+            <p className="text-lg text-muted-foreground">
+              Trust, quality, and professional expertise
+            </p>
           </div>
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {why.map((w) => (
-              <div key={w.title} className="group rounded-xl bg-gradient-to-br from-white to-primary/5 p-6 border border-primary/15 hover:border-primary/40 hover:shadow-lg transition-all hover:-translate-y-1">
-                <div className="mb-4 inline-flex h-12 w-12 items-center justify-center rounded-lg bg-primary/15 text-primary group-hover:bg-primary/25 transition-colors">
-                  {w.icon}
+
+          <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-4">
+            {whyChoose.map((reason) => (
+              <div key={reason.title} className="rounded-xl bg-gradient-to-br from-primary/10 to-primary/5 p-8 border border-primary/20">
+                <div className="inline-flex h-14 w-14 items-center justify-center rounded-lg bg-primary text-white mb-4">
+                  {reason.icon}
                 </div>
-                <h3 className="font-bold text-foreground mb-2">{w.title}</h3>
-                <p className="text-sm text-muted-foreground leading-relaxed">{w.subtitle}</p>
+                <h3 className="text-lg font-bold text-foreground mb-3">{reason.title}</h3>
+                <p className="text-muted-foreground text-sm leading-relaxed">{reason.description}</p>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Plans summary */}
-      <section className="container py-12 md:py-16">
-        <div className="text-center mb-10">
-          <h2 className="text-3xl md:text-4xl font-extrabold tracking-tight mb-3">Annual Maintenance Plans</h2>
-          <p className="text-lg text-muted-foreground max-w-2xl mx-auto">Professional servicing for long-lasting performance and pure water</p>
-        </div>
-
-        {/* Benefits highlight */}
-        <div className="mx-auto mb-8 max-w-4xl rounded-2xl bg-gradient-to-r from-primary/15 to-accent/15 p-8 border border-primary/30 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
-          <div>
-            <h3 className="text-lg font-bold text-foreground mb-3">Why Choose Our AMC Plans?</h3>
-            <ul className="space-y-2 text-sm">
-              <li className="flex items-center gap-3"><CheckCircle2 className="h-5 w-5 text-green-600 flex-shrink-0" /> <span className="font-medium">Priority service & faster response</span></li>
-              <li className="flex items-center gap-3"><ShieldCheck className="h-5 w-5 text-primary flex-shrink-0" /> <span className="font-medium">Discount on spare parts</span></li>
-              <li className="flex items-center gap-3"><BadgePercent className="h-5 w-5 text-accent flex-shrink-0" /> <span className="font-medium">Free periodic health check</span></li>
-            </ul>
+      {/* Testimonials */}
+      <section className="py-12 md:py-16 bg-gradient-to-b from-primary/5 to-white">
+        <div className="container">
+          <div className="text-center mb-12">
+            <h2 className="text-3xl md:text-4xl font-extrabold text-foreground mb-3">
+              What Our Customers Say
+            </h2>
+            <p className="text-lg text-muted-foreground">
+              Real feedback from happy Kent RO customers
+            </p>
           </div>
-          <div>
-            <a href="tel:+911169314185" className="inline-flex items-center gap-2 rounded-lg bg-gradient-to-r from-primary to-primary/80 px-6 py-3 font-semibold text-white shadow-lg hover:shadow-xl transition-all whitespace-nowrap">Call to Subscribe</a>
-          </div>
-        </div>
 
-        <div className="mx-auto mt-8 grid max-w-6xl gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {plans.map((pl) => (
-            <div key={pl.name} className={`relative rounded-2xl overflow-hidden transition-all duration-300 hover:shadow-xl hover:-translate-y-1 p-6 ${pl.popular ? 'ring-2 ring-accent shadow-lg bg-gradient-to-br from-white to-accent/5' : 'bg-white border border-primary/20 hover:border-primary/40'}`}>
-              {pl.popular && (
-                <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-primary to-accent"></div>
-              )}
-              {pl.popular && (
-                <div className="inline-block mb-4 px-3 py-1 rounded-full bg-accent/10 text-accent text-xs font-bold">⭐ Best Value</div>
-              )}
-
-              <div className="flex items-baseline justify-between">
-                <h3 className="text-lg font-semibold">{pl.name}</h3>
-                <div className="flex flex-col items-end">
-                  {pl.originalPrice && <span className="text-sm line-through text-muted-foreground/70">{pl.originalPrice}</span>}
-                  <div className={`text-2xl font-extrabold ${pl.popular ? 'text-accent animate-pulse' : 'text-accent'}`}>{pl.price}</div>
+          <div className="grid gap-6 md:grid-cols-3">
+            {testimonials.map((testimonial) => (
+              <div key={testimonial.name} className="bg-white rounded-xl p-6 border border-primary/10 shadow-sm hover:shadow-md transition-shadow">
+                <div className="flex gap-1 mb-4">
+                  {[...Array(testimonial.rating)].map((_, i) => (
+                    <Star key={i} className="h-4 w-4 fill-yellow-400 text-yellow-400" />
+                  ))}
+                </div>
+                <p className="text-foreground mb-4 italic">"{testimonial.text}"</p>
+                <div>
+                  <p className="font-bold text-foreground">{testimonial.name}</p>
+                  <p className="text-sm text-muted-foreground">{testimonial.location}</p>
                 </div>
               </div>
-              <ul className="mt-4 space-y-2 text-sm">
-                {pl.coverage.map((c) => {
-                  const notCovered = /not covered/i.test(c);
-                  return (
-                    <li key={c} className="flex items-start gap-2">
-                      {notCovered ? (
-                        <XCircle className="mt-0.5 h-4 w-4 text-red-500" />
-                      ) : (
-                        <CheckCircle2 className="mt-0.5 h-4 w-4 text-green-600" />
-                      )}
-                      <span className={notCovered ? 'opacity-70' : ''}>{c}</span>
-                    </li>
-                  );
-                })}
-              </ul>
-
-              <div className="mt-6 flex items-center justify-between">
-                <a href="tel:+911169314185" className={planButtonClass}>Book Now</a>
-                {pl.popular && (
-                  <div className="text-sm font-semibold text-accent bg-accent/10 px-4 py-2 rounded-md animate-pulse motion-reduce:animate-none flex items-center gap-2">
-                    <span className="inline-block rounded-full bg-accent/20 px-2 py-0.5 text-xs font-bold">-20%</span>
-                    <span>Save up to 20% with this plan</span>
-                  </div>
-                )}
-              </div>
-            </div>
-          ))}
-        </div>
-
-        <div className="mt-6 text-center">
-          <a href="tel:+911169314185" className="rounded-full bg-accent px-8 py-3 font-semibold text-white shadow hover:bg-accent/90">
-            Call to Subscribe
-          </a>
+            ))}
+          </div>
         </div>
       </section>
 
-      {/* Reviews */}
-      <section className="py-12 md:py-16 bg-gradient-to-br from-primary/5 to-accent/5">
+      {/* Service Areas */}
+      <section className="py-12 md:py-16 bg-white">
         <div className="container">
-          <div className="text-center mb-10">
-            <h2 className="text-3xl md:text-4xl font-extrabold tracking-tight mb-3">Loved by <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-accent">Our Customers</span></h2>
-            <p className="text-lg text-muted-foreground max-w-2xl mx-auto">Real experiences from families who trust us with their water purifiers</p>
+          <div className="text-center mb-12">
+            <h2 className="text-3xl md:text-4xl font-extrabold text-foreground mb-3">
+              Our Service Areas
+            </h2>
+            <p className="text-lg text-muted-foreground">
+              Serving these regions with dedicated Kent technicians
+            </p>
           </div>
-          <div className="mx-auto mt-8">
-            <ReviewsCarousel reviews={reviews} />
+
+          <div className="grid gap-4 md:grid-cols-3">
+            {serviceAreas.map((area) => (
+              <div key={area} className="flex items-center gap-3 p-4 rounded-lg bg-primary/5 border border-primary/20">
+                <MapPin className="h-5 w-5 text-primary flex-shrink-0" />
+                <span className="font-semibold text-foreground">{area}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Final CTA */}
+      <section className="py-12 md:py-16 bg-primary text-white">
+        <div className="container text-center">
+          <h2 className="text-3xl md:text-4xl font-extrabold mb-6">
+            Schedule Your Kent RO Service Today
+          </h2>
+          <p className="text-lg text-white/90 mb-8 max-w-2xl mx-auto">
+            Professional installation, repair, and maintenance by certified Kent technicians. Book your service now and enjoy clean, safe drinking water.
+          </p>
+          <div className="flex flex-col sm:flex-row gap-4 justify-center">
+            <a
+              href="tel:+911169314185"
+              className="inline-flex items-center justify-center gap-2 rounded-lg bg-white text-primary px-8 py-4 font-bold shadow-lg hover:shadow-xl transition-all hover:scale-105"
+            >
+              <Phone className="h-5 w-5" /> Call Now
+            </a>
+            <a
+              href="#booking"
+              className="inline-flex items-center justify-center rounded-lg border-2 border-white text-white px-8 py-4 font-bold hover:bg-white/10 transition-colors"
+            >
+              Book Service
+            </a>
           </div>
         </div>
       </section>
@@ -325,146 +253,89 @@ export default function Index() {
   );
 }
 
-function Feature({ icon, title, subtitle }: { icon: React.ReactNode; title: string; subtitle: string }) {
-  return (
-    <div className="flex items-center gap-4">
-      <div className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-primary-foreground/15 text-primary-foreground">
-        {icon}
-      </div>
-      <div>
-        <div className="text-sm font-semibold">{title}</div>
-        <div className="text-xs opacity-90">{subtitle}</div>
-      </div>
-    </div>
-  );
-}
-
-const problems = [
-  { title: "RO Making Beep Sound", subtitle: "Service or part replacement may be required" },
-  { title: "LCD Indicators Not Displayed", subtitle: "Check electricals and sensors" },
-  { title: "TDS Level Increased", subtitle: "Membrane or filters may need service" },
-  { title: "Less or No Water", subtitle: "Low flow or tank not filling" },
-  { title: "Water Leakage / Bad Taste", subtitle: "Pipes, fittings or filters issue" },
-  { title: "Vibrations or Noise", subtitle: "Pump or mounting check" },
+const services = [
+  {
+    title: "RO Installation",
+    description: "Professional Kent RO installation by certified technicians",
+    icon: <Zap className="h-6 w-6" />,
+  },
+  {
+    title: "RO Repair",
+    description: "Quick repair for Kent RO issues and malfunctions",
+    icon: <Shield className="h-6 w-6" />,
+  },
+  {
+    title: "Annual Maintenance",
+    description: "Regular AMC plans for optimal RO performance",
+    icon: <CheckCircle2 className="h-6 w-6" />,
+  },
+  {
+    title: "Filter/Membrane Change",
+    description: "Genuine Kent spare parts replacement",
+    icon: <Zap className="h-6 w-6" />,
+  },
+  {
+    title: "General Servicing",
+    description: "Complete RO system health check and servicing",
+    icon: <Users className="h-6 w-6" />,
+  },
 ];
 
-const why = [
-  { title: "Unmatched Professional Service", subtitle: "Specially trained technicians at affordable price", icon: <Wrench className="h-6 w-6" /> },
-  { title: "Transparent Charges", subtitle: "Approve before any part replacement", icon: <BadgePercent className="h-6 w-6" /> },
-  { title: "Affordable AMCs", subtitle: "Save with regular and timely service", icon: <Hammer className="h-6 w-6" /> },
-  { title: "16+ Years Experience", subtitle: "Installed 47,000+ RO in Hyderabad", icon: <Cog className="h-6 w-6" /> },
+const whyChoose = [
+  {
+    title: "Fast Service",
+    description: "Same-day service available. Technician reaches within 2 hours of booking.",
+    icon: <Zap className="h-6 w-6" />,
+  },
+  {
+    title: "Trained Technicians",
+    description: "Certified by Kent with 10+ years of experience in RO service and repair.",
+    icon: <Users className="h-6 w-6" />,
+  },
+  {
+    title: "Genuine Spare Parts",
+    description: "100% original Kent spare parts with warranty guarantee.",
+    icon: <Shield className="h-6 w-6" />,
+  },
+  {
+    title: "Authorised Support",
+    description: "Official Kent authorized service partner with verified warranty coverage.",
+    icon: <CheckCircle2 className="h-6 w-6" />,
+  },
 ];
 
-function StatCounter({ value, label }: { value: number; label: string }) {
-  const [num, setNum] = useState(0);
-  const raf = React.useRef<number | null>(null);
-  const containerRef = React.useRef<HTMLDivElement | null>(null);
-  const [started, setStarted] = useState(false);
-
-  useEffect(() => {
-    if (started) return;
-    const el = containerRef.current;
-    if (!el) return;
-    const obs = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting && entry.intersectionRatio >= 0.2) {
-            setStarted(true);
-            obs.disconnect();
-          }
-        });
-      },
-      { threshold: [0.2] }
-    );
-    obs.observe(el);
-    return () => obs.disconnect();
-  }, [started]);
-
-  useEffect(() => {
-    if (!started) return;
-    const duration = 2400;
-    let startTime: number | null = null;
-
-    function easeOutCubic(t: number) {
-      return 1 - Math.pow(1 - t, 3);
-    }
-
-    function step(timestamp: number) {
-      if (startTime === null) startTime = timestamp;
-      const elapsed = timestamp - startTime;
-      const progress = Math.min(elapsed / duration, 1);
-      const eased = easeOutCubic(progress);
-      const current = Math.floor(eased * value);
-      setNum(current);
-      if (progress < 1) {
-        raf.current = requestAnimationFrame(step);
-      } else {
-        setNum(value);
-      }
-    }
-
-    raf.current = requestAnimationFrame(step);
-    return () => {
-      if (raf.current) cancelAnimationFrame(raf.current);
-    };
-  }, [started, value]);
-
-  return (
-    <div className="text-center" ref={containerRef}>
-      <div className="text-2xl font-extrabold text-primary">{num.toLocaleString()}+</div>
-      <div className="text-sm text-muted-foreground">{label}</div>
-    </div>
-  );
-}
-
-function LiveChangingNumber({ base, label }: { base: number; label?: string }) {
-  const [display, setDisplay] = useState(base);
-  const [bump, setBump] = useState(false);
-
-  useEffect(() => {
-    let mounted = true;
-    function tick() {
-      if (!mounted) return;
-      // increase by a small percentage of base (between 0.02% and 0.08%) to keep increments modest and monotonic
-      const pct = Math.random() * (0.0008 - 0.0002) + 0.0002;
-      const inc = Math.max(1, Math.floor(base * pct));
-      setDisplay((d) => d + inc);
-      // trigger small pop animation
-      setBump(true);
-      window.setTimeout(() => setBump(false), 360);
-    }
-    const id = setInterval(tick, 2400);
-    return () => {
-      mounted = false;
-      clearInterval(id);
-    };
-  }, [base]);
-
-  return (
-    <div>
-      <div className={`text-2xl font-extrabold text-primary ticker-number ${bump ? 'animate' : ''}`}>{display.toLocaleString()}</div>
-      {label && <div className="text-xs text-muted-foreground">{label}</div>}
-    </div>
-  );
-}
-
-function ContinuousCounter({ base, label }: { base: number; label?: string }) {
-  // show a smooth counting once, then hold value
-  return <StatCounter value={base} label={label || ''} />;
-}
-
-const plans = [
-  { name: "AMC Plan 1", price: "Rs. 999", originalPrice: "Rs. 1,299", coverage: ["Includes Service", "Filter (Not Covered)", "Membrane (Not Covered)", "Electrical Parts (Not Covered)", "Faulty Parts (Not Covered)"] },
-  { name: "AMC Plan 2", price: "Rs. 2,499", originalPrice: "Rs. 2,999", coverage: ["Includes Service", "Electrical Parts Covered", "Filter (Not Covered)", "Membrane (Not Covered)", "Faulty Parts (Not Covered)"] },
-  { name: "AMC Plan 3", price: "Rs. 3,499", originalPrice: "Rs. 3,899", coverage: ["Includes Service", "Filter Covered", "Electrical Parts (Not Covered)", "Membrane (Not Covered)", "Faulty Parts (Not Covered)"] },
-  { name: "AMC Plan 4", price: "Rs. 4,499", originalPrice: "Rs. 4,999", coverage: ["Includes Service", "Filter Covered", "Membrane Covered", "Electrical Parts (Not Covered)", "Faulty Parts (Not Covered)"] },
-  { name: "AMC Plan 5", price: "Rs. 5,499", originalPrice: "Rs. 6,199", coverage: ["Includes Service", "Electrical Parts Covered", "Filter Covered", "Membrane Covered", "Faulty Parts (Not Covered)"] },
-  { name: "AMC Plan 6", price: "Rs. 6,999", originalPrice: "Rs. 8,999", coverage: ["Includes Service", "Filter Covered", "Electrical Parts Covered", "Membrane Covered", "Faulty Parts Covered"], popular: true },
+const testimonials = [
+  {
+    name: "Rajesh Kumar",
+    location: "Gurgaon",
+    rating: 5,
+    text: "Excellent service! The technician was well-trained and used genuine Kent parts. Very satisfied with the experience.",
+  },
+  {
+    name: "Priya Singh",
+    location: "Delhi NCR",
+    rating: 5,
+    text: "Quick service and transparent pricing. They explained everything clearly before replacing any parts. Highly recommended!",
+  },
+  {
+    name: "Amit Patel",
+    location: "Noida",
+    rating: 5,
+    text: "Professional and reliable. I have been using their AMC service for 2 years. Best Kent service provider!",
+  },
 ];
 
-const reviews = [
-  { name: "Suresh K.", location: "HITEC City, Hyderabad", avatar: "https://cdn.builder.io/api/v1/image/assets%2F149006f4100f464682006e677a9bbb4c%2Ff9259890be324aaab65ad2e4eb9d3e7c?format=webp&width=800", rating: 5, text: "Quick and professional service. Technician fixed our RO in under 30 minutes. Highly recommend!" },
-  { name: "Neha R.", location: "Secunderabad", avatar: "https://cdn.builder.io/api/v1/image/assets%2F149006f4100f464682006e677a9bbb4c%2F320bbe073f2843cb809710d2089dbf3f?format=webp&width=800", rating: 4, text: "Good pricing and transparent charges. The team replaced the filters quickly." },
-  { name: "Amit P.", location: "Madhapur", avatar: "https://cdn.builder.io/api/v1/image/assets%2F149006f4100f464682006e677a9bbb4c%2Fde65d49dfe6440f7a9e09a347bafc26f?format=webp&width=800", rating: 5, text: "Excellent AMC plans. Regular servicing solved our water taste issue." },
-  { name: "Priya S.", location: "Banjara Hills", avatar: "https://cdn.builder.io/api/v1/image/assets%2F149006f4100f464682006e677a9bbb4c%2Fd7db003af4184b1eaaa963a7cd3a5f8c?format=webp&width=800", rating: 5, text: "Very professional and punctual team. They explained the issue clearly and left the place clean. Highly satisfied with the service." },
+const serviceAreas = [
+  "Gurgaon",
+  "Delhi",
+  "Noida",
+  "Faridabad",
+  "Greater Noida",
+  "Dwarka",
+  "Indirapuram",
+  "Vasundhara",
+  "Kalkaji",
+  "Sector 12 Noida",
+  "Sector 18 Noida",
+  "Sector 37 Noida",
 ];
