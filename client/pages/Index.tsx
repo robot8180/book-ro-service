@@ -64,6 +64,19 @@ export default function Index() {
         </div>
       </section>
 
+      {/* Professional Banner Image */}
+      <section className="bg-white py-8 md:py-12">
+        <div className="container">
+          <div className="rounded-3xl overflow-hidden shadow-xl">
+            <img
+              src="https://cdn.builder.io/api/v1/image/assets%2F149006f4100f464682006e677a9bbb4c%2Fd303187ed0384aeeab05873b2b3e6c5f?format=webp&width=800"
+              alt="NEXT-GEN RO Water Purifiers - Kent Water Purifier Service"
+              className="w-full h-auto object-cover"
+            />
+          </div>
+        </div>
+      </section>
+
       {/* Trust Badges */}
       <section className="bg-primary/10 py-8">
         <div className="container">
