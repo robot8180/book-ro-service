@@ -240,17 +240,16 @@
   }
 
   @keyframes badge-float {
-    0% { transform: translateY(0) scale(1); box-shadow: 0 8px 28px rgba(0,0,0,0.14); }
-    40% { transform: translateY(-6px) scale(1.02); box-shadow: 0 12px 36px rgba(0,0,0,0.18); }
-    70% { transform: translateY(-2px) scale(1.01); box-shadow: 0 10px 30px rgba(0,0,0,0.16); }
-    100% { transform: translateY(0) scale(1); box-shadow: 0 8px 28px rgba(0,0,0,0.14); }
+    0% { transform: translateY(0) scale(1); box-shadow: 0 10px 32px rgba(239, 68, 68, 0.35), 0 0 0 3px rgba(239, 68, 68, 0.1); }
+    50% { transform: translateY(-8px) scale(1.05); box-shadow: 0 16px 40px rgba(239, 68, 68, 0.42), 0 0 0 4px rgba(239, 68, 68, 0.15); }
+    100% { transform: translateY(0) scale(1); box-shadow: 0 10px 32px rgba(239, 68, 68, 0.35), 0 0 0 3px rgba(239, 68, 68, 0.1); }
   }
 
   /* subtle glow on hover or when highlighted */
   .floating-cta .click-badge:hover,
   .floating-cta.highlight .click-badge {
-    transform: translateY(-3px) scale(1.04);
-    box-shadow: 0 18px 46px rgba(255,167,0,0.18), 0 6px 18px rgba(0,0,0,0.12);
+    transform: translateY(-6px) scale(1.08);
+    box-shadow: 0 20px 48px rgba(239, 68, 68, 0.48), 0 0 0 5px rgba(239, 68, 68, 0.2);
   }
 
   /* highlight when context menu active */
