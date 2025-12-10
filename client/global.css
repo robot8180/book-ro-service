@@ -270,8 +270,8 @@
   /* small screens: slightly smaller and offset */
   @media (max-width: 420px) {
     .floating-cta { left: 0.5rem; }
-    .floating-cta .bg { height: 48px; width: 48px; }
-    .floating-cta .ring { height: 48px; width: 48px; left: 0.5rem; transform: translateY(-50%); }
+    .floating-cta .bg { height: 56px; width: 56px; }
+    .floating-cta .ring { height: 56px; width: 56px; left: 0.5rem; transform: translateY(-50%); }
     .floating-cta .click-badge { display: none; }
   }
 
