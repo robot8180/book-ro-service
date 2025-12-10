@@ -82,7 +82,7 @@ export default function Footer() {
       <div className="bg-slate-50 py-4 border-t border-primary/15">
         <div className="container">
           <p className="text-xs text-foreground/60 text-center leading-relaxed">
-            <strong>Disclaimer:</strong> We are an individual Kent service provider offering repair, installation, and maintenance services for Kent water purification systems. We are not the official Kent headquarters but are an authorized independent service partner dedicated to providing quality service for all Kent RO models.
+            <strong>Disclaimer:</strong> We are an independent third-party service provider for Kent RO Water Purifiers. We are not affiliated with or endorsed by Kent RO Systems Ltd. 'Kent' and its logo are trademarks of Kent RO Systems Ltd., used here strictly for identification purposes only.
           </p>
         </div>
       </div>
