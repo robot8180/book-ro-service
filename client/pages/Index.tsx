@@ -50,7 +50,7 @@ export default function Index() {
               <div className="flex flex-col sm:flex-row gap-4">
                 <a
                   href="tel:02269621807"
-                  className="inline-flex items-center justify-center gap-2 rounded-lg bg-white text-primary px-8 py-4 font-bold shadow-lg hover:shadow-xl transition-all hover:scale-105"
+                  className="inline-flex items-center justify-center gap-2 rounded-lg bg-gradient-to-r from-blue-600 to-blue-700 text-white px-8 py-4 font-bold shadow-lg hover:shadow-xl transition-all hover:scale-105 hover:from-blue-700 hover:to-blue-800"
                 >
                   <Phone className="h-5 w-5" /> Call Now: 022-6962-1807
                 </a>
@@ -58,13 +58,13 @@ export default function Index() {
                   href="https://wa.me/+912269621807"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#25D366] text-white px-8 py-4 font-bold shadow-lg hover:shadow-xl transition-all hover:scale-105 hover:bg-[#20BA5A] animate-pulse"
+                  className="inline-flex items-center justify-center gap-2 rounded-lg bg-gradient-to-r from-[#25D366] to-[#20BA5A] text-white px-8 py-4 font-bold shadow-lg hover:shadow-xl transition-all hover:scale-105 animate-pulse"
                 >
                   <MessageCircle className="h-5 w-5" /> WhatsApp Booking
                 </a>
                 <a
                   href="tel:02269621807"
-                  className="inline-flex items-center justify-center gap-2 rounded-lg border-2 border-white text-white px-8 py-4 font-bold hover:bg-white/10 transition-colors"
+                  className="inline-flex items-center justify-center gap-2 rounded-lg border-2 border-blue-600 text-blue-600 px-8 py-4 font-bold hover:bg-blue-50 transition-colors"
                 >
                   <Phone className="h-5 w-5" /> Book Service Now
                 </a>
