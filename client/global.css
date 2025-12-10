@@ -197,13 +197,13 @@
     position: absolute;
     inset: 0;
     margin: auto;
-    height: 56px;
-    width: 56px;
+    height: 64px;
+    width: 64px;
     border-radius: 9999px;
     background: hsl(var(--accent));
-    opacity: 0.22;
+    opacity: 0.28;
     transform-origin: center center;
-    animation: pulse-ring 2.5s infinite;
+    animation: pulse-ring 2.2s infinite;
     display: block;
     z-index: 0;
     pointer-events: none;
