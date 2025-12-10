@@ -61,8 +61,16 @@ export default function Footer() {
       </div>
 
       <div style={{ borderTop: "1px solid rgba(15,23,36,0.06)" }} className="py-6">
-        <div className="container flex flex-col items-center justify-between gap-4 md:flex-row">
-          <div className="text-sm text-foreground/70">© 2025 QuickROFix. All Rights Reserved Designed & Maintained by QuickROFix Team</div>
+        <div className="container flex flex-col items-center justify-between gap-6 md:flex-row">
+          <div className="flex flex-col items-center gap-2">
+            <img
+              src="https://cdn.builder.io/api/v1/image/assets%2F149006f4100f464682006e677a9bbb4c%2Fa2025279d6a145a88fc604051581cf68?format=webp&width=800"
+              alt="Kent Logo"
+              className="h-10 object-contain"
+            />
+            <div className="text-xs text-foreground/60">Authorised Service Partner</div>
+          </div>
+          <div className="text-sm text-foreground/70 text-center md:text-left">© 2025 QuickROFix. All Rights Reserved Designed & Maintained by QuickROFix Team</div>
           <div className="flex items-center gap-3">
             <Link to="/privacy" className="hover:text-accent text-foreground/70">Privacy Policy</Link>
             <span className="text-foreground/40">•</span>
