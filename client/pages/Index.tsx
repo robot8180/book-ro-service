@@ -21,52 +21,64 @@ export default function Index() {
     <div className="min-h-screen bg-gradient-to-b from-white via-primary/5 to-white">
       {/* Hero Section */}
       <section className="relative overflow-hidden bg-gradient-to-br from-white via-blue-50 to-slate-50 text-foreground py-8 md:py-12">
-        <div className="absolute inset-0 pointer-events-none">
-          <div className="absolute -top-40 -right-40 w-80 h-80 bg-blue-200/20 rounded-full blur-3xl"></div>
-          <div className="absolute -bottom-40 -left-40 w-96 h-96 bg-cyan-200/15 rounded-full blur-3xl"></div>
-          <div className="absolute top-1/3 right-1/4 w-72 h-72 bg-accent/10 rounded-full blur-2xl"></div>
+        <div className="absolute inset-0 pointer-events-none overflow-hidden">
+          <div className="absolute -top-40 -right-40 w-80 h-80 bg-blue-200/30 rounded-full blur-3xl animate-float"></div>
+          <div className="absolute -bottom-40 -left-40 w-96 h-96 bg-cyan-200/20 rounded-full blur-3xl" style={{ animation: 'float 4s ease-in-out infinite', animationDelay: '1s' }}></div>
+          <div className="absolute top-1/3 right-1/4 w-72 h-72 bg-accent/15 rounded-full blur-2xl" style={{ animation: 'float 3.5s ease-in-out infinite', animationDelay: '0.5s' }}></div>
         </div>
         <div className="container relative z-10">
           <div className="max-w-4xl">
             <div>
-              <div className="inline-flex items-center gap-2 mb-6 px-4 py-2 rounded-full bg-gradient-to-r from-blue-100 to-cyan-100 border border-blue-200/50">
-                <span className="text-2xl">✓</span>
+              <div className="inline-flex items-center gap-2 mb-6 px-4 py-2 rounded-full bg-gradient-to-r from-blue-100 to-cyan-100 border border-blue-200/50 animate-bounce-in-scale shadow-lg hover:shadow-xl transition-all">
+                <span className="text-2xl animate-float">✓</span>
                 <span className="text-xs font-bold uppercase tracking-wider text-blue-900">Authorised Kent Service Provider</span>
               </div>
-              <h1 className="text-4xl md:text-5xl font-black leading-tight mb-4 bg-gradient-to-r from-slate-900 via-blue-800 to-slate-900 bg-clip-text text-transparent">
+              <h1 className="text-4xl md:text-5xl font-black leading-tight mb-4 bg-gradient-to-r from-slate-900 via-blue-800 to-slate-900 bg-clip-text text-transparent animate-fade-in-up delay-100 animate-glow">
                 Authorised Kent Water Purifier Service & Repair
               </h1>
-              <p className="text-lg text-slate-600 mb-6 leading-relaxed max-w-2xl">
+              <p className="text-lg text-slate-600 mb-6 leading-relaxed max-w-2xl animate-fade-in-up delay-200">
                 Expert technicians trained by Kent. Genuine spare parts. Professional installation, repair, and maintenance services for all Kent RO models.
               </p>
 
               <ul className="space-y-2 mb-6">
-                <Bullet>Certified Kent Technicians</Bullet>
-                <Bullet>Genuine Spare Parts Only</Bullet>
-                <Bullet>Same-Day Service Available</Bullet>
-                <Bullet>24/7 Customer Support</Bullet>
+                <li className="animate-fade-in-up delay-300 flex items-start gap-2">
+                  <Bullet>Certified Kent Technicians</Bullet>
+                </li>
+                <li className="animate-fade-in-up delay-400 flex items-start gap-2">
+                  <Bullet>Genuine Spare Parts Only</Bullet>
+                </li>
+                <li className="animate-fade-in-up delay-500 flex items-start gap-2">
+                  <Bullet>Same-Day Service Available</Bullet>
+                </li>
+                <li className="animate-fade-in-up delay-600 flex items-start gap-2">
+                  <Bullet>24/7 Customer Support</Bullet>
+                </li>
               </ul>
 
               <div className="flex flex-col sm:flex-row gap-3">
                 <a
                   href="tel:02269621807"
-                  className="inline-flex items-center justify-center gap-2 rounded-lg bg-gradient-to-r from-blue-600 to-blue-700 text-white px-6 py-3 font-bold text-sm md:text-base shadow-lg hover:shadow-xl transition-all hover:scale-105 hover:from-blue-700 hover:to-blue-800"
+                  className="inline-flex items-center justify-center gap-2 rounded-lg bg-gradient-to-r from-blue-600 to-blue-700 text-white px-6 py-3 font-bold text-sm md:text-base shadow-lg hover:shadow-2xl transition-all hover:scale-110 hover:from-blue-700 hover:to-blue-800 animate-fade-in-up delay-300 relative overflow-hidden group"
                 >
-                  <Phone className="h-4 w-4" /> Call Now: 022-6962-1807
+                  <span className="absolute inset-0 bg-white/20 transform -skew-x-12 group-hover:translate-x-full transition-transform duration-500"></span>
+                  <Phone className="h-4 w-4 relative z-10" /> <span className="relative z-10">Call Now: 022-6962-1807</span>
                 </a>
                 <a
                   href="https://wa.me/+912269621807"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-2 rounded-lg bg-gradient-to-r from-[#25D366] to-[#20BA5A] text-white px-6 py-3 font-bold text-sm md:text-base shadow-lg hover:shadow-xl transition-all hover:scale-105 animate-pulse"
+                  className="inline-flex items-center justify-center gap-2 rounded-lg bg-gradient-to-r from-[#25D366] to-[#20BA5A] text-white px-6 py-3 font-bold text-sm md:text-base shadow-lg hover:shadow-2xl transition-all hover:scale-110 animate-fade-in-up delay-400 relative overflow-hidden group"
+                  style={{ animation: 'fadeInUp 0.8s ease-out 0.4s forwards, pulse 2s cubic-bezier(0.4, 0, 0.6, 1) 0.4s infinite' }}
                 >
-                  <MessageCircle className="h-4 w-4" /> WhatsApp Booking
+                  <span className="absolute inset-0 bg-white/20 transform -skew-x-12 group-hover:translate-x-full transition-transform duration-500"></span>
+                  <MessageCircle className="h-4 w-4 relative z-10" /> <span className="relative z-10">WhatsApp Booking</span>
                 </a>
                 <a
                   href="tel:02269621807"
-                  className="inline-flex items-center justify-center gap-2 rounded-lg border-2 border-blue-600 text-blue-600 px-6 py-3 font-bold text-sm md:text-base hover:bg-blue-50 transition-colors"
+                  className="inline-flex items-center justify-center gap-2 rounded-lg border-2 border-blue-600 text-blue-600 px-6 py-3 font-bold text-sm md:text-base hover:bg-blue-50 transition-all hover:scale-110 hover:shadow-lg animate-fade-in-up delay-500 relative group overflow-hidden"
                 >
-                  <Phone className="h-4 w-4" /> Book Service Now
+                  <span className="absolute inset-0 bg-blue-600 transform scale-x-0 group-hover:scale-x-100 transition-transform origin-left duration-300 -z-10"></span>
+                  <Phone className="h-4 w-4 group-hover:text-white relative z-10" /> <span className="group-hover:text-white relative z-10">Book Service Now</span>
                 </a>
               </div>
             </div>
