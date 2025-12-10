@@ -38,7 +38,7 @@ export default function SlidingCTA() {
       >
         <span className="bg flex items-center justify-center">
           <span className="ring" aria-hidden />
-          <Phone className="h-5 w-5 text-white" />
+          <Phone className="h-6 w-6 text-white" />
         </span>
         <span className="label">
           Call Now
