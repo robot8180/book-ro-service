@@ -52,7 +52,7 @@ export default function Index() {
                   <Phone className="h-5 w-5" /> Call Now: 022-6962-1807
                 </a>
                 <a
-                  href="https://wa.me/02269621807"
+                  href="https://wa.me/+912269621807"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#25D366] text-white px-8 py-4 font-bold shadow-lg hover:shadow-xl transition-all hover:scale-105 hover:bg-[#20BA5A] animate-pulse"

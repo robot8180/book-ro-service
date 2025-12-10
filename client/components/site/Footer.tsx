@@ -54,7 +54,7 @@ export default function Footer() {
             <div className="font-semibold">Water Purifier Service Centre</div>
             <div>A1 Spaze IT Plaza, Madhapur</div>
             <div>Hyderabad, Andhra Pradesh - 500081</div>
-            <div className="mt-3">Phone: <a className="text-accent hover:underline" href="tel:+911169314185">+91 11 6934 185</a></div>
+            <div className="mt-3">Phone: <a className="text-accent hover:underline" href="tel:+912269621807">+91 22 6962 1807</a></div>
             <div>Email: <a className="text-accent hover:underline" href="mailto:info@bookroservice.com">info@bookroservice.com</a></div>
           </div>
         </div>
