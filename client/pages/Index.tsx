@@ -319,17 +319,16 @@ const testimonials = [
 ];
 
 const serviceAreas = [
-  "Gurgaon",
-  "Delhi",
-  "Noida",
-  "Faridabad",
-  "Greater Noida",
-  "Dwarka",
-  "Indirapuram",
-  "Vasundhara",
-  "Kalkaji",
-  "Sector 12 Noida",
-  "Sector 18 Noida",
-  "Sector 37 Noida",
+  "HITEC City",
+  "Banjara Hills",
+  "Kondapur",
+  "Gachibowli",
+  "Jubilee Hills",
+  "Madhapur",
+  "Secunderabad",
+  "Kukatpally",
+  "Uppal",
+  "Lingampalli",
+  "Ameerpet",
   "Hyderabad",
 ];
