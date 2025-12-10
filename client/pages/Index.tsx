@@ -31,7 +31,7 @@ export default function Index() {
             <div>
               <div className="inline-flex items-center gap-2 mb-6 px-4 py-2 rounded-full bg-gradient-to-r from-blue-100 to-cyan-100 border border-blue-200/50 animate-bounce-in-scale shadow-lg hover:shadow-xl transition-all">
                 <span className="text-2xl animate-float">✓</span>
-                <span className="text-xs font-bold uppercase tracking-wider text-blue-900">Authorised Kent Service Provider</span>
+                <span className="text-xs font-bold uppercase tracking-wider text-blue-900">Kent Service Provider</span>
               </div>
               <h1 className="text-4xl md:text-5xl font-black leading-tight mb-4 bg-gradient-to-r from-slate-900 via-blue-800 to-slate-900 bg-clip-text text-transparent animate-fade-in-up delay-100 animate-glow">
                 Kent Water Purifier Service & Repair
