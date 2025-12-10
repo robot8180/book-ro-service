@@ -20,24 +20,27 @@ export default function Index() {
   return (
     <div className="min-h-screen bg-gradient-to-b from-white via-primary/5 to-white">
       {/* Hero Section */}
-      <section className="relative overflow-hidden bg-gradient-to-r from-primary to-primary/80 text-white py-12 md:py-20">
-        <div className="absolute inset-0 opacity-10">
-          <div className="absolute top-10 right-10 w-96 h-96 bg-white rounded-full blur-3xl"></div>
+      <section className="relative overflow-hidden bg-gradient-to-br from-white via-blue-50 to-slate-50 text-foreground py-12 md:py-24">
+        <div className="absolute inset-0 pointer-events-none">
+          <div className="absolute -top-40 -right-40 w-80 h-80 bg-blue-200/20 rounded-full blur-3xl"></div>
+          <div className="absolute -bottom-40 -left-40 w-96 h-96 bg-cyan-200/15 rounded-full blur-3xl"></div>
+          <div className="absolute top-1/3 right-1/4 w-72 h-72 bg-accent/10 rounded-full blur-2xl"></div>
         </div>
         <div className="container relative z-10">
-          <div className="max-w-3xl">
+          <div className="max-w-4xl">
             <div>
-              <div className="inline-block mb-4 px-4 py-2 rounded-full bg-white/20 text-white text-xs font-bold uppercase tracking-wider">
-                ✓ Authorised Kent Service Provider
+              <div className="inline-flex items-center gap-2 mb-6 px-4 py-2 rounded-full bg-gradient-to-r from-blue-100 to-cyan-100 border border-blue-200/50">
+                <span className="text-2xl">✓</span>
+                <span className="text-xs font-bold uppercase tracking-wider text-blue-900">Authorised Kent Service Provider</span>
               </div>
-              <h1 className="text-4xl md:text-5xl font-extrabold leading-tight mb-4">
+              <h1 className="text-5xl md:text-6xl font-black leading-tight mb-6 bg-gradient-to-r from-slate-900 via-blue-800 to-slate-900 bg-clip-text text-transparent">
                 Authorised Kent Water Purifier Service & Repair
               </h1>
-              <p className="text-lg text-white/90 mb-6">
+              <p className="text-xl text-slate-600 mb-8 leading-relaxed max-w-2xl">
                 Expert technicians trained by Kent. Genuine spare parts. Professional installation, repair, and maintenance services for all Kent RO models.
               </p>
 
-              <ul className="space-y-3 mb-8">
+              <ul className="space-y-4 mb-10">
                 <Bullet>Certified Kent Technicians</Bullet>
                 <Bullet>Genuine Spare Parts Only</Bullet>
                 <Bullet>Same-Day Service Available</Bullet>
