@@ -2,9 +2,9 @@ import { CheckCircle2, Shield, Zap, Users, MapPin, Phone, Star, MessageCircle } 
 import React, { useState, useEffect } from "react";
 
 const Bullet = ({ children }: { children: React.ReactNode }) => (
-  <li className="flex items-start gap-3">
-    <CheckCircle2 className="mt-0.5 h-5 w-5 text-blue-600 flex-shrink-0" />
-    <span className="text-lg text-slate-700 font-medium">{children}</span>
+  <li className="flex items-start gap-2">
+    <CheckCircle2 className="mt-0.5 h-4 w-4 text-blue-600 flex-shrink-0" />
+    <span className="text-sm md:text-base text-slate-700 font-medium">{children}</span>
   </li>
 );
 
@@ -47,26 +47,26 @@ export default function Index() {
                 <Bullet>24/7 Customer Support</Bullet>
               </ul>
 
-              <div className="flex flex-col sm:flex-row gap-4">
+              <div className="flex flex-col sm:flex-row gap-3">
                 <a
                   href="tel:02269621807"
-                  className="inline-flex items-center justify-center gap-2 rounded-lg bg-gradient-to-r from-blue-600 to-blue-700 text-white px-8 py-4 font-bold shadow-lg hover:shadow-xl transition-all hover:scale-105 hover:from-blue-700 hover:to-blue-800"
+                  className="inline-flex items-center justify-center gap-2 rounded-lg bg-gradient-to-r from-blue-600 to-blue-700 text-white px-6 py-3 font-bold text-sm md:text-base shadow-lg hover:shadow-xl transition-all hover:scale-105 hover:from-blue-700 hover:to-blue-800"
                 >
-                  <Phone className="h-5 w-5" /> Call Now: 022-6962-1807
+                  <Phone className="h-4 w-4" /> Call Now: 022-6962-1807
                 </a>
                 <a
                   href="https://wa.me/+912269621807"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-2 rounded-lg bg-gradient-to-r from-[#25D366] to-[#20BA5A] text-white px-8 py-4 font-bold shadow-lg hover:shadow-xl transition-all hover:scale-105 animate-pulse"
+                  className="inline-flex items-center justify-center gap-2 rounded-lg bg-gradient-to-r from-[#25D366] to-[#20BA5A] text-white px-6 py-3 font-bold text-sm md:text-base shadow-lg hover:shadow-xl transition-all hover:scale-105 animate-pulse"
                 >
-                  <MessageCircle className="h-5 w-5" /> WhatsApp Booking
+                  <MessageCircle className="h-4 w-4" /> WhatsApp Booking
                 </a>
                 <a
                   href="tel:02269621807"
-                  className="inline-flex items-center justify-center gap-2 rounded-lg border-2 border-blue-600 text-blue-600 px-8 py-4 font-bold hover:bg-blue-50 transition-colors"
+                  className="inline-flex items-center justify-center gap-2 rounded-lg border-2 border-blue-600 text-blue-600 px-6 py-3 font-bold text-sm md:text-base hover:bg-blue-50 transition-colors"
                 >
-                  <Phone className="h-5 w-5" /> Book Service Now
+                  <Phone className="h-4 w-4" /> Book Service Now
                 </a>
               </div>
             </div>
