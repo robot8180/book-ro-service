@@ -307,19 +307,19 @@ const whyChoose = [
 const testimonials = [
   {
     name: "Rajesh Kumar",
-    location: "Gurgaon",
+    location: "HITEC City, Hyderabad",
     rating: 5,
     text: "Excellent service! The technician was well-trained and used genuine Kent parts. Very satisfied with the experience.",
   },
   {
     name: "Priya Singh",
-    location: "Delhi NCR",
+    location: "Banjara Hills, Hyderabad",
     rating: 5,
     text: "Quick service and transparent pricing. They explained everything clearly before replacing any parts. Highly recommended!",
   },
   {
     name: "Amit Patel",
-    location: "Noida",
+    location: "Kukatpally, Hyderabad",
     rating: 5,
     text: "Professional and reliable. I have been using their AMC service for 2 years. Best Kent service provider!",
   },
