@@ -60,6 +60,15 @@ export default function SlidingCTA() {
           <button className="w-full rounded-md px-3 py-2 text-left text-sm hover:bg-muted/10" onClick={handleCall}>
             Call 022-6962-1807
           </button>
+          <a
+            href="https://wa.me/02269621807"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-1 flex items-center gap-2 w-full rounded-md px-3 py-2 text-left text-sm hover:bg-[#25D366]/10 hover:text-[#25D366] transition-colors"
+          >
+            <MessageCircle className="h-4 w-4" />
+            WhatsApp Booking
+          </a>
           <button
             className="mt-1 w-full rounded-md px-3 py-2 text-left text-sm hover:bg-muted/10"
             onClick={() => {
