@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
-import { Phone } from "lucide-react";
+import { Phone, MessageCircle } from "lucide-react";
 
 export default function SlidingCTA() {
   const [menuVisible, setMenuVisible] = useState(false);
