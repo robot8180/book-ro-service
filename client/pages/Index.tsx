@@ -3,8 +3,8 @@ import React, { useState, useEffect } from "react";
 
 const Bullet = ({ children }: { children: React.ReactNode }) => (
   <li className="flex items-start gap-3">
-    <CheckCircle2 className="mt-0.5 h-5 w-5 text-primary flex-shrink-0" />
-    <span>{children}</span>
+    <CheckCircle2 className="mt-0.5 h-5 w-5 text-blue-600 flex-shrink-0" />
+    <span className="text-lg text-slate-700 font-medium">{children}</span>
   </li>
 );
 
