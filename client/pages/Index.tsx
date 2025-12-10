@@ -34,7 +34,7 @@ export default function Index() {
                 <span className="text-xs font-bold uppercase tracking-wider text-blue-900">Authorised Kent Service Provider</span>
               </div>
               <h1 className="text-4xl md:text-5xl font-black leading-tight mb-4 bg-gradient-to-r from-slate-900 via-blue-800 to-slate-900 bg-clip-text text-transparent animate-fade-in-up delay-100 animate-glow">
-                Authorised Kent Water Purifier Service & Repair
+                Kent Water Purifier Service & Repair
               </h1>
               <p className="text-lg text-slate-600 mb-6 leading-relaxed max-w-2xl animate-fade-in-up delay-200">
                 Expert technicians trained by Kent. Genuine spare parts. Professional installation, repair, and maintenance services for all Kent RO models.
@@ -298,8 +298,8 @@ const whyChoose = [
     icon: <Shield className="h-6 w-6" />,
   },
   {
-    title: "Authorised Support",
-    description: "Official Kent authorized service partner with verified warranty coverage.",
+    title: "Professional Support",
+    description: "Individual Kent service provider with verified warranty coverage and expert assistance.",
     icon: <CheckCircle2 className="h-6 w-6" />,
   },
 ];

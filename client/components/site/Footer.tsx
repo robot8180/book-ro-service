@@ -68,7 +68,7 @@ export default function Footer() {
               alt="Kent Logo"
               className="h-10 object-contain"
             />
-            <div className="text-xs text-foreground/60">Authorised Service Partner</div>
+            <div className="text-xs text-foreground/60">Individual Service Provider</div>
           </div>
           <div className="text-sm text-foreground/70 text-center md:text-left">© 2025 QuickROFix. All Rights Reserved Designed & Maintained by QuickROFix Team</div>
           <div className="flex items-center gap-3">

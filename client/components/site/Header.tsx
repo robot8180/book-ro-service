@@ -10,7 +10,7 @@ function Brand() {
         className="h-12 object-contain"
       />
       <div className="hidden sm:flex flex-col leading-tight">
-        <span className="text-sm">Authorised</span>
+        <span className="text-sm">Kent</span>
         <span className="text-sm">Service Partner</span>
       </div>
     </Link>
