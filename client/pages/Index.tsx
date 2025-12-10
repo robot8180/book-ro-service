@@ -331,4 +331,5 @@ const serviceAreas = [
   "Sector 12 Noida",
   "Sector 18 Noida",
   "Sector 37 Noida",
+  "Hyderabad",
 ];
