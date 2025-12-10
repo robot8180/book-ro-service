@@ -41,18 +41,18 @@ export default function Index() {
               </p>
 
               <ul className="space-y-2 mb-6">
-                <li className="animate-fade-in-up delay-300 flex items-start gap-2">
+                <div className="animate-fade-in-up delay-300">
                   <Bullet>Certified Kent Technicians</Bullet>
-                </li>
-                <li className="animate-fade-in-up delay-400 flex items-start gap-2">
+                </div>
+                <div className="animate-fade-in-up delay-400">
                   <Bullet>Genuine Spare Parts Only</Bullet>
-                </li>
-                <li className="animate-fade-in-up delay-500 flex items-start gap-2">
+                </div>
+                <div className="animate-fade-in-up delay-500">
                   <Bullet>Same-Day Service Available</Bullet>
-                </li>
-                <li className="animate-fade-in-up delay-600 flex items-start gap-2">
+                </div>
+                <div className="animate-fade-in-up delay-600">
                   <Bullet>24/7 Customer Support</Bullet>
-                </li>
+                </div>
               </ul>
 
               <div className="flex flex-col sm:flex-row gap-3">
