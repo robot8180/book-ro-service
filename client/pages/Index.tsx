@@ -1,4 +1,4 @@
-import { CheckCircle2, Shield, Zap, Users, MapPin, Phone, Star } from "lucide-react";
+import { CheckCircle2, Shield, Zap, Users, MapPin, Phone, Star, MessageCircle } from "lucide-react";
 import React, { useState, useEffect } from "react";
 
 const Bullet = ({ children }: { children: React.ReactNode }) => (
@@ -50,6 +50,14 @@ export default function Index() {
                   className="inline-flex items-center justify-center gap-2 rounded-lg bg-white text-primary px-8 py-4 font-bold shadow-lg hover:shadow-xl transition-all hover:scale-105"
                 >
                   <Phone className="h-5 w-5" /> Call Now: 022-6962-1807
+                </a>
+                <a
+                  href="https://wa.me/02269621807"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#25D366] text-white px-8 py-4 font-bold shadow-lg hover:shadow-xl transition-all hover:scale-105 hover:bg-[#20BA5A] animate-pulse"
+                >
+                  <MessageCircle className="h-5 w-5" /> WhatsApp Booking
                 </a>
                 <a
                   href="tel:02269621807"
