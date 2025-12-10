@@ -1,8 +1,8 @@
 import { CheckCircle2, Shield, Zap, Users, MapPin, Phone, Star, MessageCircle } from "lucide-react";
 import React, { useState, useEffect } from "react";
 
-const Bullet = ({ children }: { children: React.ReactNode }) => (
-  <li className="flex items-start gap-2">
+const Bullet = ({ children, className = "" }: { children: React.ReactNode; className?: string }) => (
+  <li className={`flex items-start gap-2 ${className}`}>
     <CheckCircle2 className="mt-0.5 h-4 w-4 text-blue-600 flex-shrink-0" />
     <span className="text-sm md:text-base text-slate-700 font-medium">{children}</span>
   </li>
@@ -41,18 +41,10 @@ export default function Index() {
               </p>
 
               <ul className="space-y-2 mb-6">
-                <div className="animate-fade-in-up delay-300">
-                  <Bullet>Certified Kent Technicians</Bullet>
-                </div>
-                <div className="animate-fade-in-up delay-400">
-                  <Bullet>Genuine Spare Parts Only</Bullet>
-                </div>
-                <div className="animate-fade-in-up delay-500">
-                  <Bullet>Same-Day Service Available</Bullet>
-                </div>
-                <div className="animate-fade-in-up delay-600">
-                  <Bullet>24/7 Customer Support</Bullet>
-                </div>
+                <Bullet className="animate-fade-in-up delay-300">Certified Kent Technicians</Bullet>
+                <Bullet className="animate-fade-in-up delay-400">Genuine Spare Parts Only</Bullet>
+                <Bullet className="animate-fade-in-up delay-500">Same-Day Service Available</Bullet>
+                <Bullet className="animate-fade-in-up delay-600">24/7 Customer Support</Bullet>
               </ul>
 
               <div className="flex flex-col sm:flex-row gap-3">
