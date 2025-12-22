@@ -13,16 +13,16 @@ export default function Footer() {
       <div className="container py-8 md:py-12 grid gap-6 md:gap-8 grid-cols-1 sm:grid-cols-2 md:grid-cols-5">
         {/* About / Logo */}
         <div className="md:col-span-2">
-          <div className="flex items-center gap-3">
-            <Link to="/" className="flex items-center gap-2 font-extrabold text-xl md:text-2xl text-primary">
-              <Droplets className="h-6 w-6 text-accent" />
+          <div className="flex items-center gap-2 md:gap-3">
+            <Link to="/" className="flex items-center gap-1 md:gap-2 font-extrabold text-base md:text-2xl text-primary">
+              <Droplets className="h-5 w-5 md:h-6 md:w-6 text-accent" />
               <span>Water Purifier Service Centre</span>
             </Link>
           </div>
-          <p className="mt-4 text-sm text-muted-foreground">
+          <p className="mt-3 md:mt-4 text-xs md:text-sm text-muted-foreground">
             We are one of the leading RO service providers, delivering reliable doorstep repair, installation and AMC services with transparent pricing and specially trained technicians.
           </p>
-          <p className="mt-4 text-sm">
+          <p className="mt-3 md:mt-4 text-xs md:text-sm">
             <a href="https://bookroservice.com" target="_blank" rel="noreferrer" className="text-primary hover:underline">Visit our network site</a>
           </p>
         </div>
