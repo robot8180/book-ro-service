@@ -1,5 +1,5 @@
 import { Link, NavLink } from "react-router-dom";
-import { Phone } from "lucide-react";
+import { Phone, MessageCircle } from "lucide-react";
 
 function Brand() {
   return (
@@ -44,15 +44,27 @@ export default function Header() {
             </NavLink>
           ))}
         </nav>
-        <a
-          href="tel:02269621807"
-          className="inline-flex items-center gap-2 rounded-full bg-accent px-4 py-2 text-sm font-semibold text-white shadow hover:bg-accent/90"
-          aria-label="Call Now 022-6962-1807"
-        >
-          <Phone className="h-4 w-4" />
-          <span className="hidden sm:inline">Call Now:</span>
-          <span>022-6962-1807</span>
-        </a>
+        <div className="flex items-center gap-2">
+          <a
+            href="https://wa.me/+912269621807"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 rounded-full bg-[#25D366] px-4 py-2 text-sm font-semibold text-white shadow hover:bg-[#20BA5A]"
+            aria-label="WhatsApp Booking"
+          >
+            <MessageCircle className="h-4 w-4" />
+            <span className="hidden sm:inline">WhatsApp</span>
+          </a>
+          <a
+            href="tel:02269621807"
+            className="inline-flex items-center gap-2 rounded-full bg-accent px-4 py-2 text-sm font-semibold text-white shadow hover:bg-accent/90"
+            aria-label="Call Now 022-6962-1807"
+          >
+            <Phone className="h-4 w-4" />
+            <span className="hidden sm:inline">Call Now:</span>
+            <span>022-6962-1807</span>
+          </a>
+        </div>
       </div>
     </header>
   );
