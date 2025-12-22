@@ -44,7 +44,7 @@ export default function Header() {
             </NavLink>
           ))}
         </nav>
-        <div className="flex items-center gap-2">
+        <div className="hidden md:flex items-center gap-2">
           <a
             href="https://wa.me/+912269621807"
             target="_blank"
@@ -53,7 +53,7 @@ export default function Header() {
             aria-label="WhatsApp Booking"
           >
             <MessageCircle className="h-4 w-4" />
-            <span className="hidden sm:inline">WhatsApp</span>
+            <span>WhatsApp</span>
           </a>
           <a
             href="tel:02269621807"
