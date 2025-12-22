@@ -29,8 +29,8 @@ export default function Footer() {
 
         {/* Information */}
         <div>
-          <h4 className="font-semibold text-primary">Information</h4>
-          <ul className="mt-3 space-y-2 text-sm text-foreground/70">
+          <h4 className="font-semibold text-primary text-sm md:text-base">Information</h4>
+          <ul className="mt-2 md:mt-3 space-y-1 md:space-y-2 text-xs md:text-sm text-foreground/70">
             <li><Link to="/" className="hover:underline text-primary">Home</Link></li>
             <li><Link to="/about" className="hover:underline">About</Link></li>
             <li><Link to="/services" className="hover:underline">Services</Link></li>
@@ -39,8 +39,8 @@ export default function Footer() {
 
         {/* More Link */}
         <div>
-          <h4 className="font-semibold text-primary">More Link</h4>
-          <ul className="mt-3 space-y-2 text-sm text-foreground/70">
+          <h4 className="font-semibold text-primary text-sm md:text-base">More Link</h4>
+          <ul className="mt-2 md:mt-3 space-y-1 md:space-y-2 text-xs md:text-sm text-foreground/70">
             <li><Link to="/contact" onClick={() => window.scrollTo(0,0)} className="hover:underline">Contact Us</Link></li>
             <li><Link to="/privacy" className="hover:underline">Privacy Policy</Link></li>
             <li><Link to="/terms" className="hover:underline">Terms &amp; Conditions</Link></li>
@@ -49,13 +49,13 @@ export default function Footer() {
 
         {/* Get in touch */}
         <div>
-          <h4 className="font-semibold text-primary">Get In Touch</h4>
-          <div className="mt-3 text-sm text-foreground/70">
-            <div className="font-semibold">Water Purifier Service Centre</div>
+          <h4 className="font-semibold text-primary text-sm md:text-base">Get In Touch</h4>
+          <div className="mt-2 md:mt-3 text-xs md:text-sm text-foreground/70">
+            <div className="font-semibold text-foreground">Water Purifier Service Centre</div>
             <div>A1 Spaze IT Plaza, Madhapur</div>
             <div>Hyderabad, Andhra Pradesh - 500081</div>
-            <div className="mt-3">Phone: <a className="text-accent hover:underline" href="tel:+912269621807">+91 22 6962 1807</a></div>
-            <div>Email: <a className="text-accent hover:underline" href="mailto:info@bookroservice.com">info@bookroservice.com</a></div>
+            <div className="mt-2 md:mt-3">Phone: <a className="text-accent hover:underline" href="tel:+912269621807">+91 22 6962 1807</a></div>
+            <div className="text-xs md:text-sm">Email: <a className="text-accent hover:underline" href="mailto:info@bookroservice.com">info@bookroservice.com</a></div>
           </div>
         </div>
       </div>
