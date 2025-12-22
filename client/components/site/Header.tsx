@@ -44,12 +44,12 @@ export default function Header() {
             </NavLink>
           ))}
         </nav>
-        <div className="hidden md:flex items-center gap-2">
+        <div className="flex items-center gap-2">
           <a
             href="https://wa.me/+912269621807"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 rounded-full bg-[#25D366] px-4 py-2 text-sm font-semibold text-white shadow hover:bg-[#20BA5A]"
+            className="hidden md:inline-flex items-center gap-2 rounded-full bg-[#25D366] px-4 py-2 text-sm font-semibold text-white shadow hover:bg-[#20BA5A]"
             aria-label="WhatsApp Booking"
           >
             <MessageCircle className="h-4 w-4" />
