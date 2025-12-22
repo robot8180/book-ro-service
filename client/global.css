@@ -346,6 +346,12 @@
     transition: transform 200ms ease, box-shadow 200ms ease;
   }
 
+  @keyframes glow-pulse {
+    0% { box-shadow: 0 12px 32px rgba(16, 185, 129, 0.35), 0 0 0 4px rgba(16, 185, 129, 0.1); }
+    50% { box-shadow: 0 16px 48px rgba(16, 185, 129, 0.55), 0 0 0 8px rgba(16, 185, 129, 0.2); }
+    100% { box-shadow: 0 12px 32px rgba(16, 185, 129, 0.35), 0 0 0 4px rgba(16, 185, 129, 0.1); }
+  }
+
   @keyframes badge-float {
     0% { transform: translateY(0) scale(1); box-shadow: 0 10px 32px rgba(239, 68, 68, 0.35), 0 0 0 3px rgba(239, 68, 68, 0.1); }
     50% { transform: translateY(-8px) scale(1.05); box-shadow: 0 16px 40px rgba(239, 68, 68, 0.42), 0 0 0 4px rgba(239, 68, 68, 0.15); }
