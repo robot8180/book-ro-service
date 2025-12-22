@@ -51,7 +51,7 @@ export default function Header() {
             aria-label="Call Now 022-6962-1807"
           >
             <Phone className="h-4 w-4" />
-            <span>Call Now</span>
+            <span>022-6962-1807</span>
           </a>
           <a
             href="https://wa.me/+912269621807"
