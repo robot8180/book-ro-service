@@ -26,25 +26,29 @@ export default function Contact() {
       return;
     }
     setSubmitting(true);
-    const payload = { name, phone, email, message, createdAt: new Date().toISOString() };
     try {
-      // Attempt to POST to /api/contact if a backend exists. Fallback to client-side success.
-      try {
-        await fetch("/api/contact", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(payload),
-        });
-      } catch (err) {
-        // ignore network errors for now
-        console.warn("Contact submit (local fallback)", err);
-      }
+      const formData = new FormData();
+      formData.append("name", name);
+      formData.append("phone", phone);
+      formData.append("email", email);
+      formData.append("message", message);
 
-      toast({ title: "Message sent", description: "Thank you — we will contact you shortly." });
-      setName("");
-      setPhone("");
-      setEmail("");
-      setMessage("");
+      const response = await fetch("https://formspree.io/f/xyzqwpya", {
+        method: "POST",
+        body: formData,
+      });
+
+      if (response.ok) {
+        toast({ title: "Message sent", description: "Thank you — we will contact you shortly." });
+        setName("");
+        setPhone("");
+        setEmail("");
+        setMessage("");
+      } else {
+        toast({ title: "Error", description: "Failed to send message. Please try again." });
+      }
+    } catch (error) {
+      toast({ title: "Error", description: "Failed to send message. Please try again." });
     } finally {
       setSubmitting(false);
     }
