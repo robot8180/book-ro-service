@@ -323,14 +323,6 @@
     pointer-events: none;
   }
 
-  /* show label on all screens */
-  @media (min-width: 640px) {
-    .floating-cta .label { display: inline-flex; }
-  }
-
-  @media (max-width: 640px) {
-    .floating-cta .label { display: inline-flex; }
-  }
 
   /* Click badge: larger and more attention-grabbing animation */
   .floating-cta .click-badge {
