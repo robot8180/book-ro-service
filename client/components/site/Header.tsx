@@ -3,7 +3,10 @@ import { Phone, MessageCircle } from "lucide-react";
 
 function Brand() {
   return (
-    <Link to="/" className="flex items-center gap-3 font-extrabold text-base md:text-lg text-primary">
+    <Link
+      to="/"
+      className="flex items-center gap-3 font-extrabold text-base md:text-lg text-primary"
+    >
       <img
         src="https://cdn.builder.io/api/v1/image/assets%2F149006f4100f464682006e677a9bbb4c%2Fa2025279d6a145a88fc604051581cf68?format=webp&width=800"
         alt="Kent Logo"

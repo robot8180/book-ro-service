@@ -11,9 +11,11 @@ export default function Contact() {
   function validate() {
     if (!name.trim()) return "Please enter your name.";
     if (!phone.trim()) return "Please enter your phone number.";
-    if (!/^\+?[0-9\s()-]{7,20}$/.test(phone)) return "Please enter a valid phone number.";
+    if (!/^\+?[0-9\s()-]{7,20}$/.test(phone))
+      return "Please enter a valid phone number.";
     if (!email.trim()) return "Please enter your email.";
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return "Please enter a valid email.";
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))
+      return "Please enter a valid email.";
     if (!message.trim()) return "Please enter a message.";
     return null;
   }
@@ -39,16 +41,25 @@ export default function Contact() {
       });
 
       if (response.ok) {
-        toast({ title: "Message sent", description: "Thank you — we will contact you shortly." });
+        toast({
+          title: "Message sent",
+          description: "Thank you — we will contact you shortly.",
+        });
         setName("");
         setPhone("");
         setEmail("");
         setMessage("");
       } else {
-        toast({ title: "Error", description: "Failed to send message. Please try again." });
+        toast({
+          title: "Error",
+          description: "Failed to send message. Please try again.",
+        });
       }
     } catch (error) {
-      toast({ title: "Error", description: "Failed to send message. Please try again." });
+      toast({
+        title: "Error",
+        description: "Failed to send message. Please try again.",
+      });
     } finally {
       setSubmitting(false);
     }
@@ -58,28 +69,51 @@ export default function Contact() {
     <section className="container py-20">
       <div className="mx-auto max-w-3xl">
         <h1 className="text-3xl font-extrabold">Contact Us</h1>
-        <p className="mt-2 text-muted-foreground">Reach out for bookings, AMC, or any questions. Call us at <a href="tel:+912269621807" className="text-primary">+91 2269621807</a>.</p>
+        <p className="mt-2 text-muted-foreground">
+          Reach out for bookings, AMC, or any questions. Call us at{" "}
+          <a href="tel:+912269621807" className="text-primary">
+            +91 2269621807
+          </a>
+          .
+        </p>
 
         <form className="mt-8 grid gap-4" onSubmit={handleSubmit}>
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <label className="flex flex-col">
               <span className="text-sm font-medium">Full name</span>
-              <input className="mt-2 rounded-md border px-3 py-2" value={name} onChange={(e) => setName(e.target.value)} />
+              <input
+                className="mt-2 rounded-md border px-3 py-2"
+                value={name}
+                onChange={(e) => setName(e.target.value)}
+              />
             </label>
             <label className="flex flex-col">
               <span className="text-sm font-medium">Phone</span>
-              <input className="mt-2 rounded-md border px-3 py-2" value={phone} onChange={(e) => setPhone(e.target.value)} />
+              <input
+                className="mt-2 rounded-md border px-3 py-2"
+                value={phone}
+                onChange={(e) => setPhone(e.target.value)}
+              />
             </label>
           </div>
 
           <label className="flex flex-col">
             <span className="text-sm font-medium">Email</span>
-            <input className="mt-2 rounded-md border px-3 py-2" value={email} onChange={(e) => setEmail(e.target.value)} />
+            <input
+              className="mt-2 rounded-md border px-3 py-2"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+            />
           </label>
 
           <label className="flex flex-col">
             <span className="text-sm font-medium">Message</span>
-            <textarea rows={5} className="mt-2 rounded-md border px-3 py-2" value={message} onChange={(e) => setMessage(e.target.value)} />
+            <textarea
+              rows={5}
+              className="mt-2 rounded-md border px-3 py-2"
+              value={message}
+              onChange={(e) => setMessage(e.target.value)}
+            />
           </label>
 
           <div className="mt-4">
