@@ -10,7 +10,7 @@ export default function Footer() {
       }}
       className="bg-gradient-to-br from-primary/20 via-white to-accent/10 text-foreground border-t border-primary/15"
     >
-      <div className="container py-12 grid gap-8 sm:grid-cols-2 md:grid-cols-5">
+      <div className="container py-8 md:py-12 grid gap-6 md:gap-8 grid-cols-1 sm:grid-cols-2 md:grid-cols-5">
         {/* About / Logo */}
         <div className="md:col-span-2">
           <div className="flex items-center gap-3">
