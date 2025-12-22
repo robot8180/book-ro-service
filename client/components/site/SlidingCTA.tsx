@@ -43,7 +43,7 @@ export default function SlidingCTA() {
         <span className="label">
           Call Now
           <br />
-          <span className="text-xs font-medium">022-6962-1807</span>
+          <span className="text-xs font-medium hidden sm:inline">022-6962-1807</span>
         </span>
         <span className="click-badge">Click to call</span>
       </a>
