@@ -139,25 +139,25 @@ export default function Index() {
       </section>
 
       {/* Why Choose Us */}
-      <section className="py-12 md:py-16 bg-white">
+      <section className="py-12 md:py-16 bg-gradient-to-b from-blue-50 to-white border-t border-blue-100">
         <div className="container">
           <div className="text-center mb-12">
-            <h2 className="text-3xl md:text-4xl font-extrabold text-foreground mb-3">
+            <h2 className="text-3xl md:text-4xl font-bold text-slate-900 mb-3">
               Why Choose Our Kent Service?
             </h2>
-            <p className="text-lg text-muted-foreground">
-              Trust, quality, and professional expertise
+            <p className="text-lg text-slate-600">
+              Trust, quality, and professional expertise backed by Kent
             </p>
           </div>
 
           <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-4">
             {whyChoose.map((reason) => (
-              <div key={reason.title} className="rounded-xl bg-gradient-to-br from-primary/10 to-primary/5 p-8 border border-primary/20">
-                <div className="inline-flex h-14 w-14 items-center justify-center rounded-lg bg-primary text-white mb-4">
+              <div key={reason.title} className="rounded-xl bg-white p-8 border border-blue-100 shadow-sm hover:shadow-md hover:border-blue-300 transition-all">
+                <div className="inline-flex h-16 w-16 items-center justify-center rounded-lg bg-gradient-to-br from-blue-600 to-blue-700 text-white mb-4 shadow-lg">
                   {reason.icon}
                 </div>
-                <h3 className="text-lg font-bold text-foreground mb-3">{reason.title}</h3>
-                <p className="text-muted-foreground text-sm leading-relaxed">{reason.description}</p>
+                <h3 className="text-lg font-bold text-slate-900 mb-3">{reason.title}</h3>
+                <p className="text-slate-600 text-sm leading-relaxed">{reason.description}</p>
               </div>
             ))}
           </div>
