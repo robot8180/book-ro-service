@@ -328,16 +328,16 @@ const testimonials = [
 ];
 
 const serviceAreas = [
-  "HITEC City",
-  "Banjara Hills",
-  "Kondapur",
-  "Gachibowli",
-  "Jubilee Hills",
-  "Madhapur",
-  "Secunderabad",
-  "Kukatpally",
-  "Uppal",
-  "Lingampalli",
-  "Ameerpet",
-  "Hyderabad",
+  "Indiranagar",
+  "Koramangala",
+  "Whitefield",
+  "Bellandur",
+  "Marathahalli",
+  "Bannerghatta Road",
+  "JP Nagar",
+  "Malleswaram",
+  "Jayanagar",
+  "Benson Town",
+  "Rammurthy Nagar",
+  "Bangalore",
 ];
