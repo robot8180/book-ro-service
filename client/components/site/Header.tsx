@@ -5,16 +5,16 @@ function Brand() {
   return (
     <Link
       to="/"
-      className="flex items-center gap-3 font-extrabold text-base md:text-lg text-primary"
+      className="flex items-center gap-2 md:gap-3 font-extrabold text-base md:text-lg"
     >
-      <img
-        src="https://cdn.builder.io/api/v1/image/assets%2F149006f4100f464682006e677a9bbb4c%2Fa2025279d6a145a88fc604051581cf68?format=webp&width=800"
-        alt="Kent Logo"
-        className="h-12 object-contain"
-      />
-      <div className="hidden sm:flex flex-col leading-tight">
-        <span className="text-sm">Kent</span>
-        <span className="text-sm">Service Partner</span>
+      <div className="flex items-center gap-2">
+        <div className="h-10 md:h-12 w-10 md:w-12 bg-gradient-to-br from-blue-600 to-blue-700 rounded-lg flex items-center justify-center shadow-md">
+          <span className="text-white font-black text-lg">K</span>
+        </div>
+        <div className="hidden sm:flex flex-col leading-tight">
+          <span className="text-xs md:text-sm text-blue-700 font-black">KENT</span>
+          <span className="text-xs text-blue-600 font-semibold">Service Center</span>
+        </div>
       </div>
     </Link>
   );
