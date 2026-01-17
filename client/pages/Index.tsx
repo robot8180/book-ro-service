@@ -49,14 +49,14 @@ export default function Index() {
 
               <div className="flex flex-col sm:flex-row gap-3">
                 <a
-                  href="tel:02269621807"
+                  href="tel:08047829156"
                   className="inline-flex items-center justify-center gap-2 rounded-lg bg-gradient-to-r from-blue-600 to-blue-700 text-white px-6 py-3 font-bold text-sm md:text-base shadow-lg hover:shadow-2xl transition-all hover:scale-110 hover:from-blue-700 hover:to-blue-800 animate-fade-in-up delay-300 relative overflow-hidden group"
                 >
                   <span className="absolute inset-0 bg-white/20 transform -skew-x-12 group-hover:translate-x-full transition-transform duration-500"></span>
-                  <Phone className="h-4 w-4 relative z-10" /> <span className="relative z-10">Call Now: 022-6962-1807</span>
+                  <Phone className="h-4 w-4 relative z-10" /> <span className="relative z-10">Call Now: 080-4782-9156</span>
                 </a>
                 <a
-                  href="https://wa.me/+912269621807"
+                  href="https://wa.me/+918047829156"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center justify-center gap-2 rounded-lg bg-gradient-to-r from-[#25D366] to-[#20BA5A] text-white px-6 py-3 font-bold text-sm md:text-base shadow-lg hover:shadow-2xl transition-all hover:scale-110 animate-fade-in-up delay-400 relative overflow-hidden group"
@@ -66,7 +66,7 @@ export default function Index() {
                   <MessageCircle className="h-4 w-4 relative z-10" /> <span className="relative z-10">WhatsApp Booking</span>
                 </a>
                 <a
-                  href="tel:02269621807"
+                  href="tel:08047829156"
                   className="inline-flex items-center justify-center gap-2 rounded-lg border-2 border-blue-600 text-blue-600 px-6 py-3 font-bold text-sm md:text-base hover:bg-blue-50 transition-all hover:scale-110 hover:shadow-lg animate-fade-in-up delay-500 relative group overflow-hidden"
                 >
                   <span className="absolute inset-0 bg-blue-600 transform scale-x-0 group-hover:scale-x-100 transition-transform origin-left duration-300 -z-10"></span>
