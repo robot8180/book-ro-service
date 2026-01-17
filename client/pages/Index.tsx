@@ -219,26 +219,28 @@ export default function Index() {
       </section>
 
       {/* Final CTA */}
-      <section className="py-12 md:py-16 bg-primary text-white">
+      <section className="py-16 md:py-20 bg-gradient-to-r from-blue-600 to-blue-700 text-white">
         <div className="container text-center">
-          <h2 className="text-3xl md:text-4xl font-extrabold mb-6">
+          <h2 className="text-3xl md:text-4xl font-bold mb-6">
             Schedule Your Kent RO Service Today
           </h2>
-          <p className="text-lg text-white/90 mb-8 max-w-2xl mx-auto">
-            Professional installation, repair, and maintenance by certified Kent technicians. Book your service now and enjoy clean, safe drinking water.
+          <p className="text-lg text-white/90 mb-10 max-w-2xl mx-auto leading-relaxed">
+            Professional installation, repair, and maintenance by certified Kent technicians. Book your service now and enjoy clean, safe drinking water for your family.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <a
               href="tel:02269621807"
-              className="inline-flex items-center justify-center gap-2 rounded-lg bg-white text-primary px-8 py-4 font-bold shadow-lg hover:shadow-xl transition-all hover:scale-110"
+              className="inline-flex items-center justify-center gap-2 rounded-lg bg-white text-blue-600 px-8 py-4 font-bold shadow-xl hover:shadow-2xl transition-all transform hover:scale-105"
             >
-              <Phone className="h-5 w-5 animate-pulse" /> Call Now: 022-6962-1807
+              <Phone className="h-5 w-5" /> Call Now: 022-6962-1807
             </a>
             <a
-              href="tel:02269621807"
-              className="inline-flex items-center justify-center gap-2 rounded-lg border-2 border-white text-white px-8 py-4 font-bold hover:bg-white/10 transition-colors"
+              href="https://wa.me/+912269621807"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center justify-center gap-2 rounded-lg border-2 border-white text-white px-8 py-4 font-bold hover:bg-white/10 transition-all transform hover:scale-105"
             >
-              <Phone className="h-5 w-5" /> Book Service by Call
+              <MessageCircle className="h-5 w-5" /> Book on WhatsApp
             </a>
           </div>
         </div>
