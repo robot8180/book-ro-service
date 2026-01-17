@@ -18,33 +18,32 @@ export default function Index() {
   }, []);
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-white via-primary/5 to-white">
+    <div className="min-h-screen bg-white">
       {/* Hero Section */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-white via-blue-50 to-slate-50 text-foreground py-8 md:py-12">
+      <section className="relative overflow-hidden bg-gradient-to-br from-blue-50 via-white to-blue-50 text-foreground py-12 md:py-20 border-b border-blue-100">
         <div className="absolute inset-0 pointer-events-none overflow-hidden">
-          <div className="absolute -top-40 -right-40 w-80 h-80 bg-blue-200/30 rounded-full blur-3xl animate-float"></div>
-          <div className="absolute -bottom-40 -left-40 w-96 h-96 bg-cyan-200/20 rounded-full blur-3xl" style={{ animation: 'float 4s ease-in-out infinite', animationDelay: '1s' }}></div>
-          <div className="absolute top-1/3 right-1/4 w-72 h-72 bg-accent/15 rounded-full blur-2xl" style={{ animation: 'float 3.5s ease-in-out infinite', animationDelay: '0.5s' }}></div>
+          <div className="absolute -top-40 -right-40 w-80 h-80 bg-blue-100/40 rounded-full blur-3xl"></div>
+          <div className="absolute -bottom-40 -left-40 w-96 h-96 bg-cyan-100/20 rounded-full blur-3xl"></div>
         </div>
         <div className="container relative z-10">
-          <div className="max-w-4xl">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12 items-center">
             <div>
-              <div className="inline-flex items-center gap-2 mb-6 px-4 py-2 rounded-full bg-gradient-to-r from-blue-100 to-cyan-100 border border-blue-200/50 animate-bounce-in-scale shadow-lg hover:shadow-xl transition-all">
-                <span className="text-2xl animate-float">✓</span>
-                <span className="text-xs font-bold uppercase tracking-wider text-blue-900">Kent Service Provider</span>
+              <div className="inline-flex items-center gap-2 mb-6 px-4 py-2 rounded-full bg-blue-100 border border-blue-300 shadow-md">
+                <span className="text-lg">✓</span>
+                <span className="text-xs font-bold uppercase tracking-wider text-blue-900">Official Kent Service Partner</span>
               </div>
-              <h1 className="text-4xl md:text-5xl font-black leading-tight mb-4 bg-gradient-to-r from-slate-900 via-blue-800 to-slate-900 bg-clip-text text-transparent animate-fade-in-up delay-100 animate-glow">
+              <h1 className="text-4xl md:text-5xl font-black leading-tight mb-4 text-slate-900">
                 Kent Water Purifier Service & Repair
               </h1>
-              <p className="text-lg text-slate-600 mb-6 leading-relaxed max-w-2xl animate-fade-in-up delay-200">
-                Expert technicians trained by Kent. Genuine spare parts. Professional installation, repair, and maintenance services for all Kent RO models.
+              <p className="text-base md:text-lg text-slate-600 mb-8 leading-relaxed">
+                Expert technicians trained by Kent. 100% genuine spare parts. Professional installation, repair, and maintenance services for all Kent RO models across the city.
               </p>
 
-              <ul className="space-y-2 mb-6">
-                <Bullet className="animate-fade-in-up delay-300">Certified Kent Technicians</Bullet>
-                <Bullet className="animate-fade-in-up delay-400">Genuine Spare Parts Only</Bullet>
+              <ul className="space-y-3 mb-8">
+                <Bullet className="animate-fade-in-up delay-300">Certified Kent Technicians with 10+ Years Experience</Bullet>
+                <Bullet className="animate-fade-in-up delay-400">100% Genuine Spare Parts with Warranty</Bullet>
                 <Bullet className="animate-fade-in-up delay-500">Same-Day Service Available</Bullet>
-                <Bullet className="animate-fade-in-up delay-600">24/7 Customer Support</Bullet>
+                <Bullet className="animate-fade-in-up delay-600">24/7 Customer Support & After-Sales Service</Bullet>
               </ul>
 
               <div className="flex flex-col sm:flex-row gap-3">
