@@ -235,16 +235,18 @@ export default function Index() {
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <a
-              href="tel:02269621807"
+              href="tel:08047829156"
               className="inline-flex items-center justify-center gap-2 rounded-lg bg-white text-primary px-8 py-4 font-bold shadow-lg hover:shadow-xl transition-all hover:scale-110"
             >
-              <Phone className="h-5 w-5 animate-pulse" /> Call Now: 022-6962-1807
+              <Phone className="h-5 w-5 animate-pulse" /> Call Now: 080-4782-9156
             </a>
             <a
-              href="tel:02269621807"
+              href="https://wa.me/+918047829156"
+              target="_blank"
+              rel="noopener noreferrer"
               className="inline-flex items-center justify-center gap-2 rounded-lg border-2 border-white text-white px-8 py-4 font-bold hover:bg-white/10 transition-colors"
             >
-              <Phone className="h-5 w-5" /> Book Service by Call
+              <MessageCircle className="h-5 w-5" /> Book on WhatsApp
             </a>
           </div>
         </div>
