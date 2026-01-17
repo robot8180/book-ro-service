@@ -196,22 +196,22 @@ export default function Index() {
       </section>
 
       {/* Service Areas */}
-      <section className="py-12 md:py-16 bg-white">
+      <section className="py-12 md:py-16 bg-gradient-to-b from-blue-50 to-white border-t border-blue-100">
         <div className="container">
           <div className="text-center mb-12">
-            <h2 className="text-3xl md:text-4xl font-extrabold text-foreground mb-3">
+            <h2 className="text-3xl md:text-4xl font-bold text-slate-900 mb-3">
               Our Service Areas
             </h2>
-            <p className="text-lg text-muted-foreground">
+            <p className="text-lg text-slate-600">
               Serving these regions with dedicated Kent technicians
             </p>
           </div>
 
           <div className="grid gap-4 md:grid-cols-3">
             {serviceAreas.map((area) => (
-              <div key={area} className="flex items-center gap-3 p-4 rounded-lg bg-primary/5 border border-primary/20">
-                <MapPin className="h-5 w-5 text-primary flex-shrink-0" />
-                <span className="font-semibold text-foreground">{area}</span>
+              <div key={area} className="flex items-center gap-3 p-4 rounded-lg bg-white border border-blue-200 hover:border-blue-400 hover:shadow-md transition-all group">
+                <MapPin className="h-5 w-5 text-blue-600 flex-shrink-0 group-hover:scale-110 transition-transform" />
+                <span className="font-semibold text-slate-900">{area}</span>
               </div>
             ))}
           </div>
