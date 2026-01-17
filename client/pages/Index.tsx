@@ -81,38 +81,29 @@ export default function Index() {
         </div>
       </section>
 
-      {/* Professional Banner Image */}
-      <section className="bg-white py-8 md:py-12">
+      {/* Certifications & Trust Badges */}
+      <section className="bg-gradient-to-r from-blue-50 to-white py-12 md:py-16 border-y border-blue-100">
         <div className="container">
-          <div className="rounded-3xl overflow-hidden shadow-xl">
-            <img
-              src="https://cdn.builder.io/api/v1/image/assets%2F149006f4100f464682006e677a9bbb4c%2Fd303187ed0384aeeab05873b2b3e6c5f?format=webp&width=800"
-              alt="NEXT-GEN RO Water Purifiers - Kent Water Purifier Service"
-              className="w-full h-auto object-cover"
-            />
+          <div className="text-center mb-12">
+            <h2 className="text-2xl md:text-3xl font-bold text-slate-900 mb-2">Why Trust Us</h2>
+            <p className="text-slate-600">Authorized Kent Service Partner with proven expertise</p>
           </div>
-        </div>
-      </section>
-
-      {/* Trust Badges */}
-      <section className="bg-primary/10 py-8">
-        <div className="container">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
-            <div className="text-center">
-              <div className="text-3xl font-bold text-primary mb-2">500+</div>
-              <p className="text-sm text-muted-foreground">Services Done</p>
+            <div className="bg-white rounded-xl p-6 border border-blue-100 shadow-sm hover:shadow-md transition-shadow text-center">
+              <div className="text-4xl font-black text-blue-600 mb-2">500+</div>
+              <p className="text-sm font-semibold text-slate-600">Services Completed</p>
             </div>
-            <div className="text-center">
-              <div className="text-3xl font-bold text-primary mb-2">2K+</div>
-              <p className="text-sm text-muted-foreground">Happy Customers</p>
+            <div className="bg-white rounded-xl p-6 border border-blue-100 shadow-sm hover:shadow-md transition-shadow text-center">
+              <div className="text-4xl font-black text-blue-600 mb-2">2K+</div>
+              <p className="text-sm font-semibold text-slate-600">Happy Customers</p>
             </div>
-            <div className="text-center">
-              <div className="text-3xl font-bold text-primary mb-2">16+</div>
-              <p className="text-sm text-muted-foreground">Years Experience</p>
+            <div className="bg-white rounded-xl p-6 border border-blue-100 shadow-sm hover:shadow-md transition-shadow text-center">
+              <div className="text-4xl font-black text-blue-600 mb-2">10+</div>
+              <p className="text-sm font-semibold text-slate-600">Years Experience</p>
             </div>
-            <div className="text-center">
-              <div className="text-3xl font-bold text-primary mb-2">24/7</div>
-              <p className="text-sm text-muted-foreground">Support Available</p>
+            <div className="bg-white rounded-xl p-6 border border-blue-100 shadow-sm hover:shadow-md transition-shadow text-center">
+              <div className="text-4xl font-black text-blue-600 mb-2">24/7</div>
+              <p className="text-sm font-semibold text-slate-600">Support Available</p>
             </div>
           </div>
         </div>
