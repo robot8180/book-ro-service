@@ -110,13 +110,13 @@ export default function Index() {
       </section>
 
       {/* Kent Services */}
-      <section className="py-12 md:py-16 bg-gradient-to-b from-primary/5 to-white">
+      <section className="py-12 md:py-16 bg-white">
         <div className="container">
           <div className="text-center mb-12">
-            <h2 className="text-3xl md:text-4xl font-extrabold text-foreground mb-3">
+            <h2 className="text-3xl md:text-4xl font-bold text-slate-900 mb-3">
               Our Kent Water Purifier Services
             </h2>
-            <p className="text-lg text-muted-foreground">
+            <p className="text-lg text-slate-600">
               Complete solutions for all your Kent RO water purifier needs
             </p>
           </div>
@@ -125,13 +125,13 @@ export default function Index() {
             {services.map((service) => (
               <div
                 key={service.title}
-                className="group rounded-xl bg-white border border-primary/20 p-6 hover:shadow-lg hover:border-primary/40 transition-all hover:-translate-y-1"
+                className="group rounded-xl bg-gradient-to-br from-white to-blue-50 border border-blue-100 p-6 hover:shadow-lg hover:border-blue-300 transition-all hover:-translate-y-2 hover:shadow-blue-100/50"
               >
-                <div className="inline-flex h-12 w-12 items-center justify-center rounded-lg bg-primary/10 text-primary group-hover:bg-primary/20 transition-colors mb-4">
+                <div className="inline-flex h-14 w-14 items-center justify-center rounded-lg bg-blue-600 text-white group-hover:bg-blue-700 transition-colors mb-4 shadow-md">
                   {service.icon}
                 </div>
-                <h3 className="font-bold text-foreground mb-2">{service.title}</h3>
-                <p className="text-sm text-muted-foreground">{service.description}</p>
+                <h3 className="font-bold text-slate-900 mb-2 text-base">{service.title}</h3>
+                <p className="text-sm text-slate-600 leading-relaxed">{service.description}</p>
               </div>
             ))}
           </div>
