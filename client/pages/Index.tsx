@@ -165,29 +165,29 @@ export default function Index() {
       </section>
 
       {/* Testimonials */}
-      <section className="py-12 md:py-16 bg-gradient-to-b from-primary/5 to-white">
+      <section className="py-12 md:py-16 bg-white">
         <div className="container">
           <div className="text-center mb-12">
-            <h2 className="text-3xl md:text-4xl font-extrabold text-foreground mb-3">
+            <h2 className="text-3xl md:text-4xl font-bold text-slate-900 mb-3">
               What Our Customers Say
             </h2>
-            <p className="text-lg text-muted-foreground">
+            <p className="text-lg text-slate-600">
               Real feedback from happy Kent RO customers
             </p>
           </div>
 
           <div className="grid gap-6 md:grid-cols-3">
             {testimonials.map((testimonial) => (
-              <div key={testimonial.name} className="bg-white rounded-xl p-6 border border-primary/10 shadow-sm hover:shadow-md transition-shadow">
+              <div key={testimonial.name} className="bg-gradient-to-br from-white to-blue-50 rounded-xl p-6 border border-blue-100 shadow-sm hover:shadow-md hover:border-blue-300 transition-all">
                 <div className="flex gap-1 mb-4">
                   {[...Array(testimonial.rating)].map((_, i) => (
                     <Star key={i} className="h-4 w-4 fill-yellow-400 text-yellow-400" />
                   ))}
                 </div>
-                <p className="text-foreground mb-4 italic">"{testimonial.text}"</p>
-                <div>
-                  <p className="font-bold text-foreground">{testimonial.name}</p>
-                  <p className="text-sm text-muted-foreground">{testimonial.location}</p>
+                <p className="text-slate-700 mb-4 italic text-sm leading-relaxed">"{testimonial.text}"</p>
+                <div className="border-t border-blue-100 pt-4">
+                  <p className="font-bold text-slate-900">{testimonial.name}</p>
+                  <p className="text-sm text-slate-600">{testimonial.location}</p>
                 </div>
               </div>
             ))}
