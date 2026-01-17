@@ -10,53 +10,53 @@ export default function Footer() {
       }}
       className="bg-white text-slate-900 border-t border-blue-100"
     >
-      <div className="container py-8 md:py-12 grid gap-6 md:gap-8 grid-cols-1 sm:grid-cols-2 md:grid-cols-5">
+      <div className="container py-12 md:py-16 grid gap-8 md:gap-12 grid-cols-1 sm:grid-cols-2 md:grid-cols-5">
         {/* About / Logo */}
         <div className="md:col-span-2">
-          <div className="flex items-center gap-2 md:gap-3">
-            <Link
-              to="/"
-              className="flex items-center gap-1 md:gap-2 font-extrabold text-base md:text-2xl text-primary"
-            >
-              <Droplets className="h-5 w-5 md:h-6 md:w-6 text-accent" />
-              <span>Water Purifier Service Centre</span>
-            </Link>
+          <div className="flex items-center gap-2 md:gap-3 mb-4">
+            <div className="h-10 md:h-12 w-10 md:w-12 bg-gradient-to-br from-blue-600 to-blue-700 rounded-lg flex items-center justify-center shadow-md">
+              <span className="text-white font-black text-lg">K</span>
+            </div>
+            <div className="flex flex-col leading-tight">
+              <span className="text-sm md:text-base font-black text-blue-700">KENT</span>
+              <span className="text-xs text-blue-600 font-semibold">Service Center</span>
+            </div>
           </div>
-          <p className="mt-3 md:mt-4 text-xs md:text-sm text-muted-foreground">
+          <p className="mt-4 text-xs md:text-sm text-slate-600 leading-relaxed">
             We are one of the leading RO service providers, delivering reliable
             doorstep repair, installation and AMC services with transparent
             pricing and specially trained technicians.
           </p>
-          <p className="mt-3 md:mt-4 text-xs md:text-sm">
+          <p className="mt-4 text-xs md:text-sm">
             <a
               href="https://bookroservice.com"
               target="_blank"
               rel="noreferrer"
-              className="text-primary hover:underline"
+              className="text-blue-600 hover:text-blue-700 font-semibold"
             >
-              Visit our network site
+              Visit our network site →
             </a>
           </p>
         </div>
 
         {/* Information */}
         <div>
-          <h4 className="font-semibold text-primary text-sm md:text-base">
+          <h4 className="font-bold text-blue-900 text-sm md:text-base mb-4">
             Information
           </h4>
-          <ul className="mt-2 md:mt-3 space-y-1 md:space-y-2 text-xs md:text-sm text-foreground/70">
+          <ul className="space-y-2 text-xs md:text-sm text-slate-600">
             <li>
-              <Link to="/" className="hover:underline text-primary">
+              <Link to="/" className="hover:text-blue-600 transition-colors">
                 Home
               </Link>
             </li>
             <li>
-              <Link to="/about" className="hover:underline">
+              <Link to="/about" className="hover:text-blue-600 transition-colors">
                 About
               </Link>
             </li>
             <li>
-              <Link to="/services" className="hover:underline">
+              <Link to="/services" className="hover:text-blue-600 transition-colors">
                 Services
               </Link>
             </li>
@@ -65,26 +65,26 @@ export default function Footer() {
 
         {/* More Link */}
         <div>
-          <h4 className="font-semibold text-primary text-sm md:text-base">
-            More Link
+          <h4 className="font-bold text-blue-900 text-sm md:text-base mb-4">
+            Quick Links
           </h4>
-          <ul className="mt-2 md:mt-3 space-y-1 md:space-y-2 text-xs md:text-sm text-foreground/70">
+          <ul className="space-y-2 text-xs md:text-sm text-slate-600">
             <li>
               <Link
                 to="/contact"
                 onClick={() => window.scrollTo(0, 0)}
-                className="hover:underline"
+                className="hover:text-blue-600 transition-colors"
               >
                 Contact Us
               </Link>
             </li>
             <li>
-              <Link to="/privacy" className="hover:underline">
+              <Link to="/privacy" className="hover:text-blue-600 transition-colors">
                 Privacy Policy
               </Link>
             </li>
             <li>
-              <Link to="/terms" className="hover:underline">
+              <Link to="/terms" className="hover:text-blue-600 transition-colors">
                 Terms &amp; Conditions
               </Link>
             </li>
@@ -93,32 +93,37 @@ export default function Footer() {
 
         {/* Get in touch */}
         <div>
-          <h4 className="font-semibold text-primary text-sm md:text-base">
+          <h4 className="font-bold text-blue-900 text-sm md:text-base mb-4">
             Get In Touch
           </h4>
-          <div className="mt-2 md:mt-3 text-xs md:text-sm text-foreground/70">
-            <div className="font-semibold text-foreground">
-              Water Purifier Service Centre
+          <div className="text-xs md:text-sm text-slate-600 space-y-2">
+            <div>
+              <div className="font-semibold text-slate-900 mb-1">
+                Water Purifier Service Centre
+              </div>
+              <div>A1 Spaze IT Plaza</div>
+              <div>Madhapur, Hyderabad</div>
+              <div>Andhra Pradesh - 500081</div>
             </div>
-            <div>A1 Spaze IT Plaza, Madhapur</div>
-            <div>Hyderabad, Andhra Pradesh - 500081</div>
-            <div className="mt-2 md:mt-3">
-              Phone:{" "}
-              <a
-                className="text-accent hover:underline"
-                href="tel:+912269621807"
-              >
-                +91 22 6962 1807
-              </a>
-            </div>
-            <div className="text-xs md:text-sm">
-              Email:{" "}
-              <a
-                className="text-accent hover:underline"
-                href="mailto:info@bookroservice.com"
-              >
-                info@bookroservice.com
-              </a>
+            <div className="pt-2 border-t border-blue-100">
+              <div className="mb-1">
+                <span className="font-semibold text-slate-900">Phone: </span>
+                <a
+                  className="text-blue-600 hover:text-blue-700 font-semibold"
+                  href="tel:+912269621807"
+                >
+                  +91 22 6962 1807
+                </a>
+              </div>
+              <div>
+                <span className="font-semibold text-slate-900">Email: </span>
+                <a
+                  className="text-blue-600 hover:text-blue-700 font-semibold"
+                  href="mailto:info@bookroservice.com"
+                >
+                  info@bookroservice.com
+                </a>
+              </div>
             </div>
           </div>
         </div>
