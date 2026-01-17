@@ -1,10 +1,27 @@
-import { CheckCircle2, Shield, Zap, Users, MapPin, Phone, Star, MessageCircle } from "lucide-react";
+import {
+  CheckCircle2,
+  Shield,
+  Zap,
+  Users,
+  MapPin,
+  Phone,
+  Star,
+  MessageCircle,
+} from "lucide-react";
 import React, { useState, useEffect } from "react";
 
-const Bullet = ({ children, className = "" }: { children: React.ReactNode; className?: string }) => (
+const Bullet = ({
+  children,
+  className = "",
+}: {
+  children: React.ReactNode;
+  className?: string;
+}) => (
   <li className={`flex items-start gap-2 ${className}`}>
     <CheckCircle2 className="mt-0.5 h-4 w-4 text-blue-600 flex-shrink-0" />
-    <span className="text-sm md:text-base text-slate-700 font-medium">{children}</span>
+    <span className="text-sm md:text-base text-slate-700 font-medium">
+      {children}
+    </span>
   </li>
 );
 
@@ -30,20 +47,32 @@ export default function Index() {
             <div>
               <div className="inline-flex items-center gap-2 mb-6 px-4 py-2 rounded-full bg-blue-100 border border-blue-300 shadow-md">
                 <span className="text-lg">✓</span>
-                <span className="text-xs font-bold uppercase tracking-wider text-blue-900">Official Kent Service Partner</span>
+                <span className="text-xs font-bold uppercase tracking-wider text-blue-900">
+                  Official Kent Service Partner
+                </span>
               </div>
               <h1 className="text-4xl md:text-5xl font-black leading-tight mb-4 text-slate-900">
                 Kent Water Purifier Service & Repair
               </h1>
               <p className="text-base md:text-lg text-slate-600 mb-8 leading-relaxed">
-                Expert technicians trained by Kent. 100% genuine spare parts. Professional installation, repair, and maintenance services for all Kent RO models across the city.
+                Expert technicians trained by Kent. 100% genuine spare parts.
+                Professional installation, repair, and maintenance services for
+                all Kent RO models across the city.
               </p>
 
               <ul className="space-y-3 mb-8">
-                <Bullet className="animate-fade-in-up delay-300">Certified Kent Technicians with 10+ Years Experience</Bullet>
-                <Bullet className="animate-fade-in-up delay-400">100% Genuine Spare Parts with Warranty</Bullet>
-                <Bullet className="animate-fade-in-up delay-500">Same-Day Service Available</Bullet>
-                <Bullet className="animate-fade-in-up delay-600">24/7 Customer Support & After-Sales Service</Bullet>
+                <Bullet className="animate-fade-in-up delay-300">
+                  Certified Kent Technicians with 10+ Years Experience
+                </Bullet>
+                <Bullet className="animate-fade-in-up delay-400">
+                  100% Genuine Spare Parts with Warranty
+                </Bullet>
+                <Bullet className="animate-fade-in-up delay-500">
+                  Same-Day Service Available
+                </Bullet>
+                <Bullet className="animate-fade-in-up delay-600">
+                  24/7 Customer Support & After-Sales Service
+                </Bullet>
               </ul>
 
               <div className="flex flex-col sm:flex-row gap-4">
@@ -51,7 +80,8 @@ export default function Index() {
                   href="tel:02269621807"
                   className="inline-flex items-center justify-center gap-2 rounded-lg bg-blue-600 text-white px-6 md:px-8 py-3 md:py-4 font-bold text-sm md:text-base shadow-lg hover:shadow-2xl hover:bg-blue-700 transition-all transform hover:scale-105 group"
                 >
-                  <Phone className="h-5 w-5" /> <span>Call Now: 022-6962-1807</span>
+                  <Phone className="h-5 w-5" />{" "}
+                  <span>Call Now: 022-6962-1807</span>
                 </a>
                 <a
                   href="https://wa.me/+912269621807"
@@ -59,7 +89,8 @@ export default function Index() {
                   rel="noopener noreferrer"
                   className="inline-flex items-center justify-center gap-2 rounded-lg bg-green-600 text-white px-6 md:px-8 py-3 md:py-4 font-bold text-sm md:text-base shadow-lg hover:shadow-2xl hover:bg-green-700 transition-all transform hover:scale-105"
                 >
-                  <MessageCircle className="h-5 w-5" /> <span>WhatsApp Booking</span>
+                  <MessageCircle className="h-5 w-5" />{" "}
+                  <span>WhatsApp Booking</span>
                 </a>
               </div>
             </div>
@@ -73,8 +104,12 @@ export default function Index() {
                 <div className="absolute inset-0 bg-gradient-to-tr from-blue-600/20 to-transparent rounded-2xl"></div>
               </div>
               <div className="absolute -bottom-4 -left-4 bg-white rounded-xl shadow-xl p-4 border-2 border-blue-100 max-w-xs">
-                <p className="text-sm font-bold text-slate-900">Expert Technicians Ready</p>
-                <p className="text-xs text-slate-600">Available 24/7 for your Kent RO service</p>
+                <p className="text-sm font-bold text-slate-900">
+                  Expert Technicians Ready
+                </p>
+                <p className="text-xs text-slate-600">
+                  Available 24/7 for your Kent RO service
+                </p>
               </div>
             </div>
           </div>
@@ -85,25 +120,37 @@ export default function Index() {
       <section className="bg-gradient-to-r from-blue-50 to-white py-12 md:py-16 border-y border-blue-100">
         <div className="container">
           <div className="text-center mb-12">
-            <h2 className="text-2xl md:text-3xl font-bold text-slate-900 mb-2">Why Trust Us</h2>
-            <p className="text-slate-600">Authorized Kent Service Partner with proven expertise</p>
+            <h2 className="text-2xl md:text-3xl font-bold text-slate-900 mb-2">
+              Why Trust Us
+            </h2>
+            <p className="text-slate-600">
+              Authorized Kent Service Partner with proven expertise
+            </p>
           </div>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
             <div className="bg-white rounded-xl p-6 border border-blue-100 shadow-sm hover:shadow-md transition-shadow text-center">
               <div className="text-4xl font-black text-blue-600 mb-2">500+</div>
-              <p className="text-sm font-semibold text-slate-600">Services Completed</p>
+              <p className="text-sm font-semibold text-slate-600">
+                Services Completed
+              </p>
             </div>
             <div className="bg-white rounded-xl p-6 border border-blue-100 shadow-sm hover:shadow-md transition-shadow text-center">
               <div className="text-4xl font-black text-blue-600 mb-2">2K+</div>
-              <p className="text-sm font-semibold text-slate-600">Happy Customers</p>
+              <p className="text-sm font-semibold text-slate-600">
+                Happy Customers
+              </p>
             </div>
             <div className="bg-white rounded-xl p-6 border border-blue-100 shadow-sm hover:shadow-md transition-shadow text-center">
               <div className="text-4xl font-black text-blue-600 mb-2">10+</div>
-              <p className="text-sm font-semibold text-slate-600">Years Experience</p>
+              <p className="text-sm font-semibold text-slate-600">
+                Years Experience
+              </p>
             </div>
             <div className="bg-white rounded-xl p-6 border border-blue-100 shadow-sm hover:shadow-md transition-shadow text-center">
               <div className="text-4xl font-black text-blue-600 mb-2">24/7</div>
-              <p className="text-sm font-semibold text-slate-600">Support Available</p>
+              <p className="text-sm font-semibold text-slate-600">
+                Support Available
+              </p>
             </div>
           </div>
         </div>
@@ -130,8 +177,12 @@ export default function Index() {
                 <div className="inline-flex h-14 w-14 items-center justify-center rounded-lg bg-blue-600 text-white group-hover:bg-blue-700 transition-colors mb-4 shadow-md">
                   {service.icon}
                 </div>
-                <h3 className="font-bold text-slate-900 mb-2 text-base">{service.title}</h3>
-                <p className="text-sm text-slate-600 leading-relaxed">{service.description}</p>
+                <h3 className="font-bold text-slate-900 mb-2 text-base">
+                  {service.title}
+                </h3>
+                <p className="text-sm text-slate-600 leading-relaxed">
+                  {service.description}
+                </p>
               </div>
             ))}
           </div>
@@ -152,12 +203,19 @@ export default function Index() {
 
           <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-4">
             {whyChoose.map((reason) => (
-              <div key={reason.title} className="rounded-xl bg-white p-8 border border-blue-100 shadow-sm hover:shadow-md hover:border-blue-300 transition-all">
+              <div
+                key={reason.title}
+                className="rounded-xl bg-white p-8 border border-blue-100 shadow-sm hover:shadow-md hover:border-blue-300 transition-all"
+              >
                 <div className="inline-flex h-16 w-16 items-center justify-center rounded-lg bg-gradient-to-br from-blue-600 to-blue-700 text-white mb-4 shadow-lg">
                   {reason.icon}
                 </div>
-                <h3 className="text-lg font-bold text-slate-900 mb-3">{reason.title}</h3>
-                <p className="text-slate-600 text-sm leading-relaxed">{reason.description}</p>
+                <h3 className="text-lg font-bold text-slate-900 mb-3">
+                  {reason.title}
+                </h3>
+                <p className="text-slate-600 text-sm leading-relaxed">
+                  {reason.description}
+                </p>
               </div>
             ))}
           </div>
@@ -178,16 +236,26 @@ export default function Index() {
 
           <div className="grid gap-6 md:grid-cols-3">
             {testimonials.map((testimonial) => (
-              <div key={testimonial.name} className="bg-gradient-to-br from-white to-blue-50 rounded-xl p-6 border border-blue-100 shadow-sm hover:shadow-md hover:border-blue-300 transition-all">
+              <div
+                key={testimonial.name}
+                className="bg-gradient-to-br from-white to-blue-50 rounded-xl p-6 border border-blue-100 shadow-sm hover:shadow-md hover:border-blue-300 transition-all"
+              >
                 <div className="flex gap-1 mb-4">
                   {[...Array(testimonial.rating)].map((_, i) => (
-                    <Star key={i} className="h-4 w-4 fill-yellow-400 text-yellow-400" />
+                    <Star
+                      key={i}
+                      className="h-4 w-4 fill-yellow-400 text-yellow-400"
+                    />
                   ))}
                 </div>
-                <p className="text-slate-700 mb-4 italic text-sm leading-relaxed">"{testimonial.text}"</p>
+                <p className="text-slate-700 mb-4 italic text-sm leading-relaxed">
+                  "{testimonial.text}"
+                </p>
                 <div className="border-t border-blue-100 pt-4">
                   <p className="font-bold text-slate-900">{testimonial.name}</p>
-                  <p className="text-sm text-slate-600">{testimonial.location}</p>
+                  <p className="text-sm text-slate-600">
+                    {testimonial.location}
+                  </p>
                 </div>
               </div>
             ))}
@@ -209,7 +277,10 @@ export default function Index() {
 
           <div className="grid gap-4 md:grid-cols-3">
             {serviceAreas.map((area) => (
-              <div key={area} className="flex items-center gap-3 p-4 rounded-lg bg-white border border-blue-200 hover:border-blue-400 hover:shadow-md transition-all group">
+              <div
+                key={area}
+                className="flex items-center gap-3 p-4 rounded-lg bg-white border border-blue-200 hover:border-blue-400 hover:shadow-md transition-all group"
+              >
                 <MapPin className="h-5 w-5 text-blue-600 flex-shrink-0 group-hover:scale-110 transition-transform" />
                 <span className="font-semibold text-slate-900">{area}</span>
               </div>
@@ -225,7 +296,9 @@ export default function Index() {
             Schedule Your Kent RO Service Today
           </h2>
           <p className="text-lg text-white/90 mb-10 max-w-2xl mx-auto leading-relaxed">
-            Professional installation, repair, and maintenance by certified Kent technicians. Book your service now and enjoy clean, safe drinking water for your family.
+            Professional installation, repair, and maintenance by certified Kent
+            technicians. Book your service now and enjoy clean, safe drinking
+            water for your family.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <a
@@ -280,12 +353,14 @@ const services = [
 const whyChoose = [
   {
     title: "Fast Service",
-    description: "Same-day service available. Technician reaches within 2 hours of booking.",
+    description:
+      "Same-day service available. Technician reaches within 2 hours of booking.",
     icon: <Zap className="h-6 w-6" />,
   },
   {
     title: "Trained Technicians",
-    description: "Certified by Kent with 10+ years of experience in RO service and repair.",
+    description:
+      "Certified by Kent with 10+ years of experience in RO service and repair.",
     icon: <Users className="h-6 w-6" />,
   },
   {
@@ -295,7 +370,8 @@ const whyChoose = [
   },
   {
     title: "Professional Support",
-    description: "Individual Kent service provider with verified warranty coverage and expert assistance.",
+    description:
+      "Individual Kent service provider with verified warranty coverage and expert assistance.",
     icon: <CheckCircle2 className="h-6 w-6" />,
   },
 ];

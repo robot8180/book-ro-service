@@ -47,20 +47,32 @@ export default function AoSimit() {
             <div>
               <div className="inline-flex items-center gap-2 mb-6 px-4 py-2 rounded-full bg-blue-100 border border-blue-300 shadow-md">
                 <span className="text-lg">✓</span>
-                <span className="text-xs font-bold uppercase tracking-wider text-blue-900">Official AO Simit Service Partner</span>
+                <span className="text-xs font-bold uppercase tracking-wider text-blue-900">
+                  Official AO Simit Service Partner
+                </span>
               </div>
               <h1 className="text-4xl md:text-5xl font-black leading-tight mb-4 text-slate-900">
                 AO Simit Water Purifier Service & Repair
               </h1>
               <p className="text-base md:text-lg text-slate-600 mb-8 leading-relaxed">
-                Expert technicians trained for AO Simit. 100% genuine spare parts. Professional installation, repair, and maintenance services for all AO Simit RO models across the city.
+                Expert technicians trained for AO Simit. 100% genuine spare
+                parts. Professional installation, repair, and maintenance
+                services for all AO Simit RO models across the city.
               </p>
 
               <ul className="space-y-3 mb-8">
-                <Bullet className="animate-fade-in-up delay-300">Certified AO Simit Technicians with 10+ Years Experience</Bullet>
-                <Bullet className="animate-fade-in-up delay-400">100% Genuine Spare Parts with Warranty</Bullet>
-                <Bullet className="animate-fade-in-up delay-500">Same-Day Service Available</Bullet>
-                <Bullet className="animate-fade-in-up delay-600">24/7 Customer Support & After-Sales Service</Bullet>
+                <Bullet className="animate-fade-in-up delay-300">
+                  Certified AO Simit Technicians with 10+ Years Experience
+                </Bullet>
+                <Bullet className="animate-fade-in-up delay-400">
+                  100% Genuine Spare Parts with Warranty
+                </Bullet>
+                <Bullet className="animate-fade-in-up delay-500">
+                  Same-Day Service Available
+                </Bullet>
+                <Bullet className="animate-fade-in-up delay-600">
+                  24/7 Customer Support & After-Sales Service
+                </Bullet>
               </ul>
 
               <div className="flex flex-col sm:flex-row gap-4">
@@ -68,7 +80,8 @@ export default function AoSimit() {
                   href="tel:02269621807"
                   className="inline-flex items-center justify-center gap-2 rounded-lg bg-blue-600 text-white px-6 md:px-8 py-3 md:py-4 font-bold text-sm md:text-base shadow-lg hover:shadow-2xl hover:bg-blue-700 transition-all transform hover:scale-105 group"
                 >
-                  <Phone className="h-5 w-5" /> <span>Call Now: 022-6962-1807</span>
+                  <Phone className="h-5 w-5" />{" "}
+                  <span>Call Now: 022-6962-1807</span>
                 </a>
                 <a
                   href="https://wa.me/+912269621807"
@@ -76,7 +89,8 @@ export default function AoSimit() {
                   rel="noopener noreferrer"
                   className="inline-flex items-center justify-center gap-2 rounded-lg bg-green-600 text-white px-6 md:px-8 py-3 md:py-4 font-bold text-sm md:text-base shadow-lg hover:shadow-2xl hover:bg-green-700 transition-all transform hover:scale-105"
                 >
-                  <MessageCircle className="h-5 w-5" /> <span>WhatsApp Booking</span>
+                  <MessageCircle className="h-5 w-5" />{" "}
+                  <span>WhatsApp Booking</span>
                 </a>
               </div>
             </div>
@@ -90,8 +104,12 @@ export default function AoSimit() {
                 <div className="absolute inset-0 bg-gradient-to-tr from-blue-600/20 to-transparent rounded-2xl"></div>
               </div>
               <div className="absolute -bottom-4 -left-4 bg-white rounded-xl shadow-xl p-4 border-2 border-blue-100 max-w-xs">
-                <p className="text-sm font-bold text-slate-900">Expert Technicians Ready</p>
-                <p className="text-xs text-slate-600">Available 24/7 for your AO Simit RO service</p>
+                <p className="text-sm font-bold text-slate-900">
+                  Expert Technicians Ready
+                </p>
+                <p className="text-xs text-slate-600">
+                  Available 24/7 for your AO Simit RO service
+                </p>
               </div>
             </div>
           </div>
@@ -102,25 +120,37 @@ export default function AoSimit() {
       <section className="bg-gradient-to-r from-blue-50 to-white py-12 md:py-16 border-y border-blue-100">
         <div className="container">
           <div className="text-center mb-12">
-            <h2 className="text-2xl md:text-3xl font-bold text-slate-900 mb-2">Why Trust Us</h2>
-            <p className="text-slate-600">Authorized AO Simit Service Partner with proven expertise</p>
+            <h2 className="text-2xl md:text-3xl font-bold text-slate-900 mb-2">
+              Why Trust Us
+            </h2>
+            <p className="text-slate-600">
+              Authorized AO Simit Service Partner with proven expertise
+            </p>
           </div>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
             <div className="bg-white rounded-xl p-6 border border-blue-100 shadow-sm hover:shadow-md transition-shadow text-center">
               <div className="text-4xl font-black text-blue-600 mb-2">500+</div>
-              <p className="text-sm font-semibold text-slate-600">Services Completed</p>
+              <p className="text-sm font-semibold text-slate-600">
+                Services Completed
+              </p>
             </div>
             <div className="bg-white rounded-xl p-6 border border-blue-100 shadow-sm hover:shadow-md transition-shadow text-center">
               <div className="text-4xl font-black text-blue-600 mb-2">2K+</div>
-              <p className="text-sm font-semibold text-slate-600">Happy Customers</p>
+              <p className="text-sm font-semibold text-slate-600">
+                Happy Customers
+              </p>
             </div>
             <div className="bg-white rounded-xl p-6 border border-blue-100 shadow-sm hover:shadow-md transition-shadow text-center">
               <div className="text-4xl font-black text-blue-600 mb-2">10+</div>
-              <p className="text-sm font-semibold text-slate-600">Years Experience</p>
+              <p className="text-sm font-semibold text-slate-600">
+                Years Experience
+              </p>
             </div>
             <div className="bg-white rounded-xl p-6 border border-blue-100 shadow-sm hover:shadow-md transition-shadow text-center">
               <div className="text-4xl font-black text-blue-600 mb-2">24/7</div>
-              <p className="text-sm font-semibold text-slate-600">Support Available</p>
+              <p className="text-sm font-semibold text-slate-600">
+                Support Available
+              </p>
             </div>
           </div>
         </div>

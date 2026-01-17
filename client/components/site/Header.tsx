@@ -12,8 +12,12 @@ function Brand() {
           <span className="text-white font-black text-lg">K</span>
         </div>
         <div className="hidden sm:flex flex-col leading-tight">
-          <span className="text-xs md:text-sm text-blue-700 font-black">KENT</span>
-          <span className="text-xs text-blue-600 font-semibold">Service Center</span>
+          <span className="text-xs md:text-sm text-blue-700 font-black">
+            KENT
+          </span>
+          <span className="text-xs text-blue-600 font-semibold">
+            Service Center
+          </span>
         </div>
       </div>
     </Link>

@@ -18,8 +18,12 @@ export default function Footer() {
               <span className="text-white font-black text-lg">K</span>
             </div>
             <div className="flex flex-col leading-tight">
-              <span className="text-sm md:text-base font-black text-blue-700">KENT</span>
-              <span className="text-xs text-blue-600 font-semibold">Service Center</span>
+              <span className="text-sm md:text-base font-black text-blue-700">
+                KENT
+              </span>
+              <span className="text-xs text-blue-600 font-semibold">
+                Service Center
+              </span>
             </div>
           </div>
           <p className="mt-4 text-xs md:text-sm text-slate-600 leading-relaxed">
@@ -51,12 +55,18 @@ export default function Footer() {
               </Link>
             </li>
             <li>
-              <Link to="/about" className="hover:text-blue-600 transition-colors">
+              <Link
+                to="/about"
+                className="hover:text-blue-600 transition-colors"
+              >
                 About
               </Link>
             </li>
             <li>
-              <Link to="/services" className="hover:text-blue-600 transition-colors">
+              <Link
+                to="/services"
+                className="hover:text-blue-600 transition-colors"
+              >
                 Services
               </Link>
             </li>
@@ -79,12 +89,18 @@ export default function Footer() {
               </Link>
             </li>
             <li>
-              <Link to="/privacy" className="hover:text-blue-600 transition-colors">
+              <Link
+                to="/privacy"
+                className="hover:text-blue-600 transition-colors"
+              >
                 Privacy Policy
               </Link>
             </li>
             <li>
-              <Link to="/terms" className="hover:text-blue-600 transition-colors">
+              <Link
+                to="/terms"
+                className="hover:text-blue-600 transition-colors"
+              >
                 Terms &amp; Conditions
               </Link>
             </li>
@@ -142,7 +158,10 @@ export default function Footer() {
               Privacy Policy
             </Link>
             <span className="text-slate-300">•</span>
-            <Link to="/terms" className="text-blue-600 hover:text-blue-700 transition-colors">
+            <Link
+              to="/terms"
+              className="text-blue-600 hover:text-blue-700 transition-colors"
+            >
               Terms & Conditions
             </Link>
           </div>
@@ -152,7 +171,12 @@ export default function Footer() {
       <div className="bg-blue-50 py-4 md:py-6 border-t border-blue-100">
         <div className="container">
           <p className="text-xs md:text-sm text-slate-600 text-center leading-relaxed px-2">
-            <strong>Disclaimer:</strong> We are an independent, authorized service provider for Kent RO Water Purifiers. We are not affiliated with or endorsed by Kent RO Systems Ltd. 'Kent' and its logo are trademarks of Kent RO Systems Ltd., used here strictly for identification purposes only. All service guarantees are as per Kent's official warranty terms.
+            <strong>Disclaimer:</strong> We are an independent, authorized
+            service provider for Kent RO Water Purifiers. We are not affiliated
+            with or endorsed by Kent RO Systems Ltd. 'Kent' and its logo are
+            trademarks of Kent RO Systems Ltd., used here strictly for
+            identification purposes only. All service guarantees are as per
+            Kent's official warranty terms.
           </p>
         </div>
       </div>
