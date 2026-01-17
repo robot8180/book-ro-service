@@ -46,31 +46,35 @@ export default function Index() {
                 <Bullet className="animate-fade-in-up delay-600">24/7 Customer Support & After-Sales Service</Bullet>
               </ul>
 
-              <div className="flex flex-col sm:flex-row gap-3">
+              <div className="flex flex-col sm:flex-row gap-4">
                 <a
                   href="tel:02269621807"
-                  className="inline-flex items-center justify-center gap-2 rounded-lg bg-gradient-to-r from-blue-600 to-blue-700 text-white px-6 py-3 font-bold text-sm md:text-base shadow-lg hover:shadow-2xl transition-all hover:scale-110 hover:from-blue-700 hover:to-blue-800 animate-fade-in-up delay-300 relative overflow-hidden group"
+                  className="inline-flex items-center justify-center gap-2 rounded-lg bg-blue-600 text-white px-6 md:px-8 py-3 md:py-4 font-bold text-sm md:text-base shadow-lg hover:shadow-2xl hover:bg-blue-700 transition-all transform hover:scale-105 group"
                 >
-                  <span className="absolute inset-0 bg-white/20 transform -skew-x-12 group-hover:translate-x-full transition-transform duration-500"></span>
-                  <Phone className="h-4 w-4 relative z-10" /> <span className="relative z-10">Call Now: 022-6962-1807</span>
+                  <Phone className="h-5 w-5" /> <span>Call Now: 022-6962-1807</span>
                 </a>
                 <a
                   href="https://wa.me/+912269621807"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-2 rounded-lg bg-gradient-to-r from-[#25D366] to-[#20BA5A] text-white px-6 py-3 font-bold text-sm md:text-base shadow-lg hover:shadow-2xl transition-all hover:scale-110 animate-fade-in-up delay-400 relative overflow-hidden group"
-                  style={{ animation: 'fadeInUp 0.8s ease-out 0.4s forwards, pulse 2s cubic-bezier(0.4, 0, 0.6, 1) 0.4s infinite' }}
+                  className="inline-flex items-center justify-center gap-2 rounded-lg bg-green-600 text-white px-6 md:px-8 py-3 md:py-4 font-bold text-sm md:text-base shadow-lg hover:shadow-2xl hover:bg-green-700 transition-all transform hover:scale-105"
                 >
-                  <span className="absolute inset-0 bg-white/20 transform -skew-x-12 group-hover:translate-x-full transition-transform duration-500"></span>
-                  <MessageCircle className="h-4 w-4 relative z-10" /> <span className="relative z-10">WhatsApp Booking</span>
+                  <MessageCircle className="h-5 w-5" /> <span>WhatsApp Booking</span>
                 </a>
-                <a
-                  href="tel:02269621807"
-                  className="inline-flex items-center justify-center gap-2 rounded-lg border-2 border-blue-600 text-blue-600 px-6 py-3 font-bold text-sm md:text-base hover:bg-blue-50 transition-all hover:scale-110 hover:shadow-lg animate-fade-in-up delay-500 relative group overflow-hidden"
-                >
-                  <span className="absolute inset-0 bg-blue-600 transform scale-x-0 group-hover:scale-x-100 transition-transform origin-left duration-300 -z-10"></span>
-                  <Phone className="h-4 w-4 group-hover:text-white relative z-10" /> <span className="group-hover:text-white relative z-10">Book Service Now</span>
-                </a>
+              </div>
+            </div>
+            <div className="hidden md:block relative">
+              <div className="relative rounded-2xl overflow-hidden shadow-2xl">
+                <img
+                  src="https://images.pexels.com/photos/3807517/pexels-photo-3807517.jpeg"
+                  alt="Professional Service Technician"
+                  className="w-full h-auto object-cover rounded-2xl"
+                />
+                <div className="absolute inset-0 bg-gradient-to-tr from-blue-600/20 to-transparent rounded-2xl"></div>
+              </div>
+              <div className="absolute -bottom-4 -left-4 bg-white rounded-xl shadow-xl p-4 border-2 border-blue-100 max-w-xs">
+                <p className="text-sm font-bold text-slate-900">Expert Technicians Ready</p>
+                <p className="text-xs text-slate-600">Available 24/7 for your Kent RO service</p>
               </div>
             </div>
           </div>
