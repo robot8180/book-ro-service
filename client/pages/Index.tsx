@@ -308,20 +308,20 @@ const whyChoose = [
 
 const testimonials = [
   {
-    name: "Rajesh Kumar",
-    location: "HITEC City, Hyderabad",
+    name: "Vikram Reddy",
+    location: "Indiranagar, Bangalore",
     rating: 5,
     text: "Excellent service! The technician was well-trained and used genuine Kent parts. Very satisfied with the experience.",
   },
   {
-    name: "Priya Singh",
-    location: "Banjara Hills, Hyderabad",
+    name: "Ananya Sharma",
+    location: "Koramangala, Bangalore",
     rating: 5,
     text: "Quick service and transparent pricing. They explained everything clearly before replacing any parts. Highly recommended!",
   },
   {
-    name: "Amit Patel",
-    location: "Kukatpally, Hyderabad",
+    name: "Sanjay Nair",
+    location: "Whitefield, Bangalore",
     rating: 5,
     text: "Professional and reliable. I have been using their AMC service for 2 years. Best Kent service provider!",
   },
