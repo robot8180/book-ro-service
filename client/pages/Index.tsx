@@ -27,7 +27,8 @@ export default function Index() {
           <div className="absolute top-1/3 right-1/4 w-72 h-72 bg-accent/15 rounded-full blur-2xl" style={{ animation: 'float 3.5s ease-in-out infinite', animationDelay: '0.5s' }}></div>
         </div>
         <div className="container relative z-10">
-          <div className="max-w-4xl">
+          <div className="grid gap-8 md:gap-12 md:grid-cols-2 items-center">
+            {/* Text Content */}
             <div>
               <div className="inline-flex items-center gap-2 mb-6 px-4 py-2 rounded-full bg-gradient-to-r from-blue-100 to-cyan-100 border border-blue-200/50 animate-bounce-in-scale shadow-lg hover:shadow-xl transition-all">
                 <span className="text-2xl animate-float">✓</span>
@@ -72,6 +73,42 @@ export default function Index() {
                   <span className="absolute inset-0 bg-blue-600 transform scale-x-0 group-hover:scale-x-100 transition-transform origin-left duration-300 -z-10"></span>
                   <Phone className="h-4 w-4 group-hover:text-white relative z-10" /> <span className="group-hover:text-white relative z-10">Book Service Now</span>
                 </a>
+              </div>
+            </div>
+
+            {/* Kent Water Purifier Images */}
+            <div className="grid grid-cols-2 gap-4 md:gap-6">
+              <div className="space-y-4 md:space-y-6">
+                <div className="rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all hover:scale-105 bg-white p-3">
+                  <img
+                    src="https://cdn.builder.io/api/v1/image/assets%2F149006f4100f464682006e677a9bbb4c%2F3fb6fd5b2df74beaa90b04199dadb2d8?format=webp&width=400"
+                    alt="Kent RO Water Purifier - Advanced Model"
+                    className="w-full h-auto object-contain rounded-lg"
+                  />
+                </div>
+                <div className="rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all hover:scale-105 bg-gradient-to-br from-blue-100 to-cyan-50 p-3">
+                  <img
+                    src="https://cdn.builder.io/api/v1/image/assets%2F149006f4100f464682006e677a9bbb4c%2F5f4c3c9f8e9d4b2a1c0f3e8d7a6b5c4?format=webp&width=400"
+                    alt="Kent Water Purifier Installation Service"
+                    className="w-full h-auto object-contain rounded-lg"
+                  />
+                </div>
+              </div>
+              <div className="space-y-4 md:space-y-6 mt-8 md:mt-0">
+                <div className="rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all hover:scale-105 bg-gradient-to-br from-blue-50 to-white p-3">
+                  <img
+                    src="https://cdn.builder.io/api/v1/image/assets%2F149006f4100f464682006e677a9bbb4c%2F7e9c8a6f5d4b3c2a1f0e9d8c7b6a5f4?format=webp&width=400"
+                    alt="Kent RO Water Purifier Spare Parts"
+                    className="w-full h-auto object-contain rounded-lg"
+                  />
+                </div>
+                <div className="rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all hover:scale-105 bg-white p-3">
+                  <img
+                    src="https://cdn.builder.io/api/v1/image/assets%2F149006f4100f464682006e677a9bbb4c%2F2b4c5d6e7f8a9b0c1d2e3f4a5b6c7d8?format=webp&width=400"
+                    alt="Kent Water Purifier Technician Service"
+                    className="w-full h-auto object-contain rounded-lg"
+                  />
+                </div>
               </div>
             </div>
           </div>
