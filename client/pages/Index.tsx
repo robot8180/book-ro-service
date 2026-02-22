@@ -46,13 +46,27 @@ export default function Index() {
 
   return (
     <div className="min-h-screen bg-gradient-to-b from-white via-primary/5 to-white">
-      {/* Hero Section */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-white via-blue-50 to-slate-50 text-foreground py-8 md:py-12">
-        <div className="absolute inset-0 pointer-events-none overflow-hidden">
-          <div className="absolute -top-40 -right-40 w-80 h-80 bg-blue-200/30 rounded-full blur-3xl animate-float"></div>
-          <div className="absolute -bottom-40 -left-40 w-96 h-96 bg-cyan-200/20 rounded-full blur-3xl" style={{ animation: 'float 4s ease-in-out infinite', animationDelay: '1s' }}></div>
-          <div className="absolute top-1/3 right-1/4 w-72 h-72 bg-accent/15 rounded-full blur-2xl" style={{ animation: 'float 3.5s ease-in-out infinite', animationDelay: '0.5s' }}></div>
+      {/* Hero Section with Auto-Rotating Background */}
+      <section className="relative overflow-hidden text-foreground min-h-screen md:min-h-[600px] flex items-center py-12">
+        {/* Auto-Rotating Background Images */}
+        <div className="absolute inset-0 -z-10">
+          {karouselImages.map((image, index) => (
+            <div
+              key={index}
+              className={`absolute inset-0 transition-opacity duration-1000 ${
+                index === currentImageIndex ? "opacity-100" : "opacity-0"
+              }`}
+              style={{
+                backgroundImage: `url('${image.src}')`,
+                backgroundSize: 'cover',
+                backgroundPosition: 'center',
+              }}
+            />
+          ))}
+          {/* Dark Overlay */}
+          <div className="absolute inset-0 bg-gradient-to-r from-black/70 via-black/50 to-transparent"></div>
         </div>
+
         <div className="container relative z-10">
           <div className="grid gap-8 md:gap-12 md:grid-cols-2 items-center">
             {/* Text Content */}
@@ -103,49 +117,20 @@ export default function Index() {
               </div>
             </div>
 
-            {/* Auto-Rotating Image Carousel */}
-            <div className="flex flex-col items-center justify-center gap-6">
-              {/* Carousel Container */}
-              <div className="relative w-full rounded-3xl overflow-hidden shadow-2xl bg-white p-8 flex items-center justify-center" style={{ minHeight: "450px" }}>
-                {/* Images */}
-                <div className="relative w-full h-full flex items-center justify-center">
-                  {karouselImages.map((image, index) => (
-                    <div
-                      key={index}
-                      className={`absolute inset-0 flex items-center justify-center transition-opacity duration-1000 ${
-                        index === currentImageIndex ? "opacity-100" : "opacity-0"
-                      }`}
-                    >
-                      <img
-                        src={image.src}
-                        alt={image.alt}
-                        className="w-full h-full object-contain"
-                      />
-                    </div>
-                  ))}
-                </div>
-              </div>
-
-              {/* Navigation Dots */}
-              <div className="flex gap-2 justify-center items-center">
-                {karouselImages.map((_, index) => (
-                  <button
-                    key={index}
-                    onClick={() => setCurrentImageIndex(index)}
-                    className={`h-3 rounded-full transition-all ${
-                      index === currentImageIndex
-                        ? "bg-blue-600 w-8"
-                        : "bg-blue-300 w-3 hover:bg-blue-400"
-                    }`}
-                    aria-label={`Go to image ${index + 1}`}
-                  />
-                ))}
-              </div>
-
-              {/* Image Counter */}
-              <p className="text-sm font-semibold text-slate-600">
-                {currentImageIndex + 1} / {karouselImages.length}
-              </p>
+            {/* Navigation Dots - Bottom Right */}
+            <div className="absolute bottom-6 right-6 md:bottom-8 md:right-8 flex gap-2 justify-center items-center">
+              {karouselImages.map((_, index) => (
+                <button
+                  key={index}
+                  onClick={() => setCurrentImageIndex(index)}
+                  className={`h-3 rounded-full transition-all ${
+                    index === currentImageIndex
+                      ? "bg-white w-8"
+                      : "bg-white/50 w-3 hover:bg-white/75"
+                  }`}
+                  aria-label={`Go to image ${index + 1}`}
+                />
+              ))}
             </div>
           </div>
         </div>
