@@ -46,8 +46,8 @@ export default function Index() {
 
   return (
     <div className="min-h-screen bg-gradient-to-b from-white via-primary/5 to-white">
-      {/* Hero Section with Auto-Rotating Background */}
-      <section className="relative overflow-hidden text-foreground min-h-screen md:min-h-[600px] flex items-center py-12">
+      {/* Hero Section with Auto-Rotating Background - Mobile Optimized */}
+      <section className="relative overflow-hidden text-foreground min-h-screen flex items-center py-6">
         {/* Auto-Rotating Background Images */}
         <div className="absolute inset-0 -z-10">
           {karouselImages.map((image, index) => (
@@ -63,22 +63,22 @@ export default function Index() {
               }}
             />
           ))}
-          {/* Dark Overlay */}
-          <div className="absolute inset-0 bg-gradient-to-r from-black/70 via-black/50 to-transparent"></div>
+          {/* Dark Overlay - Stronger on left for text */}
+          <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/60 to-black/40"></div>
         </div>
 
-        <div className="container relative z-10">
-          <div className="grid gap-8 md:gap-12 md:grid-cols-2 items-center">
+        <div className="container relative z-10 w-full px-4">
+          <div className="flex flex-col items-start justify-center">
             {/* Text Content */}
-            <div>
-              <div className="inline-flex items-center gap-2 mb-6 px-4 py-2 rounded-full bg-gradient-to-r from-blue-100 to-cyan-100 border border-blue-200/50 animate-bounce-in-scale shadow-lg hover:shadow-xl transition-all">
-                <span className="text-2xl animate-float">✓</span>
-                <span className="text-xs font-bold uppercase tracking-wider text-blue-900">Kent Service Provider</span>
+            <div className="w-full">
+              <div className="inline-flex items-center gap-2 mb-4 px-3 py-1 rounded-full bg-blue-500/80 border border-blue-300/50 animate-bounce-in-scale shadow-lg">
+                <span className="text-xl animate-float">✓</span>
+                <span className="text-xs font-bold uppercase tracking-wider text-white">Kent Service Provider</span>
               </div>
-              <h1 className="text-4xl md:text-5xl font-black leading-tight mb-4 bg-gradient-to-r from-slate-900 via-blue-800 to-slate-900 bg-clip-text text-transparent animate-fade-in-up delay-100 animate-glow">
+              <h1 className="text-3xl font-black leading-snug mb-3 text-white animate-fade-in-up delay-100">
                 Kent Water Purifier Service & Repair
               </h1>
-              <p className="text-lg text-slate-600 mb-6 leading-relaxed max-w-2xl animate-fade-in-up delay-200">
+              <p className="text-base text-white/90 mb-4 leading-relaxed animate-fade-in-up delay-200">
                 Expert technicians trained by Kent. Genuine spare parts. Professional installation, repair, and maintenance services for all Kent RO models.
               </p>
 
