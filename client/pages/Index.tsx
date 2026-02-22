@@ -8,13 +8,40 @@ const Bullet = ({ children, className = "" }: { children: React.ReactNode; class
   </li>
 );
 
+const karouselImages = [
+  {
+    src: "https://cdn.builder.io/api/v1/image/assets%2F149006f4100f464682006e677a9bbb4c%2F5289df8d966c494787040bcefd7d147c?format=webp&width=800&height=1200",
+    alt: "Kent Grand Plus Water Purifier",
+  },
+  {
+    src: "https://cdn.builder.io/api/v1/image/assets%2F149006f4100f464682006e677a9bbb4c%2F86612f4a7e0044838f29c7c857093db5?format=webp&width=800&height=1200",
+    alt: "Kent Water Purifier Model",
+  },
+  {
+    src: "https://cdn.builder.io/api/v1/image/assets%2F149006f4100f464682006e677a9bbb4c%2F2f4f07b7102f4246990402a96ec4807c?format=webp&width=800&height=1200",
+    alt: "Kent Ace Star Water Purifier",
+  },
+  {
+    src: "https://cdn.builder.io/api/v1/image/assets%2F149006f4100f464682006e677a9bbb4c%2F8cb586b88ee048f0837393ae6fb0997e?format=webp&width=800&height=1200",
+    alt: "Kent Grand Star Water Purifier",
+  },
+];
+
 export default function Index() {
   const [scrollY, setScrollY] = useState(0);
+  const [currentImageIndex, setCurrentImageIndex] = useState(0);
 
   useEffect(() => {
     const handleScroll = () => setScrollY(window.scrollY);
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+
+  useEffect(() => {
+    const carouselInterval = setInterval(() => {
+      setCurrentImageIndex((prevIndex) => (prevIndex + 1) % karouselImages.length);
+    }, 4000);
+    return () => clearInterval(carouselInterval);
   }, []);
 
   return (
@@ -76,45 +103,49 @@ export default function Index() {
               </div>
             </div>
 
-            {/* Kent Water Purifier Images - Clean Modern Style */}
-            <div className="grid grid-cols-2 gap-6 md:gap-8">
-              {/* Top Left - Large Image */}
-              <div className="md:col-span-1 row-span-2">
-                <div className="h-full rounded-3xl overflow-hidden shadow-2xl hover:shadow-3xl transition-shadow duration-300 bg-white p-6 flex items-center justify-center">
-                  <img
-                    src="https://cdn.builder.io/api/v1/image/assets%2F149006f4100f464682006e677a9bbb4c%2F5289df8d966c494787040bcefd7d147c?format=webp&width=800&height=1200"
-                    alt="Kent Grand Plus Water Purifier"
-                    className="w-full h-full object-contain"
-                  />
+            {/* Auto-Rotating Image Carousel */}
+            <div className="flex flex-col items-center justify-center gap-6">
+              {/* Carousel Container */}
+              <div className="relative w-full rounded-3xl overflow-hidden shadow-2xl bg-white p-8 flex items-center justify-center" style={{ minHeight: "450px" }}>
+                {/* Images */}
+                <div className="relative w-full h-full flex items-center justify-center">
+                  {karouselImages.map((image, index) => (
+                    <div
+                      key={index}
+                      className={`absolute inset-0 flex items-center justify-center transition-opacity duration-1000 ${
+                        index === currentImageIndex ? "opacity-100" : "opacity-0"
+                      }`}
+                    >
+                      <img
+                        src={image.src}
+                        alt={image.alt}
+                        className="w-full h-full object-contain"
+                      />
+                    </div>
+                  ))}
                 </div>
               </div>
 
-              {/* Top Right */}
-              <div className="rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300 bg-gradient-to-br from-blue-50 to-white p-5">
-                <img
-                  src="https://cdn.builder.io/api/v1/image/assets%2F149006f4100f464682006e677a9bbb4c%2F86612f4a7e0044838f29c7c857093db5?format=webp&width=800&height=1200"
-                  alt="Kent Water Purifier"
-                  className="w-full h-80 object-contain"
-                />
+              {/* Navigation Dots */}
+              <div className="flex gap-2 justify-center items-center">
+                {karouselImages.map((_, index) => (
+                  <button
+                    key={index}
+                    onClick={() => setCurrentImageIndex(index)}
+                    className={`h-3 rounded-full transition-all ${
+                      index === currentImageIndex
+                        ? "bg-blue-600 w-8"
+                        : "bg-blue-300 w-3 hover:bg-blue-400"
+                    }`}
+                    aria-label={`Go to image ${index + 1}`}
+                  />
+                ))}
               </div>
 
-              {/* Bottom Right - Two Cards */}
-              <div className="grid grid-cols-2 gap-4">
-                <div className="rounded-2xl overflow-hidden shadow-lg hover:shadow-xl transition-all duration-300 bg-white p-4">
-                  <img
-                    src="https://cdn.builder.io/api/v1/image/assets%2F149006f4100f464682006e677a9bbb4c%2F2f4f07b7102f4246990402a96ec4807c?format=webp&width=800&height=1200"
-                    alt="Kent Ace Star Water Purifier"
-                    className="w-full h-56 object-contain"
-                  />
-                </div>
-                <div className="rounded-2xl overflow-hidden shadow-lg hover:shadow-xl transition-all duration-300 bg-gradient-to-br from-cyan-50 to-white p-4">
-                  <img
-                    src="https://cdn.builder.io/api/v1/image/assets%2F149006f4100f464682006e677a9bbb4c%2F8cb586b88ee048f0837393ae6fb0997e?format=webp&width=800&height=1200"
-                    alt="Kent Grand Star Water Purifier"
-                    className="w-full h-56 object-contain"
-                  />
-                </div>
-              </div>
+              {/* Image Counter */}
+              <p className="text-sm font-semibold text-slate-600">
+                {currentImageIndex + 1} / {karouselImages.length}
+              </p>
             </div>
           </div>
         </div>
