@@ -40,7 +40,7 @@ export default function Privacy() {
         <p className="mt-3 text-sm text-muted-foreground">We retain personal information for as long as necessary to provide services, comply with legal obligations and resolve disputes.</p>
 
         <h2 className="mt-6 text-xl font-semibold">Contact Us</h2>
-        <p className="mt-3 text-sm text-muted-foreground">If you have questions about this Privacy Policy or wish to exercise your rights, email us at <a href="mailto:info@bookroservice.com" className="text-primary">info@bookroservice.com</a> or call <a href="tel:+912269621807" className="text-primary">+91 2269621807</a>.</p>
+        <p className="mt-3 text-sm text-muted-foreground">If you have questions about this Privacy Policy or wish to exercise your rights, email us at <a href="mailto:support@waterpurifierblr.com" className="text-primary">support@waterpurifierblr.com</a> or call <a href="tel:+918047829156" className="text-primary">+91 80 4782 9156</a>.</p>
 
         <p className="mt-6 text-sm text-muted-foreground">By using our site and services you agree to the terms of this policy.</p>
       </div>
