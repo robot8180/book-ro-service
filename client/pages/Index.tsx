@@ -81,15 +81,15 @@ export default function Index() {
               <div className="space-y-4 md:space-y-6">
                 <div className="rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all hover:scale-105 bg-white p-3">
                   <img
-                    src="https://cdn.builder.io/api/v1/image/assets%2F149006f4100f464682006e677a9bbb4c%2F3fb6fd5b2df74beaa90b04199dadb2d8?format=webp&width=400"
-                    alt="Kent RO Water Purifier - Advanced Model"
+                    src="https://cdn.builder.io/api/v1/image/assets%2F149006f4100f464682006e677a9bbb4c%2F86612f4a7e0044838f29c7c857093db5?format=webp&width=800&height=1200"
+                    alt="Kent Water Purifier Model"
                     className="w-full h-auto object-contain rounded-lg"
                   />
                 </div>
                 <div className="rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all hover:scale-105 bg-gradient-to-br from-blue-100 to-cyan-50 p-3">
                   <img
-                    src="https://cdn.builder.io/api/v1/image/assets%2F149006f4100f464682006e677a9bbb4c%2F5f4c3c9f8e9d4b2a1c0f3e8d7a6b5c4?format=webp&width=400"
-                    alt="Kent Water Purifier Installation Service"
+                    src="https://cdn.builder.io/api/v1/image/assets%2F149006f4100f464682006e677a9bbb4c%2F5289df8d966c494787040bcefd7d147c?format=webp&width=800&height=1200"
+                    alt="Kent Grand Plus Water Purifier"
                     className="w-full h-auto object-contain rounded-lg"
                   />
                 </div>
@@ -97,15 +97,15 @@ export default function Index() {
               <div className="space-y-4 md:space-y-6 mt-8 md:mt-0">
                 <div className="rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all hover:scale-105 bg-gradient-to-br from-blue-50 to-white p-3">
                   <img
-                    src="https://cdn.builder.io/api/v1/image/assets%2F149006f4100f464682006e677a9bbb4c%2F7e9c8a6f5d4b3c2a1f0e9d8c7b6a5f4?format=webp&width=400"
-                    alt="Kent RO Water Purifier Spare Parts"
+                    src="https://cdn.builder.io/api/v1/image/assets%2F149006f4100f464682006e677a9bbb4c%2F2f4f07b7102f4246990402a96ec4807c?format=webp&width=800&height=1200"
+                    alt="Kent Ace Star Water Purifier"
                     className="w-full h-auto object-contain rounded-lg"
                   />
                 </div>
                 <div className="rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all hover:scale-105 bg-white p-3">
                   <img
-                    src="https://cdn.builder.io/api/v1/image/assets%2F149006f4100f464682006e677a9bbb4c%2F2b4c5d6e7f8a9b0c1d2e3f4a5b6c7d8?format=webp&width=400"
-                    alt="Kent Water Purifier Technician Service"
+                    src="https://cdn.builder.io/api/v1/image/assets%2F149006f4100f464682006e677a9bbb4c%2F8cb586b88ee048f0837393ae6fb0997e?format=webp&width=800&height=1200"
+                    alt="Kent Grand Star Water Purifier"
                     className="w-full h-auto object-contain rounded-lg"
                   />
                 </div>
