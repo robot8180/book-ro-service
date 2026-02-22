@@ -76,56 +76,43 @@ export default function Index() {
               </div>
             </div>
 
-            {/* Kent Water Purifier Images - Modern Premium Style */}
-            <div className="flex flex-col gap-6">
-              {/* Featured Large Card */}
-              <div className="relative group">
-                <div className="absolute inset-0 bg-gradient-to-r from-blue-400 to-cyan-300 rounded-3xl blur-2xl opacity-30 group-hover:opacity-50 transition-all"></div>
-                <div className="relative rounded-3xl overflow-hidden bg-gradient-to-br from-white via-blue-50 to-cyan-50 border-2 border-blue-200/50 shadow-2xl hover:shadow-3xl transition-all hover:scale-102 p-6">
+            {/* Kent Water Purifier Images - Clean Modern Style */}
+            <div className="grid grid-cols-2 gap-6 md:gap-8">
+              {/* Top Left - Large Image */}
+              <div className="md:col-span-1 row-span-2">
+                <div className="h-full rounded-3xl overflow-hidden shadow-2xl hover:shadow-3xl transition-shadow duration-300 bg-white p-6 flex items-center justify-center">
                   <img
                     src="https://cdn.builder.io/api/v1/image/assets%2F149006f4100f464682006e677a9bbb4c%2F5289df8d966c494787040bcefd7d147c?format=webp&width=800&height=1200"
                     alt="Kent Grand Plus Water Purifier"
-                    className="w-full h-auto object-contain"
+                    className="w-full h-full object-contain"
                   />
                 </div>
               </div>
 
-              {/* Three Product Cards Grid */}
-              <div className="grid grid-cols-3 gap-4">
-                {/* Card 1 - Tilted Left */}
-                <div className="group relative">
-                  <div className="absolute inset-0 bg-gradient-to-r from-blue-300 to-blue-200 rounded-2xl blur-lg opacity-20 group-hover:opacity-40 transition-all"></div>
-                  <div className="relative rounded-2xl overflow-hidden bg-white border border-blue-200 shadow-lg hover:shadow-xl transition-all hover:-rotate-2 hover:scale-105 p-4 h-full flex items-center justify-center">
-                    <img
-                      src="https://cdn.builder.io/api/v1/image/assets%2F149006f4100f464682006e677a9bbb4c%2F86612f4a7e0044838f29c7c857093db5?format=webp&width=800&height=1200"
-                      alt="Kent Water Purifier Model"
-                      className="w-full h-64 object-contain"
-                    />
-                  </div>
-                </div>
+              {/* Top Right */}
+              <div className="rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300 bg-gradient-to-br from-blue-50 to-white p-5">
+                <img
+                  src="https://cdn.builder.io/api/v1/image/assets%2F149006f4100f464682006e677a9bbb4c%2F86612f4a7e0044838f29c7c857093db5?format=webp&width=800&height=1200"
+                  alt="Kent Water Purifier"
+                  className="w-full h-80 object-contain"
+                />
+              </div>
 
-                {/* Card 2 - Center Focus */}
-                <div className="group relative">
-                  <div className="absolute inset-0 bg-gradient-to-r from-cyan-300 to-blue-300 rounded-2xl blur-lg opacity-25 group-hover:opacity-50 transition-all"></div>
-                  <div className="relative rounded-2xl overflow-hidden bg-gradient-to-br from-cyan-50 to-blue-50 border-2 border-cyan-300/60 shadow-lg hover:shadow-2xl transition-all hover:scale-110 p-4 h-full flex items-center justify-center">
-                    <img
-                      src="https://cdn.builder.io/api/v1/image/assets%2F149006f4100f464682006e677a9bbb4c%2F2f4f07b7102f4246990402a96ec4807c?format=webp&width=800&height=1200"
-                      alt="Kent Ace Star Water Purifier"
-                      className="w-full h-64 object-contain"
-                    />
-                  </div>
+              {/* Bottom Right - Two Cards */}
+              <div className="grid grid-cols-2 gap-4">
+                <div className="rounded-2xl overflow-hidden shadow-lg hover:shadow-xl transition-all duration-300 bg-white p-4">
+                  <img
+                    src="https://cdn.builder.io/api/v1/image/assets%2F149006f4100f464682006e677a9bbb4c%2F2f4f07b7102f4246990402a96ec4807c?format=webp&width=800&height=1200"
+                    alt="Kent Ace Star Water Purifier"
+                    className="w-full h-56 object-contain"
+                  />
                 </div>
-
-                {/* Card 3 - Tilted Right */}
-                <div className="group relative">
-                  <div className="absolute inset-0 bg-gradient-to-r from-blue-200 to-blue-300 rounded-2xl blur-lg opacity-20 group-hover:opacity-40 transition-all"></div>
-                  <div className="relative rounded-2xl overflow-hidden bg-white border border-blue-200 shadow-lg hover:shadow-xl transition-all hover:rotate-2 hover:scale-105 p-4 h-full flex items-center justify-center">
-                    <img
-                      src="https://cdn.builder.io/api/v1/image/assets%2F149006f4100f464682006e677a9bbb4c%2F8cb586b88ee048f0837393ae6fb0997e?format=webp&width=800&height=1200"
-                      alt="Kent Grand Star Water Purifier"
-                      className="w-full h-64 object-contain"
-                    />
-                  </div>
+                <div className="rounded-2xl overflow-hidden shadow-lg hover:shadow-xl transition-all duration-300 bg-gradient-to-br from-cyan-50 to-white p-4">
+                  <img
+                    src="https://cdn.builder.io/api/v1/image/assets%2F149006f4100f464682006e677a9bbb4c%2F8cb586b88ee048f0837393ae6fb0997e?format=webp&width=800&height=1200"
+                    alt="Kent Grand Star Water Purifier"
+                    className="w-full h-56 object-contain"
+                  />
                 </div>
               </div>
             </div>
