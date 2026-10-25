@@ -50,7 +50,7 @@ export default function Index() {
             <img
               src="https://cdn.builder.io/api/v1/image/assets%2F149006f4100f464682006e677a9bbb4c%2F2b0db160a83b4c05a75ba4f7a59d0b47?format=webp&width=800&height=1200"
               alt="Kent RO water purifiers"
-              className="aspect-[4/3] w-full rounded-2xl object-cover ring-1 ring-border bg-white"
+              className="w-full h-auto"
             />
             <div className="pointer-events-none absolute -right-2 -top-3 hidden select-none md:block">
               <span className="rotate-12 text-2xl font-bold text-sky-600">Stay Healthy</span>
