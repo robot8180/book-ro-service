@@ -8,28 +8,8 @@ const Bullet = ({ children, className = "" }: { children: React.ReactNode; class
   </li>
 );
 
-const karouselImages = [
-  {
-    src: "https://cdn.builder.io/api/v1/image/assets%2F149006f4100f464682006e677a9bbb4c%2F5289df8d966c494787040bcefd7d147c?format=webp&width=800&height=1200",
-    alt: "Kent Grand Plus Water Purifier",
-  },
-  {
-    src: "https://cdn.builder.io/api/v1/image/assets%2F149006f4100f464682006e677a9bbb4c%2F86612f4a7e0044838f29c7c857093db5?format=webp&width=800&height=1200",
-    alt: "Kent Water Purifier Model",
-  },
-  {
-    src: "https://cdn.builder.io/api/v1/image/assets%2F149006f4100f464682006e677a9bbb4c%2F2f4f07b7102f4246990402a96ec4807c?format=webp&width=800&height=1200",
-    alt: "Kent Ace Star Water Purifier",
-  },
-  {
-    src: "https://cdn.builder.io/api/v1/image/assets%2F149006f4100f464682006e677a9bbb4c%2F8cb586b88ee048f0837393ae6fb0997e?format=webp&width=800&height=1200",
-    alt: "Kent Grand Star Water Purifier",
-  },
-];
-
 export default function Index() {
   const [scrollY, setScrollY] = useState(0);
-  const [currentImageIndex, setCurrentImageIndex] = useState(0);
 
   useEffect(() => {
     const handleScroll = () => setScrollY(window.scrollY);
@@ -37,48 +17,26 @@ export default function Index() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  useEffect(() => {
-    const carouselInterval = setInterval(() => {
-      setCurrentImageIndex((prevIndex) => (prevIndex + 1) % karouselImages.length);
-    }, 4000);
-    return () => clearInterval(carouselInterval);
-  }, []);
-
   return (
     <div className="min-h-screen bg-gradient-to-b from-white via-primary/5 to-white">
-      {/* Hero Section with Auto-Rotating Background - Mobile Optimized */}
-      <section className="relative overflow-hidden text-foreground min-h-screen flex items-center py-6">
-        {/* Auto-Rotating Background Images */}
-        <div className="absolute inset-0 -z-10">
-          {karouselImages.map((image, index) => (
-            <div
-              key={index}
-              className={`absolute inset-0 transition-opacity duration-1000 ${
-                index === currentImageIndex ? "opacity-100" : "opacity-0"
-              }`}
-              style={{
-                backgroundImage: `url('${image.src}')`,
-                backgroundSize: 'cover',
-                backgroundPosition: 'center',
-              }}
-            />
-          ))}
-          {/* Dark Overlay - Stronger on left for text */}
-          <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/60 to-black/40"></div>
+      {/* Hero Section */}
+      <section className="relative overflow-hidden bg-gradient-to-br from-white via-blue-50 to-slate-50 text-foreground py-8 md:py-12">
+        <div className="absolute inset-0 pointer-events-none overflow-hidden">
+          <div className="absolute -top-40 -right-40 w-80 h-80 bg-blue-200/30 rounded-full blur-3xl animate-float"></div>
+          <div className="absolute -bottom-40 -left-40 w-96 h-96 bg-cyan-200/20 rounded-full blur-3xl" style={{ animation: 'float 4s ease-in-out infinite', animationDelay: '1s' }}></div>
+          <div className="absolute top-1/3 right-1/4 w-72 h-72 bg-accent/15 rounded-full blur-2xl" style={{ animation: 'float 3.5s ease-in-out infinite', animationDelay: '0.5s' }}></div>
         </div>
-
-        <div className="container relative z-10 w-full px-4">
-          <div className="flex flex-col items-start justify-center">
-            {/* Text Content */}
-            <div className="w-full">
-              <div className="inline-flex items-center gap-2 mb-4 px-3 py-1 rounded-full bg-blue-500/80 border border-blue-300/50 animate-bounce-in-scale shadow-lg">
-                <span className="text-xl animate-float">✓</span>
-                <span className="text-xs font-bold uppercase tracking-wider text-white">Kent Service Provider</span>
+        <div className="container relative z-10">
+          <div className="max-w-4xl">
+            <div>
+              <div className="inline-flex items-center gap-2 mb-6 px-4 py-2 rounded-full bg-gradient-to-r from-blue-100 to-cyan-100 border border-blue-200/50 animate-bounce-in-scale shadow-lg hover:shadow-xl transition-all">
+                <span className="text-2xl animate-float">✓</span>
+                <span className="text-xs font-bold uppercase tracking-wider text-blue-900">Kent Service Provider</span>
               </div>
-              <h1 className="text-3xl font-black leading-snug mb-3 text-white animate-fade-in-up delay-100">
+              <h1 className="text-4xl md:text-5xl font-black leading-tight mb-4 bg-gradient-to-r from-slate-900 via-blue-800 to-slate-900 bg-clip-text text-transparent animate-fade-in-up delay-100 animate-glow">
                 Kent Water Purifier Service & Repair
               </h1>
-              <p className="text-base text-white/90 mb-4 leading-relaxed animate-fade-in-up delay-200">
+              <p className="text-lg text-slate-600 mb-6 leading-relaxed max-w-2xl animate-fade-in-up delay-200">
                 Expert technicians trained by Kent. Genuine spare parts. Professional installation, repair, and maintenance services for all Kent RO models.
               </p>
 
@@ -91,14 +49,14 @@ export default function Index() {
 
               <div className="flex flex-col sm:flex-row gap-3">
                 <a
-                  href="tel:08047829156"
+                  href="tel:02269621807"
                   className="inline-flex items-center justify-center gap-2 rounded-lg bg-gradient-to-r from-blue-600 to-blue-700 text-white px-6 py-3 font-bold text-sm md:text-base shadow-lg hover:shadow-2xl transition-all hover:scale-110 hover:from-blue-700 hover:to-blue-800 animate-fade-in-up delay-300 relative overflow-hidden group"
                 >
                   <span className="absolute inset-0 bg-white/20 transform -skew-x-12 group-hover:translate-x-full transition-transform duration-500"></span>
-                  <Phone className="h-4 w-4 relative z-10" /> <span className="relative z-10">Call Now: 080-4782-9156</span>
+                  <Phone className="h-4 w-4 relative z-10" /> <span className="relative z-10">Call Now: 022-6962-1807</span>
                 </a>
                 <a
-                  href="https://wa.me/+918047829156"
+                  href="https://wa.me/+912269621807"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center justify-center gap-2 rounded-lg bg-gradient-to-r from-[#25D366] to-[#20BA5A] text-white px-6 py-3 font-bold text-sm md:text-base shadow-lg hover:shadow-2xl transition-all hover:scale-110 animate-fade-in-up delay-400 relative overflow-hidden group"
@@ -108,29 +66,13 @@ export default function Index() {
                   <MessageCircle className="h-4 w-4 relative z-10" /> <span className="relative z-10">WhatsApp Booking</span>
                 </a>
                 <a
-                  href="tel:08047829156"
+                  href="tel:02269621807"
                   className="inline-flex items-center justify-center gap-2 rounded-lg border-2 border-blue-600 text-blue-600 px-6 py-3 font-bold text-sm md:text-base hover:bg-blue-50 transition-all hover:scale-110 hover:shadow-lg animate-fade-in-up delay-500 relative group overflow-hidden"
                 >
                   <span className="absolute inset-0 bg-blue-600 transform scale-x-0 group-hover:scale-x-100 transition-transform origin-left duration-300 -z-10"></span>
                   <Phone className="h-4 w-4 group-hover:text-white relative z-10" /> <span className="group-hover:text-white relative z-10">Book Service Now</span>
                 </a>
               </div>
-            </div>
-
-            {/* Navigation Dots - Bottom Right */}
-            <div className="absolute bottom-6 right-6 md:bottom-8 md:right-8 flex gap-2 justify-center items-center">
-              {karouselImages.map((_, index) => (
-                <button
-                  key={index}
-                  onClick={() => setCurrentImageIndex(index)}
-                  className={`h-3 rounded-full transition-all ${
-                    index === currentImageIndex
-                      ? "bg-white w-8"
-                      : "bg-white/50 w-3 hover:bg-white/75"
-                  }`}
-                  aria-label={`Go to image ${index + 1}`}
-                />
-              ))}
             </div>
           </div>
         </div>
@@ -293,13 +235,13 @@ export default function Index() {
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <a
-              href="tel:08047829156"
+              href="tel:02269621807"
               className="inline-flex items-center justify-center gap-2 rounded-lg bg-white text-primary px-8 py-4 font-bold shadow-lg hover:shadow-xl transition-all hover:scale-110"
             >
-              <Phone className="h-5 w-5 animate-pulse" /> Call Now: 080-4782-9156
+              <Phone className="h-5 w-5 animate-pulse" /> Call Now: 022-6962-1807
             </a>
             <a
-              href="tel:08047829156"
+              href="tel:02269621807"
               className="inline-flex items-center justify-center gap-2 rounded-lg border-2 border-white text-white px-8 py-4 font-bold hover:bg-white/10 transition-colors"
             >
               <Phone className="h-5 w-5" /> Book Service by Call
@@ -364,36 +306,36 @@ const whyChoose = [
 
 const testimonials = [
   {
-    name: "Vikram Reddy",
-    location: "Indiranagar, Bangalore",
+    name: "Rajesh Kumar",
+    location: "HITEC City, Hyderabad",
     rating: 5,
     text: "Excellent service! The technician was well-trained and used genuine Kent parts. Very satisfied with the experience.",
   },
   {
-    name: "Priya Sharma",
-    location: "Koramangala, Bangalore",
+    name: "Priya Singh",
+    location: "Banjara Hills, Hyderabad",
     rating: 5,
     text: "Quick service and transparent pricing. They explained everything clearly before replacing any parts. Highly recommended!",
   },
   {
-    name: "Arjun Krishnan",
-    location: "Whitefield, Bangalore",
+    name: "Amit Patel",
+    location: "Kukatpally, Hyderabad",
     rating: 5,
     text: "Professional and reliable. I have been using their AMC service for 2 years. Best Kent service provider!",
   },
 ];
 
 const serviceAreas = [
-  "Indiranagar",
-  "Koramangala",
-  "Whitefield",
-  "Bellandur",
-  "Marathahalli",
-  "Bannerghatta Road",
-  "JP Nagar",
-  "Malleswaram",
-  "Jayanagar",
-  "Benson Town",
-  "Rammurthy Nagar",
-  "Bangalore",
+  "HITEC City",
+  "Banjara Hills",
+  "Kondapur",
+  "Gachibowli",
+  "Jubilee Hills",
+  "Madhapur",
+  "Secunderabad",
+  "Kukatpally",
+  "Uppal",
+  "Lingampalli",
+  "Ameerpet",
+  "Hyderabad",
 ];

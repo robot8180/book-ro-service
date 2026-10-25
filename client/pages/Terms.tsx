@@ -30,7 +30,7 @@ export default function Terms() {
         <p className="mt-3 text-sm text-muted-foreground">We may update these terms from time to time. We will post updates on our website; your continued use of services constitutes acceptance of the updated terms.</p>
 
         <h2 className="mt-6 text-xl font-semibold">Contact</h2>
-        <p className="mt-3 text-sm text-muted-foreground">For questions about these Terms, contact us at <a href="mailto:support@waterpurifierblr.com" className="text-primary">support@waterpurifierblr.com</a> or call <a href="tel:+918047829156" className="text-primary">+91 80 4782 9156</a>.</p>
+        <p className="mt-3 text-sm text-muted-foreground">For questions about these Terms, contact us at <a href="mailto:info@bookroservice.com" className="text-primary">info@bookroservice.com</a> or call <a href="tel:+912269621807" className="text-primary">+91 2269621807</a>.</p>
       </div>
     </section>
   );

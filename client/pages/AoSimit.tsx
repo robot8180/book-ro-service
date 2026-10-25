@@ -49,14 +49,14 @@ export default function AoSimit() {
 
               <div className="flex flex-col sm:flex-row gap-3">
                 <a
-                  href="tel:08047829156"
+                  href="tel:02269621807"
                   className="inline-flex items-center justify-center gap-2 rounded-lg bg-gradient-to-r from-blue-600 to-blue-700 text-white px-6 py-3 font-bold text-sm md:text-base shadow-lg hover:shadow-2xl transition-all hover:scale-110 hover:from-blue-700 hover:to-blue-800 animate-fade-in-up delay-300 relative overflow-hidden group"
                 >
                   <span className="absolute inset-0 bg-white/20 transform -skew-x-12 group-hover:translate-x-full transition-transform duration-500"></span>
-                  <Phone className="h-4 w-4 relative z-10" /> <span className="relative z-10">Call Now: 080-4782-9156</span>
+                  <Phone className="h-4 w-4 relative z-10" /> <span className="relative z-10">Call Now: 022-6962-1807</span>
                 </a>
                 <a
-                  href="https://wa.me/+918047829156"
+                  href="https://wa.me/+912269621807"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center justify-center gap-2 rounded-lg bg-gradient-to-r from-[#25D366] to-[#20BA5A] text-white px-6 py-3 font-bold text-sm md:text-base shadow-lg hover:shadow-2xl transition-all hover:scale-110 animate-fade-in-up delay-400 relative overflow-hidden group"
@@ -66,7 +66,7 @@ export default function AoSimit() {
                   <MessageCircle className="h-4 w-4 relative z-10" /> <span className="relative z-10">WhatsApp Booking</span>
                 </a>
                 <a
-                  href="tel:08047829156"
+                  href="tel:02269621807"
                   className="inline-flex items-center justify-center gap-2 rounded-lg border-2 border-blue-600 text-blue-600 px-6 py-3 font-bold text-sm md:text-base hover:bg-blue-50 transition-all hover:scale-110 hover:shadow-lg animate-fade-in-up delay-500 relative group overflow-hidden"
                 >
                   <span className="absolute inset-0 bg-blue-600 transform scale-x-0 group-hover:scale-x-100 transition-transform origin-left duration-300 -z-10"></span>
@@ -235,13 +235,13 @@ export default function AoSimit() {
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <a
-              href="tel:08047829156"
+              href="tel:02269621807"
               className="inline-flex items-center justify-center gap-2 rounded-lg bg-white text-primary px-8 py-4 font-bold shadow-lg hover:shadow-xl transition-all hover:scale-110"
             >
-              <Phone className="h-5 w-5 animate-pulse" /> Call Now: 080-4782-9156
+              <Phone className="h-5 w-5 animate-pulse" /> Call Now: 022-6962-1807
             </a>
             <a
-              href="tel:08047829156"
+              href="tel:02269621807"
               className="inline-flex items-center justify-center gap-2 rounded-lg border-2 border-white text-white px-8 py-4 font-bold hover:bg-white/10 transition-colors"
             >
               <Phone className="h-5 w-5" /> Book Service by Call
@@ -306,36 +306,36 @@ const whyChoose = [
 
 const testimonials = [
   {
-    name: "Vikram Reddy",
-    location: "Indiranagar, Bangalore",
+    name: "Rajesh Kumar",
+    location: "HITEC City, Hyderabad",
     rating: 5,
     text: "Excellent service! The technician was well-trained and used genuine AO Simit parts. Very satisfied with the experience.",
   },
   {
-    name: "Priya Sharma",
-    location: "Koramangala, Bangalore",
+    name: "Priya Singh",
+    location: "Banjara Hills, Hyderabad",
     rating: 5,
     text: "Quick service and transparent pricing. They explained everything clearly before replacing any parts. Highly recommended!",
   },
   {
-    name: "Arjun Krishnan",
-    location: "Whitefield, Bangalore",
+    name: "Amit Patel",
+    location: "Kukatpally, Hyderabad",
     rating: 5,
     text: "Professional and reliable. I have been using their AMC service for 2 years. Best AO Simit service provider!",
   },
 ];
 
 const serviceAreas = [
-  "Indiranagar",
-  "Koramangala",
-  "Whitefield",
-  "Bellandur",
-  "Marathahalli",
-  "Bannerghatta Road",
-  "JP Nagar",
-  "Malleswaram",
-  "Jayanagar",
-  "Benson Town",
-  "Rammurthy Nagar",
-  "Bangalore",
+  "HITEC City",
+  "Banjara Hills",
+  "Kondapur",
+  "Gachibowli",
+  "Jubilee Hills",
+  "Madhapur",
+  "Secunderabad",
+  "Kukatpally",
+  "Uppal",
+  "Lingampalli",
+  "Ameerpet",
+  "Hyderabad",
 ];
