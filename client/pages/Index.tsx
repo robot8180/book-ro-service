@@ -32,16 +32,16 @@ export default function Index() {
             </ul>
             <div className="mt-8 flex flex-wrap gap-3">
               <a
-                href="tel:18005321688"
+                href="tel:08088275348"
                 className="inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3 font-semibold text-primary-foreground shadow hover:bg-primary/90"
               >
                 <Phone className="h-5 w-5" /> Book/Call Now
               </a>
               <a
-                href="tel:18005321688"
+                href="tel:08088275348"
                 className="inline-flex items-center gap-2 rounded-full border border-primary px-6 py-3 font-semibold text-primary hover:bg-primary/5"
               >
-                For Booking Call 18005321688
+                For Booking Call 08088275348
               </a>
             </div>
           </div>
@@ -125,7 +125,7 @@ export default function Index() {
           ))}
         </div>
         <div className="mt-10 text-center">
-          <a href="tel:18005321688" className="rounded-full bg-accent px-8 py-3 font-semibold text-white shadow hover:bg-accent/90">
+          <a href="tel:08088275348" className="rounded-full bg-accent px-8 py-3 font-semibold text-white shadow hover:bg-accent/90">
             Call to Subscribe
           </a>
         </div>
