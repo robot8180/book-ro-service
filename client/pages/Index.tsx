@@ -1,4 +1,5 @@
 import { CheckCircle2, Droplet, Wrench, ShieldCheck, BadgePercent, WrenchIcon, Hammer, Cog, Phone } from "lucide-react";
+import ReviewsSection from "@/components/site/ReviewsSection";
 
 const Bullet = ({ children }: { children: React.ReactNode }) => (
   <li className="flex items-start gap-3">
@@ -88,7 +89,7 @@ export default function Index() {
         <div className="container">
           <h2 className="text-center text-3xl font-extrabold tracking-tight md:text-4xl">Why Choose us?</h2>
           <p className="mx-auto mt-4 max-w-3xl text-center text-muted-foreground">
-            Home Water Purifier Service Center stands out in Hyderabad for transparent pricing, trained technicians and
+            Home Water Purifier Service Center stands out in Bangalore for transparent pricing, trained technicians and
             quick doorstep service.
           </p>
           <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
@@ -104,6 +105,8 @@ export default function Index() {
           </div>
         </div>
       </section>
+
+      <ReviewsSection />
 
       {/* Plans summary */}
       <section className="container py-16 md:py-24">
@@ -165,7 +168,7 @@ const why = [
   { title: "Unmatched Professional Service", subtitle: "Specially trained technicians at affordable price", icon: <Wrench className="h-6 w-6" /> },
   { title: "Transparent Charges", subtitle: "Approve before any part replacement", icon: <ShieldCheck className="h-6 w-6" /> },
   { title: "Affordable AMCs", subtitle: "Save with regular and timely service", icon: <BadgePercent className="h-6 w-6" /> },
-  { title: "16+ Years Experience", subtitle: "Installed 47,000+ RO in Hyderabad", icon: <Cog className="h-6 w-6" /> },
+  { title: "16+ Years Experience", subtitle: "Installed 47,000+ RO in Bangalore", icon: <Cog className="h-6 w-6" /> },
 ];
 
 const plans = [
