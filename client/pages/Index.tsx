@@ -1,341 +1,171 @@
-import { CheckCircle2, Shield, Zap, Users, MapPin, Phone, Star, MessageCircle } from "lucide-react";
-import React, { useState, useEffect } from "react";
+import { CheckCircle2, Droplet, Wrench, ShieldCheck, BadgePercent, WrenchIcon, Hammer, Cog, Phone } from "lucide-react";
 
-const Bullet = ({ children, className = "" }: { children: React.ReactNode; className?: string }) => (
-  <li className={`flex items-start gap-2 ${className}`}>
-    <CheckCircle2 className="mt-0.5 h-4 w-4 text-blue-600 flex-shrink-0" />
-    <span className="text-sm md:text-base text-slate-700 font-medium">{children}</span>
+const Bullet = ({ children }: { children: React.ReactNode }) => (
+  <li className="flex items-start gap-3">
+    <CheckCircle2 className="mt-0.5 h-5 w-5 text-green-600" />
+    <span>{children}</span>
   </li>
 );
 
 export default function Index() {
-  const [scrollY, setScrollY] = useState(0);
-
-  useEffect(() => {
-    const handleScroll = () => setScrollY(window.scrollY);
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
-
   return (
-    <div className="min-h-screen bg-gradient-to-b from-white via-primary/5 to-white">
-      {/* Hero Section */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-white via-blue-50 to-slate-50 text-foreground py-8 md:py-12">
-        <div className="absolute inset-0 pointer-events-none overflow-hidden">
-          <div className="absolute -top-40 -right-40 w-80 h-80 bg-blue-200/30 rounded-full blur-3xl animate-float"></div>
-          <div className="absolute -bottom-40 -left-40 w-96 h-96 bg-cyan-200/20 rounded-full blur-3xl" style={{ animation: 'float 4s ease-in-out infinite', animationDelay: '1s' }}></div>
-          <div className="absolute top-1/3 right-1/4 w-72 h-72 bg-accent/15 rounded-full blur-2xl" style={{ animation: 'float 3.5s ease-in-out infinite', animationDelay: '0.5s' }}></div>
-        </div>
-        <div className="container relative z-10">
-          <div className="max-w-4xl">
-            <div>
-              <div className="inline-flex items-center gap-2 mb-6 px-4 py-2 rounded-full bg-gradient-to-r from-blue-100 to-cyan-100 border border-blue-200/50 animate-bounce-in-scale shadow-lg hover:shadow-xl transition-all">
-                <span className="text-2xl animate-float">✓</span>
-                <span className="text-xs font-bold uppercase tracking-wider text-blue-900">Kent Service Provider</span>
-              </div>
-              <h1 className="text-4xl md:text-5xl font-black leading-tight mb-4 bg-gradient-to-r from-slate-900 via-blue-800 to-slate-900 bg-clip-text text-transparent animate-fade-in-up delay-100 animate-glow">
-                Kent Water Purifier Service & Repair
-              </h1>
-              <p className="text-lg text-slate-600 mb-6 leading-relaxed max-w-2xl animate-fade-in-up delay-200">
-                Expert technicians trained by Kent. Genuine spare parts. Professional installation, repair, and maintenance services for all Kent RO models.
-              </p>
-
-              <ul className="space-y-2 mb-6">
-                <Bullet className="animate-fade-in-up delay-300">Certified Kent Technicians</Bullet>
-                <Bullet className="animate-fade-in-up delay-400">Genuine Spare Parts Only</Bullet>
-                <Bullet className="animate-fade-in-up delay-500">Same-Day Service Available</Bullet>
-                <Bullet className="animate-fade-in-up delay-600">24/7 Customer Support</Bullet>
-              </ul>
-
-              <div className="flex flex-col sm:flex-row gap-3">
-                <a
-                  href="tel:02269621807"
-                  className="inline-flex items-center justify-center gap-2 rounded-lg bg-gradient-to-r from-blue-600 to-blue-700 text-white px-6 py-3 font-bold text-sm md:text-base shadow-lg hover:shadow-2xl transition-all hover:scale-110 hover:from-blue-700 hover:to-blue-800 animate-fade-in-up delay-300 relative overflow-hidden group"
-                >
-                  <span className="absolute inset-0 bg-white/20 transform -skew-x-12 group-hover:translate-x-full transition-transform duration-500"></span>
-                  <Phone className="h-4 w-4 relative z-10" /> <span className="relative z-10">Call Now: 022-6962-1807</span>
-                </a>
-                <a
-                  href="https://wa.me/+912269621807"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-2 rounded-lg bg-gradient-to-r from-[#25D366] to-[#20BA5A] text-white px-6 py-3 font-bold text-sm md:text-base shadow-lg hover:shadow-2xl transition-all hover:scale-110 animate-fade-in-up delay-400 relative overflow-hidden group"
-                  style={{ animation: 'fadeInUp 0.8s ease-out 0.4s forwards, pulse 2s cubic-bezier(0.4, 0, 0.6, 1) 0.4s infinite' }}
-                >
-                  <span className="absolute inset-0 bg-white/20 transform -skew-x-12 group-hover:translate-x-full transition-transform duration-500"></span>
-                  <MessageCircle className="h-4 w-4 relative z-10" /> <span className="relative z-10">WhatsApp Booking</span>
-                </a>
-                <a
-                  href="tel:02269621807"
-                  className="inline-flex items-center justify-center gap-2 rounded-lg border-2 border-blue-600 text-blue-600 px-6 py-3 font-bold text-sm md:text-base hover:bg-blue-50 transition-all hover:scale-110 hover:shadow-lg animate-fade-in-up delay-500 relative group overflow-hidden"
-                >
-                  <span className="absolute inset-0 bg-blue-600 transform scale-x-0 group-hover:scale-x-100 transition-transform origin-left duration-300 -z-10"></span>
-                  <Phone className="h-4 w-4 group-hover:text-white relative z-10" /> <span className="group-hover:text-white relative z-10">Book Service Now</span>
-                </a>
-              </div>
+    <div>
+      {/* Hero */}
+      <section className="relative">
+        <div className="container grid gap-10 py-14 md:grid-cols-2 md:items-center">
+          <div>
+            <p className="text-sm font-semibold text-accent">at Just</p>
+            <h1 className="mt-2 text-4xl font-extrabold tracking-tight md:text-5xl">
+              Get <span className="text-primary">RO Service Technician</span>
+              <br /> at Your Doorstep
+            </h1>
+            <div className="mt-3 flex items-baseline gap-3 text-2xl font-black">
+              <span className="line-through text-muted-foreground/60">₹ 399</span>
+              <span className="text-accent">₹ 299*</span>
             </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Professional Banner Image */}
-      <section className="bg-white py-8 md:py-12">
-        <div className="container">
-          <div className="rounded-3xl overflow-hidden shadow-xl">
-            <img
-              src="https://cdn.builder.io/api/v1/image/assets%2F149006f4100f464682006e677a9bbb4c%2Fd303187ed0384aeeab05873b2b3e6c5f?format=webp&width=800"
-              alt="NEXT-GEN RO Water Purifiers - Kent Water Purifier Service"
-              className="w-full h-auto object-cover"
-            />
-          </div>
-        </div>
-      </section>
-
-      {/* Trust Badges */}
-      <section className="bg-primary/10 py-8">
-        <div className="container">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
-            <div className="text-center">
-              <div className="text-3xl font-bold text-primary mb-2">500+</div>
-              <p className="text-sm text-muted-foreground">Services Done</p>
-            </div>
-            <div className="text-center">
-              <div className="text-3xl font-bold text-primary mb-2">2K+</div>
-              <p className="text-sm text-muted-foreground">Happy Customers</p>
-            </div>
-            <div className="text-center">
-              <div className="text-3xl font-bold text-primary mb-2">16+</div>
-              <p className="text-sm text-muted-foreground">Years Experience</p>
-            </div>
-            <div className="text-center">
-              <div className="text-3xl font-bold text-primary mb-2">24/7</div>
-              <p className="text-sm text-muted-foreground">Support Available</p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Kent Services */}
-      <section className="py-12 md:py-16 bg-gradient-to-b from-primary/5 to-white">
-        <div className="container">
-          <div className="text-center mb-12">
-            <h2 className="text-3xl md:text-4xl font-extrabold text-foreground mb-3">
-              Our Kent Water Purifier Services
-            </h2>
-            <p className="text-lg text-muted-foreground">
-              Complete solutions for all your Kent RO water purifier needs
-            </p>
-          </div>
-
-          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-5">
-            {services.map((service) => (
-              <div
-                key={service.title}
-                className="group rounded-xl bg-white border border-primary/20 p-6 hover:shadow-lg hover:border-primary/40 transition-all hover:-translate-y-1"
+            <ul className="mt-6 space-y-3 text-base">
+              <Bullet>Includes Full Water Purifier Checkup</Bullet>
+              <Bullet>Service & spare part charges extra as per rate card</Bullet>
+              <Bullet>Save Up To 50% on Annual Maintenance (AMC)</Bullet>
+              <Bullet>Branded & Non-Branded RO Authentic Service</Bullet>
+              <Bullet>Installation, Repair & Relocation Services</Bullet>
+            </ul>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <a
+                href="tel:18005321688"
+                className="inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3 font-semibold text-primary-foreground shadow hover:bg-primary/90"
               >
-                <div className="inline-flex h-12 w-12 items-center justify-center rounded-lg bg-primary/10 text-primary group-hover:bg-primary/20 transition-colors mb-4">
-                  {service.icon}
-                </div>
-                <h3 className="font-bold text-foreground mb-2">{service.title}</h3>
-                <p className="text-sm text-muted-foreground">{service.description}</p>
-              </div>
-            ))}
+                <Phone className="h-5 w-5" /> Book/Call Now
+              </a>
+              <a
+                href="tel:18005321688"
+                className="inline-flex items-center gap-2 rounded-full border border-primary px-6 py-3 font-semibold text-primary hover:bg-primary/5"
+              >
+                For Booking Call 18005321688
+              </a>
+            </div>
+          </div>
+          <div className="relative">
+            <div className="aspect-[4/3] w-full rounded-2xl bg-gradient-to-br from-blue-100 via-white to-blue-50 ring-1 ring-border" />
+            <div className="pointer-events-none absolute -right-2 -top-3 hidden select-none md:block">
+              <span className="rotate-12 text-2xl font-bold text-sky-600">Stay Healthy</span>
+            </div>
+          </div>
+        </div>
+        <div className="bg-primary/90 text-primary-foreground">
+          <div className="container grid gap-6 py-4 md:grid-cols-3">
+            <Feature icon={<BadgePercent />} title="Save More" subtitle="on AMC Package" />
+            <Feature icon={<WrenchIcon />} title="RO Installation" subtitle="Maintenance, Repair, Service" />
+            <Feature icon={<ShieldCheck />} title="Specially Trained" subtitle="Technicians" />
           </div>
         </div>
       </section>
 
-      {/* Why Choose Us */}
-      <section className="py-12 md:py-16 bg-white">
+      {/* Problems */}
+      <section className="container py-16 md:py-24">
+        <h2 className="text-center text-3xl font-extrabold tracking-tight text-primary md:text-4xl">
+          Facing the Below Problems?
+        </h2>
+        <div className="mx-auto mt-10 grid max-w-5xl grid-cols-1 gap-8 sm:grid-cols-2">
+          {problems.map((p) => (
+            <div key={p.title} className="flex items-start gap-4 rounded-xl bg-white p-5 shadow-sm ring-1 ring-border">
+              <Droplet className="h-6 w-6 text-accent" />
+              <div>
+                <h3 className="font-semibold text-foreground">{p.title}</h3>
+                <p className="text-sm text-muted-foreground">{p.subtitle}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Why choose us */}
+      <section className="bg-muted/30 py-16 md:py-24">
         <div className="container">
-          <div className="text-center mb-12">
-            <h2 className="text-3xl md:text-4xl font-extrabold text-foreground mb-3">
-              Why Choose Our Kent Service?
-            </h2>
-            <p className="text-lg text-muted-foreground">
-              Trust, quality, and professional expertise
-            </p>
-          </div>
-
-          <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-4">
-            {whyChoose.map((reason) => (
-              <div key={reason.title} className="rounded-xl bg-gradient-to-br from-primary/10 to-primary/5 p-8 border border-primary/20">
-                <div className="inline-flex h-14 w-14 items-center justify-center rounded-lg bg-primary text-white mb-4">
-                  {reason.icon}
-                </div>
-                <h3 className="text-lg font-bold text-foreground mb-3">{reason.title}</h3>
-                <p className="text-muted-foreground text-sm leading-relaxed">{reason.description}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Testimonials */}
-      <section className="py-12 md:py-16 bg-gradient-to-b from-primary/5 to-white">
-        <div className="container">
-          <div className="text-center mb-12">
-            <h2 className="text-3xl md:text-4xl font-extrabold text-foreground mb-3">
-              What Our Customers Say
-            </h2>
-            <p className="text-lg text-muted-foreground">
-              Real feedback from happy Kent RO customers
-            </p>
-          </div>
-
-          <div className="grid gap-6 md:grid-cols-3">
-            {testimonials.map((testimonial) => (
-              <div key={testimonial.name} className="bg-white rounded-xl p-6 border border-primary/10 shadow-sm hover:shadow-md transition-shadow">
-                <div className="flex gap-1 mb-4">
-                  {[...Array(testimonial.rating)].map((_, i) => (
-                    <Star key={i} className="h-4 w-4 fill-yellow-400 text-yellow-400" />
-                  ))}
-                </div>
-                <p className="text-foreground mb-4 italic">"{testimonial.text}"</p>
-                <div>
-                  <p className="font-bold text-foreground">{testimonial.name}</p>
-                  <p className="text-sm text-muted-foreground">{testimonial.location}</p>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Service Areas */}
-      <section className="py-12 md:py-16 bg-white">
-        <div className="container">
-          <div className="text-center mb-12">
-            <h2 className="text-3xl md:text-4xl font-extrabold text-foreground mb-3">
-              Our Service Areas
-            </h2>
-            <p className="text-lg text-muted-foreground">
-              Serving these regions with dedicated Kent technicians
-            </p>
-          </div>
-
-          <div className="grid gap-4 md:grid-cols-3">
-            {serviceAreas.map((area) => (
-              <div key={area} className="flex items-center gap-3 p-4 rounded-lg bg-primary/5 border border-primary/20">
-                <MapPin className="h-5 w-5 text-primary flex-shrink-0" />
-                <span className="font-semibold text-foreground">{area}</span>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Final CTA */}
-      <section className="py-12 md:py-16 bg-primary text-white">
-        <div className="container text-center">
-          <h2 className="text-3xl md:text-4xl font-extrabold mb-6">
-            Schedule Your Kent RO Service Today
-          </h2>
-          <p className="text-lg text-white/90 mb-8 max-w-2xl mx-auto">
-            Professional installation, repair, and maintenance by certified Kent technicians. Book your service now and enjoy clean, safe drinking water.
+          <h2 className="text-center text-3xl font-extrabold tracking-tight md:text-4xl">Why Choose us?</h2>
+          <p className="mx-auto mt-4 max-w-3xl text-center text-muted-foreground">
+            Home Water Purifier Service Center stands out in Hyderabad for transparent pricing, trained technicians and
+            quick doorstep service.
           </p>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <a
-              href="tel:02269621807"
-              className="inline-flex items-center justify-center gap-2 rounded-lg bg-white text-primary px-8 py-4 font-bold shadow-lg hover:shadow-xl transition-all hover:scale-110"
-            >
-              <Phone className="h-5 w-5 animate-pulse" /> Call Now: 022-6962-1807
-            </a>
-            <a
-              href="tel:02269621807"
-              className="inline-flex items-center justify-center gap-2 rounded-lg border-2 border-white text-white px-8 py-4 font-bold hover:bg-white/10 transition-colors"
-            >
-              <Phone className="h-5 w-5" /> Book Service by Call
-            </a>
+          <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            {why.map((w) => (
+              <div key={w.title} className="rounded-2xl bg-white p-6 shadow-sm ring-1 ring-border">
+                <div className="mb-4 inline-flex h-12 w-12 items-center justify-center rounded-full bg-primary/10 text-primary">
+                  {w.icon}
+                </div>
+                <h3 className="font-semibold">{w.title}</h3>
+                <p className="mt-1 text-sm text-muted-foreground">{w.subtitle}</p>
+              </div>
+            ))}
           </div>
+        </div>
+      </section>
+
+      {/* Plans summary */}
+      <section className="container py-16 md:py-24">
+        <h2 className="text-center text-3xl font-extrabold tracking-tight md:text-4xl">Subscription Plans</h2>
+        <p className="mx-auto mt-4 max-w-2xl text-center text-muted-foreground">
+          Pick a plan that matches your family size. Save with our AMCs and keep water pure year-round.
+        </p>
+        <div className="mx-auto mt-10 grid max-w-6xl gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {plans.map((pl) => (
+            <div key={pl.name} className="rounded-2xl bg-white p-6 shadow-sm ring-1 ring-border">
+              <div className="flex items-baseline justify-between">
+                <h3 className="text-lg font-semibold">{pl.name}</h3>
+                <div className="text-2xl font-extrabold text-accent">{pl.price}</div>
+              </div>
+              <ul className="mt-4 space-y-2 text-sm">
+                {pl.coverage.map((c) => (
+                  <li key={c} className="flex items-start gap-2">
+                    <CheckCircle2 className="mt-0.5 h-4 w-4 text-green-600" /> {c}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+        <div className="mt-10 text-center">
+          <a href="tel:18005321688" className="rounded-full bg-accent px-8 py-3 font-semibold text-white shadow hover:bg-accent/90">
+            Call to Subscribe
+          </a>
         </div>
       </section>
     </div>
   );
 }
 
-const services = [
-  {
-    title: "RO Installation",
-    description: "Professional Kent RO installation by certified technicians",
-    icon: <Zap className="h-6 w-6" />,
-  },
-  {
-    title: "RO Repair",
-    description: "Quick repair for Kent RO issues and malfunctions",
-    icon: <Shield className="h-6 w-6" />,
-  },
-  {
-    title: "Annual Maintenance",
-    description: "Regular AMC plans for optimal RO performance",
-    icon: <CheckCircle2 className="h-6 w-6" />,
-  },
-  {
-    title: "Filter/Membrane Change",
-    description: "Genuine Kent spare parts replacement",
-    icon: <Zap className="h-6 w-6" />,
-  },
-  {
-    title: "General Servicing",
-    description: "Complete RO system health check and servicing",
-    icon: <Users className="h-6 w-6" />,
-  },
+function Feature({ icon, title, subtitle }: { icon: React.ReactNode; title: string; subtitle: string }) {
+  return (
+    <div className="flex items-center gap-4">
+      <div className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-primary-foreground/15 text-primary-foreground">
+        {icon}
+      </div>
+      <div>
+        <div className="text-sm font-semibold">{title}</div>
+        <div className="text-xs opacity-90">{subtitle}</div>
+      </div>
+    </div>
+  );
+}
+
+const problems = [
+  { title: "RO Making Beep Sound", subtitle: "Service or part replacement may be required" },
+  { title: "LCD Indicators Not Displayed", subtitle: "Check electricals and sensors" },
+  { title: "TDS Level Increased", subtitle: "Membrane or filters may need service" },
+  { title: "Less or No Water", subtitle: "Low flow or tank not filling" },
+  { title: "Water Leakage / Bad Taste", subtitle: "Pipes, fittings or filters issue" },
+  { title: "Vibrations or Noise", subtitle: "Pump or mounting check" },
 ];
 
-const whyChoose = [
-  {
-    title: "Fast Service",
-    description: "Same-day service available. Technician reaches within 2 hours of booking.",
-    icon: <Zap className="h-6 w-6" />,
-  },
-  {
-    title: "Trained Technicians",
-    description: "Certified by Kent with 10+ years of experience in RO service and repair.",
-    icon: <Users className="h-6 w-6" />,
-  },
-  {
-    title: "Genuine Spare Parts",
-    description: "100% original Kent spare parts with warranty guarantee.",
-    icon: <Shield className="h-6 w-6" />,
-  },
-  {
-    title: "Professional Support",
-    description: "Individual Kent service provider with verified warranty coverage and expert assistance.",
-    icon: <CheckCircle2 className="h-6 w-6" />,
-  },
+const why = [
+  { title: "Unmatched Professional Service", subtitle: "Specially trained technicians at affordable price", icon: <Wrench className="h-6 w-6" /> },
+  { title: "Transparent Charges", subtitle: "Approve before any part replacement", icon: <ShieldCheck className="h-6 w-6" /> },
+  { title: "Affordable AMCs", subtitle: "Save with regular and timely service", icon: <BadgePercent className="h-6 w-6" /> },
+  { title: "16+ Years Experience", subtitle: "Installed 47,000+ RO in Hyderabad", icon: <Cog className="h-6 w-6" /> },
 ];
 
-const testimonials = [
-  {
-    name: "Rajesh Kumar",
-    location: "HITEC City, Hyderabad",
-    rating: 5,
-    text: "Excellent service! The technician was well-trained and used genuine Kent parts. Very satisfied with the experience.",
-  },
-  {
-    name: "Priya Singh",
-    location: "Banjara Hills, Hyderabad",
-    rating: 5,
-    text: "Quick service and transparent pricing. They explained everything clearly before replacing any parts. Highly recommended!",
-  },
-  {
-    name: "Amit Patel",
-    location: "Kukatpally, Hyderabad",
-    rating: 5,
-    text: "Professional and reliable. I have been using their AMC service for 2 years. Best Kent service provider!",
-  },
-];
-
-const serviceAreas = [
-  "HITEC City",
-  "Banjara Hills",
-  "Kondapur",
-  "Gachibowli",
-  "Jubilee Hills",
-  "Madhapur",
-  "Secunderabad",
-  "Kukatpally",
-  "Uppal",
-  "Lingampalli",
-  "Ameerpet",
-  "Hyderabad",
+const plans = [
+  { name: "AMC Basic", price: "Rs. 999", coverage: ["Includes Service", "Filter (Not Covered)", "Membrane (Not Covered)", "Electrical Parts (Not Covered)"] },
+  { name: "AMC Standard", price: "Rs. 2500", coverage: ["Includes Service", "Electrical Parts Covered", "Filter (Not Covered)", "Membrane (Not Covered)"] },
+  { name: "AMC Comprehensive", price: "Rs. 6000", coverage: ["Includes Service", "Filter Covered", "Electrical Parts Covered", "Membrane Covered", "Faulty Parts Covered"] },
 ];
