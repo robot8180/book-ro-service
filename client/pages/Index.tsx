@@ -48,8 +48,8 @@ export default function Index() {
           </div>
           <div className="relative">
             <img
-              src="https://cdn.builder.io/api/v1/image/assets%2F149006f4100f464682006e677a9bbb4c%2F2b0db160a83b4c05a75ba4f7a59d0b47?format=webp&width=800&height=1200"
-              alt="Kent RO water purifiers"
+              src="https://cdn.builder.io/api/v1/image/assets%2F149006f4100f464682006e677a9bbb4c%2F1976d28e5132426dabb99d99c3b59a06?format=webp&width=800&height=1200"
+              alt="RO water purifiers"
               className="w-full h-auto"
             />
             <div className="pointer-events-none absolute -right-2 -top-3 hidden select-none md:block">
