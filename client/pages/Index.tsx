@@ -12,7 +12,13 @@ export default function Index() {
   return (
     <div>
       {/* Hero */}
-      <section className="relative">
+      <section
+        className="relative bg-cover bg-center"
+        style={{
+          backgroundImage:
+            "linear-gradient(rgba(255,255,255,0.88), rgba(255,255,255,0.88)), url('https://24x7roservice.co.in/images/water-bg.jpg')",
+        }}
+      >
         <div className="container grid gap-10 py-14 md:grid-cols-2 md:items-center">
           <div>
             <p className="text-sm font-semibold text-accent">at Just</p>
