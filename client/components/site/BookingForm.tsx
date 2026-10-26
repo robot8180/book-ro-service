@@ -1,5 +1,10 @@
 import React, { useState } from "react";
-import { Phone, MapPin, Wrench } from "lucide-react";
+import { Phone, MapPin, Wrench, User, CalendarCheck } from "lucide-react";
+
+const fieldClass =
+  "w-full h-12 rounded-xl border border-border bg-muted/30 px-4 text-base outline-none transition focus:border-primary focus:bg-white focus:ring-2 focus:ring-primary/30";
+
+const labelClass = "mb-2 flex items-center gap-2 text-sm font-semibold text-foreground";
 
 export default function BookingForm() {
   const [formData, setFormData] = useState({
@@ -21,85 +26,99 @@ export default function BookingForm() {
   };
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-4 bg-white rounded-2xl p-6 md:p-8 shadow-lg border border-primary/10">
-      <h3 className="text-xl md:text-2xl font-bold text-foreground mb-6">Quick Booking</h3>
-
-      <div>
-        <label className="block text-sm font-semibold text-foreground mb-2">Your Name</label>
-        <input
-          type="text"
-          name="name"
-          value={formData.name}
-          onChange={handleChange}
-          placeholder="Enter your name"
-          className="w-full px-4 py-3 rounded-lg border border-border focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition"
-          required
-        />
+    <form
+      onSubmit={handleSubmit}
+      className="overflow-hidden rounded-3xl border border-primary/10 bg-white shadow-xl"
+    >
+      <div className="bg-gradient-to-r from-primary to-sky-500 px-6 py-6 text-white md:px-8">
+        <div className="flex items-center gap-3">
+          <CalendarCheck className="h-7 w-7" />
+          <h3 className="text-xl font-extrabold md:text-2xl">Quick Booking</h3>
+        </div>
+        <p className="mt-1 text-sm text-white/90">Fill in your details and we will get back to you fast.</p>
       </div>
 
-      <div>
-        <label className="block text-sm font-semibold text-foreground mb-2">
-          <Phone className="inline h-4 w-4 mr-2" />
-          Phone Number
-        </label>
-        <input
-          type="tel"
-          name="phone"
-          value={formData.phone}
-          onChange={handleChange}
-          placeholder="+91"
-          className="w-full px-4 py-3 rounded-lg border border-border focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition"
-          required
-        />
-      </div>
+      <div className="space-y-5 p-6 md:p-8">
+        <div className="grid gap-5 md:grid-cols-2">
+          <div>
+            <label className={labelClass}>
+              <User className="h-4 w-4 text-primary" />
+              Your Name
+            </label>
+            <input
+              type="text"
+              name="name"
+              value={formData.name}
+              onChange={handleChange}
+              placeholder="Enter your name"
+              className={fieldClass}
+              required
+            />
+          </div>
 
-      <div>
-        <label className="block text-sm font-semibold text-foreground mb-2">
-          <MapPin className="inline h-4 w-4 mr-2" />
-          Service Location
-        </label>
-        <input
-          type="text"
-          name="location"
-          value={formData.location}
-          onChange={handleChange}
-          placeholder="Area / Locality"
-          className="w-full px-4 py-3 rounded-lg border border-border focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition"
-          required
-        />
-      </div>
+          <div>
+            <label className={labelClass}>
+              <Phone className="h-4 w-4 text-primary" />
+              Phone Number
+            </label>
+            <input
+              type="tel"
+              name="phone"
+              value={formData.phone}
+              onChange={handleChange}
+              placeholder="+91"
+              className={fieldClass}
+              required
+            />
+          </div>
 
-      <div>
-        <label className="block text-sm font-semibold text-foreground mb-2">
-          <Wrench className="inline h-4 w-4 mr-2" />
-          Service Type
-        </label>
-        <select
-          name="issue"
-          value={formData.issue}
-          onChange={handleChange}
-          className="w-full px-4 py-3 rounded-lg border border-border focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition"
-          required
+          <div>
+            <label className={labelClass}>
+              <MapPin className="h-4 w-4 text-primary" />
+              Service Location
+            </label>
+            <input
+              type="text"
+              name="location"
+              value={formData.location}
+              onChange={handleChange}
+              placeholder="Area / Locality"
+              className={fieldClass}
+              required
+            />
+          </div>
+
+          <div>
+            <label className={labelClass}>
+              <Wrench className="h-4 w-4 text-primary" />
+              Service Type
+            </label>
+            <select
+              name="issue"
+              value={formData.issue}
+              onChange={handleChange}
+              className={fieldClass}
+              required
+            >
+              <option value="">Select service type</option>
+              <option value="Installation">RO Installation</option>
+              <option value="Repair">RO Repair</option>
+              <option value="AMC">Annual Maintenance (AMC)</option>
+              <option value="Filter Change">Filter/Membrane Change</option>
+              <option value="RO Servicing">General Servicing</option>
+            </select>
+          </div>
+        </div>
+
+        <button
+          type="submit"
+          className="w-full rounded-xl bg-accent py-3.5 text-base font-bold text-white shadow-lg transition-all duration-300 hover:bg-accent/90 hover:shadow-xl active:scale-[0.98]"
         >
-          <option value="">Select service type</option>
-          <option value="Installation">RO Installation</option>
-          <option value="Repair">RO Repair</option>
-          <option value="AMC">Annual Maintenance (AMC)</option>
-          <option value="Filter Change">Filter/Membrane Change</option>
-          <option value="RO Servicing">General Servicing</option>
-        </select>
+          Book Service Now
+        </button>
+
+        <p className="text-center text-xs text-muted-foreground">Our technician will call you within 2 hours</p>
       </div>
-
-      <button
-        type="submit"
-        className="w-full bg-primary hover:bg-primary/90 text-white font-bold py-3 rounded-lg transition-all duration-300 hover:shadow-lg transform hover:scale-105"
-      >
-        Book Service Now
-      </button>
-
-      <p className="text-xs text-center text-muted-foreground">
-        Our technician will call you within 2 hours
-      </p>
     </form>
   );
 }
