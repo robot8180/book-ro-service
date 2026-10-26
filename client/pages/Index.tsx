@@ -1,5 +1,6 @@
 import { CheckCircle2, Droplet, Wrench, ShieldCheck, BadgePercent, WrenchIcon, Hammer, Cog, Phone } from "lucide-react";
 import ReviewsSection from "@/components/site/ReviewsSection";
+import BookingForm from "@/components/site/BookingForm";
 
 const Bullet = ({ children }: { children: React.ReactNode }) => (
   <li className="flex items-start gap-3">
@@ -63,6 +64,12 @@ export default function Index() {
             <Feature icon={<WrenchIcon />} title="RO Installation" subtitle="Maintenance, Repair, Service" />
             <Feature icon={<ShieldCheck />} title="Specially Trained" subtitle="Technicians" />
           </div>
+        </div>
+      </section>
+
+      <section className="container py-16 md:py-20">
+        <div className="mx-auto max-w-xl">
+          <BookingForm />
         </div>
       </section>
 
