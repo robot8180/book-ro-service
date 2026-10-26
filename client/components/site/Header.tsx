@@ -38,15 +38,15 @@ export default function Header() {
         </nav>
         <div className="flex items-center gap-2">
           <a
-            href="tel:08088275348"
+            href="tel:07676096406"
             className="md:hidden inline-flex items-center gap-2 rounded-full bg-accent px-4 py-2 text-sm font-semibold text-white shadow hover:bg-accent/90"
-            aria-label="Call Now 08088275348"
+            aria-label="Call Now 07676096406"
           >
             <Phone className="h-4 w-4" />
-            <span>08088275348</span>
+            <span>07676096406</span>
           </a>
           <a
-            href="https://wa.me/+918088275348"
+            href="https://wa.me/+917676096406"
             target="_blank"
             rel="noopener noreferrer"
             className="hidden md:inline-flex items-center gap-2 rounded-full bg-[#25D366] px-4 py-2 text-sm font-semibold text-white shadow hover:bg-[#20BA5A]"

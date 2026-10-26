@@ -53,7 +53,7 @@ export default function Footer() {
           <div className="mt-2 md:mt-3 text-xs md:text-sm text-foreground/70">
             <div className="font-semibold text-foreground">Water Purifier Service Centre</div>
             <div>Bangalore, Karnataka</div>
-            <div className="mt-2 md:mt-3">Phone: <a className="text-accent hover:underline" href="tel:+918088275348">+91 80 8827 5348</a></div>
+            <div className="mt-2 md:mt-3">Phone: <a className="text-accent hover:underline" href="tel:+917676096406">+91 76760 96406</a></div>
             <div className="text-xs md:text-sm">Email: <a className="text-accent hover:underline" href="mailto:info@bookroservice.com">info@bookroservice.com</a></div>
           </div>
         </div>

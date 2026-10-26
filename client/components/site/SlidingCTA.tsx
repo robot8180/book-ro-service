@@ -22,15 +22,15 @@ export default function SlidingCTA() {
   }, []);
 
   function handleCall() {
-    window.location.href = "tel:08088275348";
+    window.location.href = "tel:07676096406";
   }
 
   return (
     <>
       <a
-        href="tel:08088275348"
+        href="tel:07676096406"
         className="floating-cta"
-        aria-label="Call Now 08088275348"
+        aria-label="Call Now 07676096406"
         role="button"
         onClick={(e) => {
           e.currentTarget.blur();
@@ -43,7 +43,7 @@ export default function SlidingCTA() {
         <span className="label">
           Call Now
           <br />
-          <span className="text-xs font-medium hidden sm:inline">08088275348</span>
+          <span className="text-xs font-medium hidden sm:inline">07676096406</span>
         </span>
         <span className="click-badge">Click to call</span>
       </a>
@@ -58,10 +58,10 @@ export default function SlidingCTA() {
           aria-label="Call actions"
         >
           <button className="w-full rounded-md px-3 py-2 text-left text-sm hover:bg-muted/10" onClick={handleCall}>
-            Call 08088275348
+            Call 07676096406
           </button>
           <a
-            href="https://wa.me/+918088275348"
+            href="https://wa.me/+917676096406"
             target="_blank"
             rel="noopener noreferrer"
             className="mt-1 flex items-center gap-2 w-full rounded-md px-3 py-2 text-left text-sm hover:bg-[#25D366]/10 hover:text-[#25D366] transition-colors"
@@ -72,7 +72,7 @@ export default function SlidingCTA() {
           <button
             className="mt-1 w-full rounded-md px-3 py-2 text-left text-sm hover:bg-muted/10"
             onClick={() => {
-              navigator.clipboard?.writeText("08088275348");
+              navigator.clipboard?.writeText("07676096406");
               setMenuVisible(false);
             }}
           >

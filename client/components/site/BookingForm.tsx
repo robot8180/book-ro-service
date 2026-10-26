@@ -17,7 +17,7 @@ export default function BookingForm() {
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     const message = `Hi, I'm ${formData.name}. I need Kent RO service for: ${formData.issue}. Location: ${formData.location}. Phone: ${formData.phone}`;
-    window.location.href = `tel:08088275348`;
+    window.location.href = `tel:07676096406`;
   };
 
   return (
