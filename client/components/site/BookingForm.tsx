@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { Phone, MapPin, Wrench, User, CalendarCheck } from "lucide-react";
+import { toast } from "@/components/ui/use-toast";
 
 const fieldClass =
   "w-full h-12 rounded-xl border border-border bg-muted/30 px-4 text-base outline-none transition focus:border-primary focus:bg-white focus:ring-2 focus:ring-primary/30";
@@ -13,16 +14,41 @@ export default function BookingForm() {
     location: "",
     issue: "",
   });
+  const [submitting, setSubmitting] = useState(false);
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
     const { name, value } = e.target;
     setFormData((prev) => ({ ...prev, [name]: value }));
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    const message = `Hi, I'm ${formData.name}. I need Kent RO service for: ${formData.issue}. Location: ${formData.location}. Phone: ${formData.phone}`;
-    window.location.href = `tel:7676096406`;
+    setSubmitting(true);
+    try {
+      const body = new FormData();
+      body.append("name", formData.name);
+      body.append("phone", formData.phone);
+      body.append("location", formData.location);
+      body.append("service_type", formData.issue);
+      body.append("_subject", "New RO service booking");
+
+      const response = await fetch("https://formspree.io/f/xyzqwpya", {
+        method: "POST",
+        headers: { Accept: "application/json" },
+        body,
+      });
+
+      if (response.ok) {
+        toast({ title: "Booking received", description: "We will call you within 2 hours." });
+        setFormData({ name: "", phone: "", location: "", issue: "" });
+      } else {
+        toast({ title: "Error", description: "Booking failed. Please try again or call us." });
+      }
+    } catch {
+      toast({ title: "Error", description: "Booking failed. Please try again or call us." });
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
@@ -112,9 +138,10 @@ export default function BookingForm() {
 
         <button
           type="submit"
-          className="w-full rounded-xl bg-accent py-3.5 text-base font-bold text-white shadow-lg transition-all duration-300 hover:bg-accent/90 hover:shadow-xl active:scale-[0.98]"
+          disabled={submitting}
+          className="w-full rounded-xl bg-accent py-3.5 text-base font-bold text-white shadow-lg transition-all duration-300 hover:bg-accent/90 hover:shadow-xl active:scale-[0.98] disabled:opacity-60"
         >
-          Book Service Now
+          {submitting ? "Sending..." : "Book Service Now"}
         </button>
 
         <p className="text-center text-xs text-muted-foreground">Our technician will call you within 2 hours</p>
