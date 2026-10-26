@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
-import { Phone, MessageCircle } from "lucide-react";
+import { MessageCircle } from "lucide-react";
 
 export default function SlidingCTA() {
   const [menuVisible, setMenuVisible] = useState(false);
@@ -22,30 +22,32 @@ export default function SlidingCTA() {
   }, []);
 
   function handleCall() {
-    window.location.href = "tel:07676096406";
+    window.location.href = "tel:7676096406";
   }
 
   return (
     <>
       <a
-        href="tel:07676096406"
-        className="floating-cta"
-        aria-label="Call Now 07676096406"
-        role="button"
-        onClick={(e) => {
-          e.currentTarget.blur();
-        }}
+        href="tel:18001232133"
+        className="fixed right-4 top-[calc(50%-40px)] z-[60] flex h-14 w-14 flex-col items-center justify-center rounded-2xl bg-primary text-primary-foreground shadow-lg transition-transform duration-200 hover:scale-105 active:scale-95 touch-manipulation sm:h-16 sm:w-16"
+        aria-label="Call Now"
+        style={{ WebkitTapHighlightColor: "transparent" }}
       >
-        <span className="bg flex items-center justify-center">
-          <span className="ring" aria-hidden />
-          <Phone className="ring-icon h-6 w-6 text-white" />
-        </span>
-        <span className="label">
-          Call Now
-          <br />
-          <span className="text-xs font-medium hidden sm:inline">07676096406</span>
-        </span>
-        <span className="click-badge">Click to call</span>
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          width="24"
+          height="24"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          className="ring-icon h-5 w-5 sm:h-6 sm:w-6"
+        >
+          <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+        </svg>
+        <span className="mt-0.5 text-[8px] font-semibold uppercase tracking-wide sm:text-[9px]">Call</span>
       </a>
 
       <a
@@ -72,7 +74,7 @@ export default function SlidingCTA() {
           aria-label="Call actions"
         >
           <button className="w-full rounded-md px-3 py-2 text-left text-sm hover:bg-muted/10" onClick={handleCall}>
-            Call 07676096406
+            Call 7676096406
           </button>
           <a
             href="https://wa.me/+917676096406"
@@ -86,7 +88,7 @@ export default function SlidingCTA() {
           <button
             className="mt-1 w-full rounded-md px-3 py-2 text-left text-sm hover:bg-muted/10"
             onClick={() => {
-              navigator.clipboard?.writeText("07676096406");
+              navigator.clipboard?.writeText("7676096406");
               setMenuVisible(false);
             }}
           >
