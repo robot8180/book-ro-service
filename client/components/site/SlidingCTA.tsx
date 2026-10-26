@@ -48,6 +48,16 @@ export default function SlidingCTA() {
         <span className="click-badge">Click to call</span>
       </a>
 
+      <a
+        href="https://wa.me/+917676096406"
+        target="_blank"
+        rel="noopener noreferrer"
+        className="floating-whatsapp"
+        aria-label="Chat on WhatsApp"
+      >
+        <MessageCircle className="h-6 w-6" />
+      </a>
+
 
       {menuVisible && (
         <div

@@ -245,16 +245,38 @@
 
   .floating-cta {
     position: fixed;
-    left: 1rem;
+    right: 1rem;
     top: 50%;
     transform: translateY(-50%);
     z-index: 60;
     display: inline-flex;
+    flex-direction: row-reverse;
     align-items: center;
     gap: 0;
     background: transparent;
     text-decoration: none;
     pointer-events: auto;
+  }
+
+  .floating-whatsapp {
+    position: fixed;
+    right: 1rem;
+    top: calc(50% + 48px);
+    z-index: 60;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 56px;
+    width: 56px;
+    border-radius: 9999px;
+    background: #25d366;
+    color: white;
+    box-shadow: 0 12px 32px rgba(37, 211, 102, 0.35);
+    transition: transform 300ms ease;
+  }
+
+  .floating-whatsapp:hover {
+    transform: scale(1.08);
   }
 
   .floating-cta .bg {
@@ -296,7 +318,7 @@
     line-height: 1.2;
     z-index: 2;
     transition: all 300ms ease;
-    margin-left: 12px;
+    margin-right: 12px;
   }
 
   @media (min-width: 640px) {
@@ -376,7 +398,7 @@
     box-shadow:
       0 10px 32px rgba(239, 68, 68, 0.35),
       0 0 0 3px rgba(239, 68, 68, 0.1);
-    margin-left: 6px;
+    margin-right: 6px;
     transform-origin: center;
     animation: badge-float 2s ease-in-out infinite;
     transition:
@@ -452,7 +474,13 @@
   /* small screens: slightly smaller and offset */
   @media (max-width: 420px) {
     .floating-cta {
-      left: 0.5rem;
+      right: 0.5rem;
+    }
+    .floating-whatsapp {
+      right: 0.5rem;
+      top: calc(50% + 44px);
+      height: 48px;
+      width: 48px;
     }
     .floating-cta .bg {
       height: 56px;

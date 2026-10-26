@@ -49,11 +49,11 @@ export default function AoSimit() {
 
               <div className="flex flex-col sm:flex-row gap-3">
                 <a
-                  href="tel:07676096406"
+                  href="tel:7676096406"
                   className="inline-flex items-center justify-center gap-2 rounded-lg bg-gradient-to-r from-blue-600 to-blue-700 text-white px-6 py-3 font-bold text-sm md:text-base shadow-lg hover:shadow-2xl transition-all hover:scale-110 hover:from-blue-700 hover:to-blue-800 animate-fade-in-up delay-300 relative overflow-hidden group"
                 >
                   <span className="absolute inset-0 bg-white/20 transform -skew-x-12 group-hover:translate-x-full transition-transform duration-500"></span>
-                  <Phone className="h-4 w-4 relative z-10" /> <span className="relative z-10">Call Now: 07676096406</span>
+                  <Phone className="h-4 w-4 relative z-10" /> <span className="relative z-10">Call Now: 7676096406</span>
                 </a>
                 <a
                   href="https://wa.me/+917676096406"
@@ -66,7 +66,7 @@ export default function AoSimit() {
                   <MessageCircle className="h-4 w-4 relative z-10" /> <span className="relative z-10">WhatsApp Booking</span>
                 </a>
                 <a
-                  href="tel:07676096406"
+                  href="tel:7676096406"
                   className="inline-flex items-center justify-center gap-2 rounded-lg border-2 border-blue-600 text-blue-600 px-6 py-3 font-bold text-sm md:text-base hover:bg-blue-50 transition-all hover:scale-110 hover:shadow-lg animate-fade-in-up delay-500 relative group overflow-hidden"
                 >
                   <span className="absolute inset-0 bg-blue-600 transform scale-x-0 group-hover:scale-x-100 transition-transform origin-left duration-300 -z-10"></span>
@@ -235,13 +235,13 @@ export default function AoSimit() {
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <a
-              href="tel:07676096406"
+              href="tel:7676096406"
               className="inline-flex items-center justify-center gap-2 rounded-lg bg-white text-primary px-8 py-4 font-bold shadow-lg hover:shadow-xl transition-all hover:scale-110"
             >
-              <Phone className="h-5 w-5 animate-pulse" /> Call Now: 07676096406
+              <Phone className="h-5 w-5 animate-pulse" /> Call Now: 7676096406
             </a>
             <a
-              href="tel:07676096406"
+              href="tel:7676096406"
               className="inline-flex items-center justify-center gap-2 rounded-lg border-2 border-white text-white px-8 py-4 font-bold hover:bg-white/10 transition-colors"
             >
               <Phone className="h-5 w-5" /> Book Service by Call
