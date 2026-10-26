@@ -279,24 +279,32 @@
     transform: scale(1.08);
   }
 
-  .floating-whatsapp,
-  .wa-pulse {
-    animation: wa-pulse 2s ease-in-out infinite;
+  .ring-icon {
+    display: inline-block;
+    transform-origin: 50% 20%;
+    animation: phone-ring 3s ease-in-out infinite;
   }
 
-  @keyframes wa-pulse {
+  @keyframes phone-ring {
     0%,
+    55%,
     100% {
-      box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.55);
+      transform: rotate(0deg);
     }
-    70% {
-      box-shadow: 0 0 0 14px rgba(37, 211, 102, 0);
+    60%,
+    68%,
+    76% {
+      transform: rotate(-14deg);
+    }
+    64%,
+    72%,
+    80% {
+      transform: rotate(14deg);
     }
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .floating-whatsapp,
-    .wa-pulse {
+    .ring-icon {
       animation: none;
     }
   }
@@ -422,7 +430,6 @@
       0 0 0 3px rgba(239, 68, 68, 0.1);
     margin-right: 6px;
     transform-origin: center;
-    animation: badge-float 2s ease-in-out infinite;
     transition:
       transform 200ms ease,
       box-shadow 200ms ease;

@@ -43,17 +43,17 @@ export default function Header() {
             className="md:hidden inline-flex items-center gap-2 rounded-full bg-accent px-4 py-2 text-sm font-semibold text-white shadow hover:bg-accent/90"
             aria-label="Call Now 7676096406"
           >
-            <Phone className="h-4 w-4" />
+            <Phone className="ring-icon h-4 w-4" />
             <span>7676096406</span>
           </a>
           <a
             href="https://wa.me/+917676096406"
             target="_blank"
             rel="noopener noreferrer"
-            className="wa-pulse hidden md:inline-flex items-center gap-2 rounded-full bg-[#25D366] px-4 py-2 text-sm font-semibold text-white shadow hover:bg-[#20BA5A]"
+            className="hidden md:inline-flex items-center gap-2 rounded-full bg-[#25D366] px-4 py-2 text-sm font-semibold text-white shadow hover:bg-[#20BA5A]"
             aria-label="WhatsApp Booking"
           >
-            <WhatsAppIcon className="h-5 w-5" />
+            <WhatsAppIcon className="ring-icon h-5 w-5" />
             <span>WhatsApp</span>
           </a>
         </div>
