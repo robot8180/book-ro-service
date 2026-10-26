@@ -1,5 +1,6 @@
 import { Link, NavLink } from "react-router-dom";
-import { Phone, MessageCircle } from "lucide-react";
+import { Phone } from "lucide-react";
+import WhatsAppIcon from "./WhatsAppIcon";
 
 function Brand() {
   return (
@@ -49,10 +50,10 @@ export default function Header() {
             href="https://wa.me/+917676096406"
             target="_blank"
             rel="noopener noreferrer"
-            className="hidden md:inline-flex items-center gap-2 rounded-full bg-[#25D366] px-4 py-2 text-sm font-semibold text-white shadow hover:bg-[#20BA5A]"
+            className="wa-pulse hidden md:inline-flex items-center gap-2 rounded-full bg-[#25D366] px-4 py-2 text-sm font-semibold text-white shadow hover:bg-[#20BA5A]"
             aria-label="WhatsApp Booking"
           >
-            <MessageCircle className="h-4 w-4" />
+            <WhatsAppIcon className="h-5 w-5" />
             <span>WhatsApp</span>
           </a>
         </div>

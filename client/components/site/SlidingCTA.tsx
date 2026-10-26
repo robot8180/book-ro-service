@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from "react";
 import { Phone, MessageCircle } from "lucide-react";
+import WhatsAppIcon from "./WhatsAppIcon";
 
 export default function SlidingCTA() {
   const [menuVisible, setMenuVisible] = useState(false);
@@ -55,7 +56,7 @@ export default function SlidingCTA() {
         className="floating-whatsapp"
         aria-label="Chat on WhatsApp"
       >
-        <MessageCircle className="h-6 w-6" />
+        <WhatsAppIcon className="h-7 w-7" />
       </a>
 
 
