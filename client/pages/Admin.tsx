@@ -8,7 +8,7 @@ const WELCOME_MS = 2800;
 
 export default function Admin() {
   const [signedIn, setSignedIn] = useState<boolean | null>(null);
-  const [welcoming, setWelcoming] = useState(false);
+  const [welcomeName, setWelcomeName] = useState<string | null>(null);
   const signedInRef = useRef<boolean | null>(null);
 
   useEffect(() => {
@@ -17,7 +17,10 @@ export default function Admin() {
       setSignedIn(!!data.session);
     });
     const { data } = supabase.auth.onAuthStateChange((event, session) => {
-      if (event === "SIGNED_IN" && signedInRef.current === false) setWelcoming(true);
+      if (event === "SIGNED_IN" && signedInRef.current === false && session) {
+        const meta = session.user.user_metadata;
+        setWelcomeName(meta.full_name || meta.name || "Kareem");
+      }
       signedInRef.current = !!session;
       setSignedIn(!!session);
     });
@@ -25,16 +28,16 @@ export default function Admin() {
   }, []);
 
   useEffect(() => {
-    if (!welcoming) return;
-    const timer = window.setTimeout(() => setWelcoming(false), WELCOME_MS);
+    if (!welcomeName) return;
+    const timer = window.setTimeout(() => setWelcomeName(null), WELCOME_MS);
     return () => window.clearTimeout(timer);
-  }, [welcoming]);
+  }, [welcomeName]);
 
   if (signedIn === null) {
     return <div className="p-8 text-center text-muted-foreground">Loading...</div>;
   }
 
-  if (welcoming) return <AdminWelcome />;
+  if (welcomeName) return <AdminWelcome name={welcomeName} />;
 
   return signedIn ? <AdminDashboard /> : <AdminLogin />;
 }

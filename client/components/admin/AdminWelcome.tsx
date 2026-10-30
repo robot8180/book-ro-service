@@ -1,8 +1,23 @@
 import AdminAvatar from "./AdminAvatar";
 
+type Props = { name: string };
+
 const LETTER_DELAY_MS = 60;
 
-export default function AdminWelcome() {
+function animatedLetters(text: string, startMs: number) {
+  return text.split("").map((char, i) => (
+    <span
+      key={i}
+      aria-hidden="true"
+      className="inline-block whitespace-pre"
+      style={{ animation: `welcome-letter 400ms ease-out ${startMs + i * LETTER_DELAY_MS}ms both` }}
+    >
+      {char}
+    </span>
+  ));
+}
+
+export default function AdminWelcome({ name }: Props) {
   return (
     <section className="container flex min-h-[70vh] flex-col items-center justify-center py-12 text-center">
       <style>{`
@@ -18,20 +33,12 @@ export default function AdminWelcome() {
       <div style={{ animation: "welcome-avatar 500ms ease-out both" }}>
         <AdminAvatar eyesClosed={false} />
       </div>
-      <h1 className="mt-6 text-4xl font-extrabold" aria-label="Welcome Kareem">
-        {"Welcome Kareem".split("").map((char, i) => (
-          <span
-            key={i}
-            aria-hidden="true"
-            className="inline-block whitespace-pre"
-            style={{
-              animation: `welcome-letter 400ms ease-out ${i * LETTER_DELAY_MS + 300}ms both`,
-            }}
-          >
-            {char}
-          </span>
-        ))}
+      <h1 className="mt-6 text-4xl font-extrabold" aria-label={`Namaste ${name}`}>
+        {animatedLetters("Namaste", 300)}
       </h1>
+      <p className="mt-2 text-xl font-semibold text-[#99A1B7]" aria-label={name}>
+        {animatedLetters(name, 300 + "Namaste".length * LETTER_DELAY_MS)}
+      </p>
     </section>
   );
 }
