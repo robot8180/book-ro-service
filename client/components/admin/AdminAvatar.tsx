@@ -1,4 +1,4 @@
-type Props = { eyesClosed: boolean };
+type Props = { eyesClosed: boolean; waving?: boolean };
 
 const eyeStyle = (closed: boolean) => ({
   transform: `scaleY(${closed ? 0.08 : 1})`,
@@ -7,10 +7,28 @@ const eyeStyle = (closed: boolean) => ({
   transition: "transform 250ms ease-in-out",
 });
 
-export default function AdminAvatar({ eyesClosed }: Props) {
+const waveStyle = {
+  transformOrigin: "96px 70px",
+  transformBox: "view-box" as const,
+  animation: "avatar-wave 600ms ease-in-out 0s 4 alternate",
+};
+
+export default function AdminAvatar({ eyesClosed, waving = false }: Props) {
   return (
-    <div className="mx-auto h-24 w-24 overflow-hidden rounded-full bg-[#fcfcfc]">
-      <svg viewBox="0 0 100 100" className="h-full w-full" aria-hidden="true">
+    <div className="mx-auto h-24 w-36">
+      <style>{`
+        @keyframes avatar-wave {
+          from { transform: rotate(-12deg); }
+          to { transform: rotate(18deg); }
+        }
+      `}</style>
+      <svg viewBox="-20 0 160 100" className="h-full w-full" aria-hidden="true">
+        {waving && (
+          <g style={waveStyle}>
+            <path d="M96 70 Q112 60 116 36" fill="none" stroke="#FDE7C8" strokeWidth="11" strokeLinecap="round" />
+            <circle cx="118" cy="30" r="7" fill="#FDE7C8" />
+          </g>
+        )}
         <circle cx="50" cy="50" r="48" fill="#FDE7C8" />
         <path d="M20 40 Q22 14 50 14 Q78 14 80 40 Q72 28 50 28 Q28 28 20 40 Z" fill="#3B2A1E" />
         <g style={eyeStyle(eyesClosed)}>
