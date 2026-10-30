@@ -3,6 +3,7 @@ import AdminSidebar, { MODULES, type ModuleKey } from "./AdminSidebar";
 import OverviewView from "./views/OverviewView";
 import LiveVisitorsView from "./views/LiveVisitorsView";
 import LeadsView from "./views/LeadsView";
+import FraudView from "./views/FraudView";
 import ComingSoonView from "./views/ComingSoonView";
 
 export default function AdminDashboard() {
@@ -27,6 +28,8 @@ function renderView(key: ModuleKey, label: string) {
       return <LiveVisitorsView />;
     case "leads":
       return <LeadsView />;
+    case "fraud":
+      return <FraudView />;
     default:
       return <ComingSoonView title={label} />;
   }

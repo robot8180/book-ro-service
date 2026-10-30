@@ -14,7 +14,7 @@ export const MODULES = [
   { key: "geo", label: "Geographic Analytics", group: "Analytics", built: false },
   { key: "devices", label: "Device Analytics", group: "Analytics", built: false },
   { key: "journey", label: "Visitor Journey", group: "Analytics", built: false },
-  { key: "fraud", label: "Fraud Detection", group: "System", built: false },
+  { key: "fraud", label: "Fraud Detection", group: "System", built: true },
   { key: "events", label: "Event Logs", group: "System", built: false },
   { key: "notifications", label: "Notifications", group: "System", built: false },
   { key: "settings", label: "Settings", group: "System", built: false },

@@ -174,6 +174,50 @@ export async function loadLeads(): Promise<Lead[]> {
   });
 }
 
+export type FlaggedSession = {
+  id: string;
+  first_seen: string;
+  last_seen: string;
+  source: string | null;
+  device_type: string | null;
+  browser: string | null;
+  os: string | null;
+  user_agent: string | null;
+  last_path: string | null;
+  risk_score: number;
+  risk_reasons: string[];
+};
+
+export type FraudSummary = {
+  total: number;
+  flagged: number;
+  sessions: FlaggedSession[];
+};
+
+export async function loadFraud(range: Range): Promise<FraudSummary> {
+  const since = rangeStart(range);
+  const [total, flagged] = await Promise.all([
+    supabase.from("sessions").select("id", { count: "exact", head: true }).gte("first_seen", since),
+    supabase
+      .from("sessions")
+      .select(
+        "id, first_seen, last_seen, source, device_type, browser, os, user_agent, last_path, risk_score, risk_reasons",
+        { count: "exact" },
+      )
+      .eq("is_flagged", true)
+      .gte("first_seen", since)
+      .order("first_seen", { ascending: false })
+      .limit(200),
+  ]);
+  if (total.error) throw total.error;
+  if (flagged.error) throw flagged.error;
+  return {
+    total: total.count ?? 0,
+    flagged: flagged.count ?? 0,
+    sessions: (flagged.data ?? []) as FlaggedSession[],
+  };
+}
+
 export async function updateLead(
   id: number,
   patch: Partial<Pick<Lead, "status" | "notes" | "assigned_to" | "follow_up_at">>,
