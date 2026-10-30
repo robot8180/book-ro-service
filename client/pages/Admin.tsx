@@ -11,7 +11,7 @@ const GOODBYE_MS = 3000;
 
 function displayName(user: User) {
   const meta = user.user_metadata;
-  return meta.full_name || meta.name || "Kareem";
+  return meta.full_name || meta.name || "Raheem";
 }
 
 export default function Admin() {
@@ -19,7 +19,7 @@ export default function Admin() {
   const [welcomeName, setWelcomeName] = useState<string | null>(null);
   const [goodbyeName, setGoodbyeName] = useState<string | null>(null);
   const signedInRef = useRef<boolean | null>(null);
-  const nameRef = useRef("Kareem");
+  const nameRef = useRef("Raheem");
 
   useEffect(() => {
     supabase.auth.getSession().then(({ data }) => {
