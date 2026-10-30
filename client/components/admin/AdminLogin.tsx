@@ -26,6 +26,7 @@ export default function AdminLogin() {
       <form onSubmit={handleSubmit} className="w-full max-w-sm rounded-2xl bg-white p-6 shadow-xl">
         <AdminAvatar eyesClosed={typing} />
         <h1 className="mt-4 text-center text-2xl font-extrabold">Admin Login</h1>
+        <p className="mt-1 text-center text-sm font-medium text-[#99A1B7]">Hello, Welcome Back!</p>
         <label className="mt-6 block text-sm font-semibold">
           Email
           <input
