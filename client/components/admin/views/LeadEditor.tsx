@@ -7,7 +7,7 @@ type Props = {
 };
 
 const fieldClass =
-  "mt-1 w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20";
+  "mt-1.5 w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm font-normal text-slate-900 outline-none transition focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20";
 
 export default function LeadEditor({ lead, onSaved }: Props) {
   const [status, setStatus] = useState<LeadStatus>(lead.status);
@@ -41,8 +41,7 @@ export default function LeadEditor({ lead, onSaved }: Props) {
   return (
     <div className="grid gap-5 md:grid-cols-2">
       <div className="space-y-4">
-        <h3 className="text-sm font-bold text-slate-900">Lead details</h3>
-        <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-2 text-sm">
+        <dl className="grid grid-cols-[auto_1fr] gap-x-6 gap-y-3 text-sm">
           <dt className="text-slate-500">Phone</dt>
           <dd>
             <a href={`tel:${lead.phone}`} className="font-semibold text-sky-700 hover:underline">
@@ -64,7 +63,7 @@ export default function LeadEditor({ lead, onSaved }: Props) {
       </div>
 
       <div className="space-y-4">
-        <h3 className="text-sm font-bold text-slate-900">Follow-up</h3>
+        <h3 className="text-sm font-semibold text-slate-900">Follow-up</h3>
         <label className="block text-sm font-semibold text-slate-700">
           Status
           <select value={status} onChange={(e) => setStatus(e.target.value as LeadStatus)} className={fieldClass}>

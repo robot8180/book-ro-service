@@ -2,9 +2,11 @@ import { useEffect, useMemo, useState } from "react";
 import { loadLiveVisitors, type ActivityItem, type LiveSession } from "@/lib/admin-data";
 import AdminPanel from "../AdminPanel";
 import StatCard from "../StatCard";
+import { SearchInput, SortTh, TablePagination, useTable } from "../table";
 import LiveVisitorRow from "./LiveVisitorRow";
 
 const REFRESH_MS = 10_000;
+const CTA_EVENTS = new Set(["call_click", "whatsapp_click", "link_click", "button_click"]);
 
 type Data = {
   sessions: LiveSession[];
@@ -16,6 +18,7 @@ export default function LiveVisitorsView() {
   const [data, setData] = useState<Data | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [openId, setOpenId] = useState<string | null>(null);
+  const [query, setQuery] = useState("");
 
   useEffect(() => {
     let cancelled = false;
@@ -52,47 +55,83 @@ export default function LiveVisitorsView() {
   const sessions = data?.sessions ?? [];
   const returning = sessions.filter((s) => s.is_returning).length;
 
+  const filtered = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    if (!q) return sessions;
+    return sessions.filter((s) =>
+      [s.visitor_id ?? s.id, s.last_path ?? s.landing_page ?? "", s.source ?? "", s.device_type ?? ""].some((v) =>
+        v.toLowerCase().includes(q),
+      ),
+    );
+  }, [sessions, query]);
+
+  const accessors = useMemo<Record<string, (s: LiveSession) => string | number>>(() => {
+    const countOf = (s: LiveSession) => (activity.get(s.id) ?? []).filter((a) => !a.name).length;
+    const ctaOf = (s: LiveSession) =>
+      (activity.get(s.id) ?? []).filter((a) => a.name && CTA_EVENTS.has(a.name)).length;
+    return {
+      visitor: (s) => s.visitor_id ?? s.id,
+      page: (s) => s.last_path ?? s.landing_page ?? "/",
+      source: (s) => s.source ?? "Direct",
+      pages: countOf,
+      ctas: ctaOf,
+      last: (s) => s.last_seen,
+    };
+  }, [activity]);
+
+  const { rows, controls } = useTable(filtered, accessors, { key: "last", dir: "desc" }, 10);
+
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="flex items-center gap-3 text-2xl font-extrabold text-slate-900">
-          Live Visitors
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-2.5 py-0.5 text-xs font-semibold text-emerald-700">
-            <span className="h-2 w-2 animate-pulse rounded-full bg-emerald-500" />
+        <div className="flex flex-wrap items-center gap-3">
+          <h1 className="text-xl font-semibold tracking-tight text-slate-900 sm:text-2xl">Live Visitors</h1>
+          <span className="inline-flex items-center gap-1.5 rounded-md bg-emerald-50 px-2 py-0.5 text-xs font-medium text-emerald-700 ring-1 ring-inset ring-emerald-600/15">
+            <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-500" />
             Updates every 10 seconds
           </span>
-        </h1>
-        <p className="text-sm text-slate-500">Visitors active in the last 2 minutes. Inactive visitors drop off automatically.</p>
+        </div>
+        <p className="mt-1 text-sm text-slate-500">
+          Visitors active in the last 2 minutes. Inactive visitors drop off automatically.
+        </p>
       </div>
 
       {error && <p className="rounded-lg bg-red-50 p-3 text-sm text-red-700">Could not load data: {error}</p>}
 
       <div className="grid grid-cols-2 gap-4 lg:grid-cols-3">
-        <StatCard label="Visitors online" value={data?.sessions.length} />
+        <StatCard label="Visitors online" value={data ? sessions.length : undefined} />
         <StatCard label="Returning" value={data ? returning : undefined} />
         <StatCard label="New" value={data ? sessions.length - returning : undefined} />
       </div>
 
-      <AdminPanel title="Current visitors">
+      <AdminPanel
+        title="Current visitors"
+        description={`${filtered.length} of ${sessions.length} shown`}
+        padded={false}
+        action={<SearchInput value={query} onChange={setQuery} placeholder="Search visitor, page or source" />}
+      >
         {data && sessions.length === 0 && (
-          <p className="py-8 text-center text-sm text-slate-500">No visitors online right now.</p>
+          <p className="px-5 py-10 text-center text-sm text-slate-500">No visitors online right now.</p>
         )}
-        {sessions.length > 0 && (
+        {data && sessions.length > 0 && filtered.length === 0 && (
+          <p className="px-5 py-10 text-center text-sm text-slate-500">No visitors match this search.</p>
+        )}
+        {rows.length > 0 && (
           <div className="overflow-x-auto">
-            <table className="w-full min-w-[720px] text-left text-sm">
-              <thead className="border-b text-xs uppercase tracking-wide text-slate-500">
+            <table className="w-full min-w-[760px] text-left text-sm">
+              <thead className="border-b border-slate-100 bg-slate-50/60">
                 <tr>
-                  <th className="py-2 font-semibold">Visitor</th>
-                  <th className="py-2 font-semibold">Current page</th>
-                  <th className="py-2 font-semibold">Source</th>
-                  <th className="py-2 font-semibold">Device</th>
-                  <th className="py-2 font-semibold">Pages</th>
-                  <th className="py-2 font-semibold">CTA clicks</th>
-                  <th className="py-2 font-semibold">Last activity</th>
+                  <SortTh label="Visitor" sortKey="visitor" table={controls} />
+                  <SortTh label="Current page" sortKey="page" table={controls} />
+                  <SortTh label="Source" sortKey="source" table={controls} />
+                  <th className="px-4 py-3 text-xs font-semibold uppercase tracking-wide text-slate-500">Device</th>
+                  <SortTh label="Pages" sortKey="pages" table={controls} />
+                  <SortTh label="CTA clicks" sortKey="ctas" table={controls} />
+                  <SortTh label="Last activity" sortKey="last" table={controls} />
                 </tr>
               </thead>
-              <tbody>
-                {sessions.map((s) => (
+              <tbody className="divide-y divide-slate-100">
+                {rows.map((s) => (
                   <LiveVisitorRow
                     key={s.id}
                     session={s}
@@ -105,6 +144,7 @@ export default function LiveVisitorsView() {
             </table>
           </div>
         )}
+        <TablePagination table={controls} />
       </AdminPanel>
     </div>
   );

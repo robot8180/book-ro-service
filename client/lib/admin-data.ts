@@ -2,6 +2,12 @@ import { supabase } from "./supabase";
 
 export type Range = "today" | "7d" | "30d";
 
+export const RANGE_OPTIONS: { key: Range; label: string }[] = [
+  { key: "today", label: "Today" },
+  { key: "7d", label: "7 days" },
+  { key: "30d", label: "30 days" },
+];
+
 export const LIVE_WINDOW_MS = 2 * 60_000;
 
 export const LEAD_STATUSES = [
