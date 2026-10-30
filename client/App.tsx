@@ -13,6 +13,7 @@ import Placeholder from "./pages/Placeholder";
 import Contact from "./pages/Contact";
 import Privacy from "./pages/Privacy";
 import Terms from "./pages/Terms";
+import Admin from "./pages/Admin";
 import Layout from "@/components/site/Layout";
 import ScrollToTop from "@/components/ScrollToTop";
 
@@ -26,6 +27,7 @@ const App = () => (
       <BrowserRouter>
         <ScrollToTop />
         <Routes>
+          <Route path="admin" element={<Admin />} />
           <Route element={<Layout />}>
             <Route index element={<Index />} />
             <Route path="aosimit" element={<AoSimit />} />

@@ -1,6 +1,8 @@
 import React, { useState } from "react";
 import { Phone, MapPin, Wrench, User, CalendarCheck } from "lucide-react";
 import { toast } from "@/components/ui/use-toast";
+import { supabase } from "@/lib/supabase";
+import { getSessionId } from "@/lib/tracking";
 
 const fieldClass =
   "w-full h-12 rounded-xl border border-border bg-muted/30 px-4 text-base outline-none transition focus:border-primary focus:bg-white focus:ring-2 focus:ring-primary/30";
@@ -32,13 +34,22 @@ export default function BookingForm() {
       body.append("service_type", formData.issue);
       body.append("_subject", "New RO service booking");
 
-      const response = await fetch("https://formspree.io/f/xyzqwpya", {
-        method: "POST",
-        headers: { Accept: "application/json" },
-        body,
-      });
+      const [saved, emailed] = await Promise.all([
+        supabase.from("bookings").insert({
+          session_id: getSessionId(),
+          name: formData.name,
+          phone: formData.phone,
+          location: formData.location,
+          service_type: formData.issue,
+        }),
+        fetch("https://formspree.io/f/xyzqwpya", {
+          method: "POST",
+          headers: { Accept: "application/json" },
+          body,
+        }),
+      ]);
 
-      if (response.ok) {
+      if (!saved.error && emailed.ok) {
         toast({ title: "Booking received", description: "We will call you within 2 hours." });
         setFormData({ name: "", phone: "", location: "", issue: "" });
       } else {

@@ -2,6 +2,7 @@ import { Outlet } from "react-router-dom";
 import Header from "./Header";
 import Footer from "./Footer";
 import SlidingCTA from "./SlidingCTA";
+import Tracker from "./Tracker";
 export default function Layout() {
   return (
     <div
@@ -17,6 +18,7 @@ export default function Layout() {
       </main>
       <Footer />
       <SlidingCTA />
+      <Tracker />
     </div>
   );
 }
