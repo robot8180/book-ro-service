@@ -30,8 +30,8 @@ type Props = {
 
 export default function AdminSidebar({ active, onSelect }: Props) {
   return (
-    <aside className="flex flex-col bg-[#0b1220] text-slate-400 md:sticky md:top-0 md:h-screen md:w-64 md:shrink-0">
-      <div className="flex items-center justify-between gap-3 px-5 py-5">
+    <aside className="sticky top-0 z-20 flex flex-col bg-[#0b1220] text-slate-400 shadow-lg shadow-slate-900/10 md:h-screen md:w-64 md:shrink-0 md:shadow-none">
+      <div className="flex items-center justify-between gap-3 px-4 py-3 md:px-5 md:py-5">
         <div className="flex items-center gap-3">
           <div className="grid h-9 w-9 place-items-center rounded-xl bg-gradient-to-br from-sky-500 to-indigo-500 text-xs font-extrabold text-white shadow-lg shadow-sky-500/20">
             RO
