@@ -22,9 +22,6 @@ export default function Footer() {
           <p className="mt-3 md:mt-4 text-xs md:text-sm text-muted-foreground">
             We are one of the leading RO service providers, delivering reliable doorstep repair, installation and AMC services with transparent pricing and specially trained technicians.
           </p>
-          <p className="mt-3 md:mt-4 text-xs md:text-sm">
-            <a href="https://bookroservice.com" target="_blank" rel="noreferrer" className="text-primary hover:underline">Visit our network site</a>
-          </p>
         </div>
 
         {/* Information */}
