@@ -31,7 +31,7 @@ export default function AdminWelcome({ name }: Props) {
         }
       `}</style>
       <div style={{ animation: "welcome-avatar 500ms ease-out both" }}>
-        <AdminAvatar eyesClosed={false} />
+        <AdminAvatar eyesClosed={false} namaste />
       </div>
       <h1 className="mt-6 text-4xl font-extrabold" aria-label={`Welcome back ${name}`}>
         {animatedLetters("Welcome back", 300)}

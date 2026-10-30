@@ -1,4 +1,4 @@
-type Props = { eyesClosed: boolean; waving?: boolean };
+type Props = { eyesClosed: boolean; waving?: boolean; namaste?: boolean };
 
 const eyeStyle = (closed: boolean) => ({
   transform: `scaleY(${closed ? 0.08 : 1})`,
@@ -13,13 +13,25 @@ const waveStyle = {
   animation: "avatar-wave 600ms ease-in-out 0s 4 alternate",
 };
 
-export default function AdminAvatar({ eyesClosed, waving = false }: Props) {
+const handStyle = (fromX: number) => ({
+  animation: `avatar-hand-${fromX < 0 ? "left" : "right"} 700ms ease-out 200ms both`,
+});
+
+export default function AdminAvatar({ eyesClosed, waving = false, namaste = false }: Props) {
   return (
     <div className="mx-auto h-24 w-36">
       <style>{`
         @keyframes avatar-wave {
           from { transform: rotate(-12deg); }
           to { transform: rotate(18deg); }
+        }
+        @keyframes avatar-hand-left {
+          from { opacity: 0; transform: translate(-26px, 14px); }
+          to { opacity: 1; transform: none; }
+        }
+        @keyframes avatar-hand-right {
+          from { opacity: 0; transform: translate(26px, 14px); }
+          to { opacity: 1; transform: none; }
         }
       `}</style>
       <svg viewBox="-20 0 160 100" className="h-full w-full" aria-hidden="true">
@@ -40,6 +52,12 @@ export default function AdminAvatar({ eyesClosed, waving = false }: Props) {
           <circle cx="63" cy="51" r="3.5" fill="#3B2A1E" />
         </g>
         <path d="M40 68 Q50 76 60 68" fill="none" stroke="#3B2A1E" strokeWidth="2.5" strokeLinecap="round" />
+        {namaste && (
+          <g>
+            <circle cx="43" cy="86" r="7" fill="#F5CFA0" stroke="#3B2A1E" strokeWidth="1.5" style={handStyle(-1)} />
+            <circle cx="57" cy="86" r="7" fill="#F5CFA0" stroke="#3B2A1E" strokeWidth="1.5" style={handStyle(1)} />
+          </g>
+        )}
       </svg>
     </div>
   );
