@@ -48,18 +48,25 @@ export default function OverviewView() {
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-wrap items-center justify-between gap-3">
+      <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-extrabold text-slate-900">Overview</h1>
+          <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-emerald-600">
+            <span className="relative flex h-2 w-2">
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
+              <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
+            </span>
+            Live data
+          </div>
+          <h1 className="mt-1 text-2xl font-extrabold tracking-tight text-slate-900">Overview</h1>
           <p className="text-sm text-slate-500">Figures come from recorded visits on your website.</p>
         </div>
-        <div className="inline-flex rounded-lg border border-slate-200 bg-white p-1 text-sm">
+        <div className="inline-flex rounded-xl bg-white p-1 text-sm shadow-sm ring-1 ring-slate-200">
           {RANGES.map((r) => (
             <button
               key={r.key}
               onClick={() => setRange(r.key)}
-              className={`rounded-md px-3 py-1.5 font-semibold transition ${
-                range === r.key ? "bg-slate-900 text-white" : "text-slate-600 hover:text-slate-900"
+              className={`rounded-lg px-3.5 py-1.5 font-semibold transition ${
+                range === r.key ? "bg-slate-900 text-white shadow" : "text-slate-600 hover:text-slate-900"
               }`}
             >
               {r.label}
@@ -70,21 +77,20 @@ export default function OverviewView() {
 
       {error && <p className="rounded-lg bg-red-50 p-3 text-sm text-red-700">Could not load data: {error}</p>}
 
-      <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
-        <StatCard label="Unique visitors" value={data?.unique_visitors} />
-        <StatCard label="Sessions" value={data?.sessions} />
-        <StatCard label="Page views" value={data?.page_views} />
-        <StatCard label="Live now" value={data?.live_now} hint="Active in the last 2 minutes" />
-        <StatCard label="Leads" value={data?.leads} />
-        <StatCard label="Phone calls" value={data?.calls} hint="Call button clicks" />
-        <StatCard label="WhatsApp clicks" value={data?.whatsapp} />
-        <StatCard label="Conversion rate" value={data ? conversion : undefined} hint="Leads / unique visitors" />
-        <StatCard label="Bounce rate" value={data ? `${data.bounce_rate}%` : undefined} hint="Sessions with one page" />
-        <StatCard
-          label="Avg. session"
-          value={data ? formatDuration(data.avg_duration_seconds) : undefined}
-          hint="First to last activity"
-        />
+      <div className="grid grid-cols-2 gap-4 xl:grid-cols-4">
+        <StatCard tone="sky" label="Unique visitors" value={data?.unique_visitors} />
+        <StatCard tone="emerald" label="Leads" value={data?.leads} hint={`Conversion ${conversion}`} />
+        <StatCard tone="violet" label="Live now" value={data?.live_now} hint="Active in the last 2 minutes" />
+        <StatCard tone="amber" label="Page views" value={data?.page_views} hint={`${data?.sessions ?? "-"} sessions`} />
+      </div>
+
+      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 xl:grid-cols-6">
+        <StatCard size="sm" label="Phone calls" value={data?.calls} />
+        <StatCard size="sm" label="WhatsApp" value={data?.whatsapp} />
+        <StatCard size="sm" label="Conversion" value={data ? conversion : undefined} />
+        <StatCard size="sm" label="Bounce rate" value={data ? `${data.bounce_rate}%` : undefined} />
+        <StatCard size="sm" label="Avg. session" value={data ? formatDuration(data.avg_duration_seconds) : undefined} />
+        <StatCard size="sm" label="Sessions" value={data?.sessions} />
       </div>
 
       <div className="grid gap-6 lg:grid-cols-3">

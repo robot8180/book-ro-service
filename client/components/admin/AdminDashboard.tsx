@@ -10,10 +10,10 @@ export default function AdminDashboard() {
   const current = MODULES.find((m) => m.key === active) ?? MODULES[0];
 
   return (
-    <div className="min-h-screen bg-slate-50 md:flex">
+    <div className="min-h-screen bg-slate-100 md:flex">
       <AdminSidebar active={active} onSelect={setActive} />
-      <main className="min-w-0 flex-1 p-4 md:p-8">
-        {renderView(current.key, current.label)}
+      <main className="min-w-0 flex-1 p-4 sm:p-6 md:p-8">
+        <div className="mx-auto max-w-7xl">{renderView(current.key, current.label)}</div>
       </main>
     </div>
   );

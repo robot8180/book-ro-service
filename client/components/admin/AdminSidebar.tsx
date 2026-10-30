@@ -1,25 +1,27 @@
 import { supabase } from "@/lib/supabase";
 
 export const MODULES = [
-  { key: "overview", label: "Overview", built: true },
-  { key: "live", label: "Live Visitors", built: true },
-  { key: "intelligence", label: "Visitor Intelligence", built: false },
-  { key: "leads", label: "Leads & Enquiries", built: true },
-  { key: "cta", label: "CTA Tracking", built: false },
-  { key: "forms", label: "Form Analytics", built: false },
-  { key: "traffic", label: "Traffic Analytics", built: false },
-  { key: "ads", label: "Google Ads Analytics", built: false },
-  { key: "pages", label: "Page Analytics", built: false },
-  { key: "geo", label: "Geographic Analytics", built: false },
-  { key: "devices", label: "Device Analytics", built: false },
-  { key: "journey", label: "Visitor Journey", built: false },
-  { key: "fraud", label: "Fraud Detection", built: false },
-  { key: "events", label: "Event Logs", built: false },
-  { key: "notifications", label: "Notifications", built: false },
-  { key: "settings", label: "Settings", built: false },
+  { key: "overview", label: "Overview", group: "Monitor", built: true },
+  { key: "live", label: "Live Visitors", group: "Monitor", built: true },
+  { key: "intelligence", label: "Visitor Intelligence", group: "Monitor", built: false },
+  { key: "leads", label: "Leads & Enquiries", group: "Pipeline", built: true },
+  { key: "cta", label: "CTA Tracking", group: "Analytics", built: false },
+  { key: "forms", label: "Form Analytics", group: "Analytics", built: false },
+  { key: "traffic", label: "Traffic Analytics", group: "Analytics", built: false },
+  { key: "ads", label: "Google Ads Analytics", group: "Analytics", built: false },
+  { key: "pages", label: "Page Analytics", group: "Analytics", built: false },
+  { key: "geo", label: "Geographic Analytics", group: "Analytics", built: false },
+  { key: "devices", label: "Device Analytics", group: "Analytics", built: false },
+  { key: "journey", label: "Visitor Journey", group: "Analytics", built: false },
+  { key: "fraud", label: "Fraud Detection", group: "System", built: false },
+  { key: "events", label: "Event Logs", group: "System", built: false },
+  { key: "notifications", label: "Notifications", group: "System", built: false },
+  { key: "settings", label: "Settings", group: "System", built: false },
 ] as const;
 
 export type ModuleKey = (typeof MODULES)[number]["key"];
+
+const GROUPS = ["Monitor", "Pipeline", "Analytics", "System"] as const;
 
 type Props = {
   active: ModuleKey;
@@ -28,11 +30,16 @@ type Props = {
 
 export default function AdminSidebar({ active, onSelect }: Props) {
   return (
-    <aside className="flex flex-col bg-[#0f1729] text-slate-300 md:sticky md:top-0 md:h-screen md:w-60 md:shrink-0">
+    <aside className="flex flex-col bg-[#0b1220] text-slate-400 md:sticky md:top-0 md:h-screen md:w-64 md:shrink-0">
       <div className="flex items-center justify-between gap-3 px-5 py-5">
-        <div>
-          <div className="text-sm font-bold uppercase tracking-widest text-white">RO Service</div>
-          <div className="text-xs text-slate-400">Admin</div>
+        <div className="flex items-center gap-3">
+          <div className="grid h-9 w-9 place-items-center rounded-xl bg-gradient-to-br from-sky-500 to-indigo-500 text-xs font-extrabold text-white shadow-lg shadow-sky-500/20">
+            RO
+          </div>
+          <div>
+            <div className="text-sm font-bold text-white">RO Service</div>
+            <div className="text-[11px] uppercase tracking-wider text-slate-500">Admin console</div>
+          </div>
         </div>
         <button
           onClick={() => supabase.auth.signOut()}
@@ -41,24 +48,47 @@ export default function AdminSidebar({ active, onSelect }: Props) {
           Sign out
         </button>
       </div>
-      <nav className="flex gap-1 overflow-x-auto px-3 pb-3 md:flex-1 md:flex-col md:overflow-visible md:pb-0">
-        {MODULES.map((m) => (
-          <button
-            key={m.key}
-            onClick={() => onSelect(m.key)}
-            className={`flex shrink-0 items-center justify-between gap-2 rounded-lg px-3 py-2 text-left text-sm transition ${
-              active === m.key ? "bg-white/10 font-semibold text-white" : "hover:bg-white/5 hover:text-white"
-            }`}
-          >
-            <span>{m.label}</span>
-            {!m.built && <span className="hidden text-[10px] uppercase text-slate-500 md:inline">Soon</span>}
-          </button>
+
+      <nav className="flex gap-1 overflow-x-auto px-3 pb-3 md:flex-1 md:flex-col md:overflow-y-auto md:pb-0">
+        {GROUPS.map((group) => (
+          <div key={group} className="flex gap-1 md:contents">
+            <div className="hidden px-3 pb-1 pt-4 text-[10px] font-bold uppercase tracking-[0.18em] text-slate-600 md:block">
+              {group}
+            </div>
+            {MODULES.filter((m) => m.group === group).map((m) => {
+              const isActive = active === m.key;
+              return (
+                <button
+                  key={m.key}
+                  onClick={() => onSelect(m.key)}
+                  className={`relative flex shrink-0 items-center justify-between gap-2 whitespace-nowrap rounded-lg px-3 py-2 text-left text-sm transition ${
+                    isActive
+                      ? "bg-white/10 font-semibold text-white"
+                      : m.built
+                        ? "hover:bg-white/5 hover:text-slate-100"
+                        : "text-slate-500 hover:bg-white/5 hover:text-slate-300"
+                  }`}
+                >
+                  {isActive && (
+                    <span className="absolute inset-y-1.5 left-0 hidden w-1 rounded-r-full bg-sky-400 md:block" />
+                  )}
+                  <span>{m.label}</span>
+                  {!m.built && (
+                    <span className="hidden rounded bg-slate-800 px-1.5 py-0.5 text-[9px] font-semibold uppercase tracking-wide text-slate-500 md:inline">
+                      Soon
+                    </span>
+                  )}
+                </button>
+              );
+            })}
+          </div>
         ))}
       </nav>
-      <div className="hidden px-5 py-4 md:block">
+
+      <div className="hidden border-t border-white/5 px-4 py-4 md:block">
         <button
           onClick={() => supabase.auth.signOut()}
-          className="w-full rounded-lg border border-slate-700 px-3 py-2 text-sm font-semibold text-slate-200 hover:bg-slate-800"
+          className="w-full rounded-lg border border-slate-700 px-3 py-2 text-sm font-semibold text-slate-200 transition hover:bg-slate-800"
         >
           Sign out
         </button>
