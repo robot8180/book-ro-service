@@ -33,11 +33,11 @@ export default function AdminWelcome({ name }: Props) {
       <div style={{ animation: "welcome-avatar 500ms ease-out both" }}>
         <AdminAvatar eyesClosed={false} />
       </div>
-      <h1 className="mt-6 text-4xl font-extrabold" aria-label={`Namaste ${name}`}>
-        {animatedLetters("Namaste", 300)}
+      <h1 className="mt-6 text-4xl font-extrabold" aria-label={`Welcome back ${name}`}>
+        {animatedLetters("Welcome back", 300)}
       </h1>
       <p className="mt-2 text-xl font-semibold text-[#99A1B7]" aria-label={name}>
-        {animatedLetters(name, 300 + "Namaste".length * LETTER_DELAY_MS)}
+        {animatedLetters(name, 300 + "Welcome back".length * LETTER_DELAY_MS)}
       </p>
     </section>
   );
