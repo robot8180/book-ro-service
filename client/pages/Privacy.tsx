@@ -5,7 +5,7 @@ export default function Privacy() {
         <h1 className="text-3xl font-extrabold">Privacy Policy</h1>
         <p className="mt-4 text-muted-foreground">Last updated: September 2025</p>
 
-        <p className="mt-6">At QuickROFix (operating as RO Service) we respect your privacy and are committed to protecting the personal information you share with us. This Privacy Policy explains how we collect, use, disclose and protect your information when you use our website or services.</p>
+        <p className="mt-6">At 24x7ro-service-center (operating as RO Service) we respect your privacy and are committed to protecting the personal information you share with us. This Privacy Policy explains how we collect, use, disclose and protect your information when you use our website or services.</p>
 
         <h2 className="mt-6 text-xl font-semibold">Information We Collect</h2>
         <ul className="mt-3 list-disc pl-6 text-sm text-muted-foreground space-y-2">
