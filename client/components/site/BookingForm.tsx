@@ -44,10 +44,12 @@ export default function BookingForm() {
           method: "POST",
           headers: { Accept: "application/json" },
           body,
-        }),
+        })
+          .then((res) => res.ok)
+          .catch(() => false),
       ]);
 
-      if (saved && emailed.ok) {
+      if (saved || emailed) {
         toast({ title: "Booking received", description: "We will call you within 2 hours." });
         setFormData({ name: "", phone: "", location: "", issue: "" });
       } else {
