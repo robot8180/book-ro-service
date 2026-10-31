@@ -62,7 +62,12 @@ export default function Footer() {
             <div className="font-extrabold text-base md:text-lg text-primary">RO Service</div>
             <div className="text-xs text-foreground/60">Individual Service Provider</div>
           </div>
-          <div className="text-xs md:text-sm text-foreground/70 text-center md:text-left">© 2025 QuickROFix. All Rights Reserved Designed & Maintained by QuickROFix Team</div>
+          <div className="max-w-xl text-center md:text-left">
+            <div className="text-xs md:text-sm text-foreground/70">24x7ro-service-center.in All Rights Reserved</div>
+            <p className="mt-1 text-[11px] md:text-xs leading-relaxed text-foreground/55">
+              Disclaimer: Information on this website is for general guidance only. Service charges, spare parts and warranty coverage are confirmed by our technician before any work begins. Brand names are used only to identify compatible products.
+            </p>
+          </div>
           <div className="flex items-center gap-2 md:gap-3 text-xs md:text-sm">
             <Link to="/privacy" className="hover:text-accent text-foreground/70">Privacy Policy</Link>
             <span className="text-foreground/40">•</span>

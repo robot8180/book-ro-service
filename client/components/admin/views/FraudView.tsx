@@ -6,12 +6,6 @@ import BarList from "../BarList";
 
 const REFRESH_MS = 30_000;
 
-const RANGES: { key: Range; label: string }[] = [
-  { key: "today", label: "Today" },
-  { key: "7d", label: "Last 7 days" },
-  { key: "30d", label: "Last 30 days" },
-];
-
 function formatTime(iso: string) {
   return new Date(iso).toLocaleString("en-IN", {
     day: "2-digit",
@@ -21,8 +15,7 @@ function formatTime(iso: string) {
   });
 }
 
-export default function FraudView() {
-  const [range, setRange] = useState<Range>("7d");
+export default function FraudView({ range }: { range: Range }) {
   const [data, setData] = useState<FraudSummary | null>(null);
   const [error, setError] = useState<string | null>(null);
 
@@ -66,19 +59,6 @@ export default function FraudView() {
           <p className="text-sm text-slate-500">
             Each new visit is scored on bot signals. Visits scoring 50 or more are flagged.
           </p>
-        </div>
-        <div className="inline-flex rounded-xl bg-white p-1 text-sm shadow-sm ring-1 ring-slate-200">
-          {RANGES.map((r) => (
-            <button
-              key={r.key}
-              onClick={() => setRange(r.key)}
-              className={`rounded-lg px-3.5 py-1.5 font-semibold transition ${
-                range === r.key ? "bg-slate-900 text-white shadow" : "text-slate-600 hover:text-slate-900"
-              }`}
-            >
-              {r.label}
-            </button>
-          ))}
         </div>
       </div>
 
