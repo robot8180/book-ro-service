@@ -22,13 +22,13 @@ export default function SlidingCTA() {
   }, []);
 
   function handleCall() {
-    window.location.href = "tel:07676096406";
+    window.location.href = "tel:7676096406";
   }
 
   return (
     <>
       <a
-        href="tel:18001232133"
+        href="tel:7676096406"
         className="fixed right-4 top-[calc(50%-40px)] z-[60] flex h-14 w-14 flex-col items-center justify-center rounded-2xl bg-primary text-primary-foreground shadow-lg transition-transform duration-200 hover:scale-105 active:scale-95 touch-manipulation sm:h-16 sm:w-16"
         aria-label="Call Now"
         style={{ WebkitTapHighlightColor: "transparent" }}
@@ -51,7 +51,7 @@ export default function SlidingCTA() {
       </a>
 
       <a
-        href="https://wa.me/918519958180?text=Hello%2C%20I%20need%20my%20water%20purifier%20repaired.%20Please%20schedule%20a%20technician%20visit%20at%20my%20location.%20Thank%20you!"
+        href="https://wa.me/917676096406?text=Hello%2C%20I%20need%20my%20water%20purifier%20repaired.%20Please%20schedule%20a%20technician%20visit%20at%20my%20location.%20Thank%20you!"
         target="_blank"
         rel="noopener noreferrer"
         className="fixed right-4 top-[calc(50%+48px)] z-[60] flex h-14 w-14 flex-col items-center justify-center rounded-2xl bg-[#25D366] text-white shadow-lg transition-transform duration-200 hover:scale-105 active:scale-95 touch-manipulation sm:h-16 sm:w-16"
@@ -75,7 +75,7 @@ export default function SlidingCTA() {
           aria-label="Call actions"
         >
           <button className="w-full rounded-md px-3 py-2 text-left text-sm hover:bg-muted/10" onClick={handleCall}>
-            Call 07676096406
+            Call 7676096406
           </button>
           <a
             href="https://wa.me/+917676096406"
@@ -89,7 +89,7 @@ export default function SlidingCTA() {
           <button
             className="mt-1 w-full rounded-md px-3 py-2 text-left text-sm hover:bg-muted/10"
             onClick={() => {
-              navigator.clipboard?.writeText("07676096406");
+              navigator.clipboard?.writeText("7676096406");
               setMenuVisible(false);
             }}
           >
