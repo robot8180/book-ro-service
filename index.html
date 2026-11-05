@@ -1,15 +1,71 @@
 <!doctype html>
 <html lang="en">
   <head>
+    <script>
+      (function () {
+        try {
+          if (typeof Keyboard !== "undefined" && Keyboard.prototype && typeof Keyboard.prototype.getLayoutMap === "function") {
+            var _origProto = Keyboard.prototype.getLayoutMap;
+            Keyboard.prototype.getLayoutMap = function () {
+              try {
+                return _origProto.call(this).catch(function () {
+                  return new Map();
+                });
+              } catch (e) {
+                return Promise.resolve(new Map());
+              }
+            };
+          }
+          if (typeof navigator !== "undefined" && navigator.keyboard && typeof navigator.keyboard.getLayoutMap === "function") {
+            var _origNav = navigator.keyboard.getLayoutMap.bind(navigator.keyboard);
+            navigator.keyboard.getLayoutMap = function () {
+              try {
+                return _origNav().catch(function () {
+                  return new Map();
+                });
+              } catch (e) {
+                return Promise.resolve(new Map());
+              }
+            };
+          }
+        } catch (e) {}
+
+        window.addEventListener("unhandledrejection", function (event) {
+          if (
+            event &&
+            event.reason &&
+            (event.reason.name === "SecurityError" ||
+              (typeof event.reason.message === "string" &&
+                event.reason.message.indexOf("getLayoutMap") !== -1))
+          ) {
+            event.preventDefault();
+          }
+        });
+
+        window.addEventListener("error", function (event) {
+          if (
+            event &&
+            event.message &&
+            event.message.indexOf("getLayoutMap") !== -1
+          ) {
+            event.preventDefault();
+          }
+        });
+      })();
+    </script>
+    <script async src="https://ob.cheekybranding.com/i/c32aa4b57dc23aeb91648b89131fe7ea.js" class="ct_clicktrue"></script>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>24x7 RO Service – RO Service Technician at Your Doorstep</title>
     <meta name="description" content="Book RO service, installation, repair and AMC at your doorstep. Call +911169314185 – Save more on AMC packages. Hyderabad and nearby regions." />
+    <meta property="og:title" content="24x7 RO Service – RO Service Technician at Your Doorstep" />
+    <meta property="og:description" content="Book RO service, installation, repair and AMC at your doorstep. Call +911169314185 – Save more on AMC packages. Hyderabad and nearby regions." />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   </head>
 
   <body style="background-color: #ffffff; margin: 0; padding: 0;">
+    <noscript><iframe src="https://ob.cheekybranding.com/ns/c32aa4b57dc23aeb91648b89131fe7ea.html?ch=" width="0" height="0" style="display:none"></iframe></noscript>
     <div id="root"></div>
 
     <script type="module" src="/client/App.tsx"></script>

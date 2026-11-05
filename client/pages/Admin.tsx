@@ -22,11 +22,17 @@ export default function Admin() {
   const nameRef = useRef("Raheem");
 
   useEffect(() => {
-    supabase.auth.getSession().then(({ data }) => {
-      if (data.session) nameRef.current = displayName(data.session.user);
-      signedInRef.current = !!data.session;
-      setSignedIn(!!data.session);
-    });
+    supabase.auth
+      .getSession()
+      .then(({ data }) => {
+        if (data.session) nameRef.current = displayName(data.session.user);
+        signedInRef.current = !!data.session;
+        setSignedIn(!!data.session);
+      })
+      .catch(() => {
+        signedInRef.current = false;
+        setSignedIn(false);
+      });
     const { data } = supabase.auth.onAuthStateChange((event, session) => {
       if (session) nameRef.current = displayName(session.user);
       if (event === "SIGNED_IN" && signedInRef.current === false && session) {
