@@ -1,7 +1,7 @@
 {
-  "name": "24x7 RO Service – Doorstep RO Repair & AMC",
+  "name": "BOOK RO SERVICE – Doorstep RO Repair & AMC",
   "description": "Book RO service, installation, repair and AMC at your doorstep. Professional RO service technicians.",
-  "prompt": "24x7 RO Service web application for booking RO repair, installation, and AMC packages.",
+  "prompt": "BOOK RO SERVICE web application for booking RO repair, installation, and AMC packages.",
   "permissions": [],
   "capabilities": [
     "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"

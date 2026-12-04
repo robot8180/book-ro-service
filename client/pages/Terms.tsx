@@ -5,7 +5,7 @@ export default function Terms() {
         <h1 className="text-3xl font-extrabold">Terms & Conditions</h1>
         <p className="mt-4 text-muted-foreground">Last updated: September 2025</p>
 
-        <p className="mt-6">These Terms & Conditions govern your use of 24x7ro-service-center (RO Service) website and services. By accessing or using our website or booking services you agree to these terms.</p>
+        <p className="mt-6">These Terms & Conditions govern your use of BOOK RO SERVICE (24x7ro-service-center.in) website and services. By accessing or using our website or booking services you agree to these terms.</p>
 
         <h2 className="mt-6 text-xl font-semibold">Services</h2>
         <p className="mt-3 text-sm text-muted-foreground">We provide doorstep RO installation, repair, maintenance and annual maintenance contracts (AMCs). Service availability, pricing and timelines are subject to change and may vary by location.</p>

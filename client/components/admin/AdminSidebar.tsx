@@ -45,7 +45,7 @@ export default function AdminSidebar({
             RO
           </div>
           <div className={cn("min-w-0 flex-1", collapsed && "md:hidden")}>
-            <div className="truncate text-sm font-semibold text-white">RO Service</div>
+            <div className="truncate text-sm font-semibold text-white">BOOK RO SERVICE</div>
             <div className="truncate text-[11px] text-slate-500">Admin console</div>
           </div>
           <button

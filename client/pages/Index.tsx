@@ -1,6 +1,8 @@
 import { CheckCircle2, Droplet, Wrench, ShieldCheck, BadgePercent, WrenchIcon, Hammer, Cog, Phone } from "lucide-react";
 import ReviewsSection from "@/components/site/ReviewsSection";
 import BookingForm from "@/components/site/BookingForm";
+import { Link } from "react-router-dom";
+import { brands } from "@/lib/brands";
 
 const Bullet = ({ children }: { children: React.ReactNode }) => (
   <li className="flex items-start gap-3">
@@ -16,22 +18,23 @@ export default function Index() {
       <section className="relative">
         <div className="container grid gap-10 py-14 md:grid-cols-2 md:items-center">
           <div>
-            <p className="text-sm font-semibold text-accent">at Just</p>
+            <p className="text-sm font-semibold text-accent">Independent RO service in Bangalore</p>
             <h1 className="mt-2 text-4xl font-extrabold tracking-tight md:text-5xl">
               Get <span className="text-primary">RO Service Technician</span>
               <br /> at Your Doorstep
             </h1>
             <div className="mt-3 flex items-baseline gap-3 text-2xl font-black">
-              <span className="line-through text-muted-foreground/60">₹ 399</span>
+              <span className="text-base font-semibold text-muted-foreground">Visit &amp; inspection</span>
               <span className="text-accent">₹ 299*</span>
             </div>
             <ul className="mt-6 space-y-3 text-base">
               <Bullet>Includes Full Water Purifier Checkup</Bullet>
               <Bullet>Service & spare part charges extra as per rate card</Bullet>
-              <Bullet>Save Up To 50% on Annual Maintenance (AMC)</Bullet>
-              <Bullet>Branded & Non-Branded RO Authentic Service</Bullet>
+              <Bullet>Save on regular service with Annual Maintenance (AMC) plans</Bullet>
+              <Bullet>Service for all branded & non-branded RO purifiers</Bullet>
               <Bullet>Installation, Repair & Relocation Services</Bullet>
             </ul>
+            <p className="mt-3 text-xs text-muted-foreground">*Parts and repair work extra, quoted and agreed before any work.</p>
             <div className="mt-8 flex flex-wrap gap-3">
               <a
                 href="tel:7676096406"
@@ -91,12 +94,39 @@ export default function Index() {
         </div>
       </section>
 
+      {/* Brands */}
+      <section className="bg-white py-16 md:py-20">
+        <div className="container">
+          <h2 className="text-center text-3xl font-extrabold tracking-tight md:text-4xl">
+            Brands We <span className="text-primary">Service</span>
+          </h2>
+          <p className="mx-auto mt-4 max-w-2xl text-center text-muted-foreground">
+            Repair, filter change, installation and AMC for all major water purifier brands.
+          </p>
+          <div className="mx-auto mt-10 grid max-w-5xl grid-cols-2 gap-4 sm:grid-cols-3">
+            {brands.map((b) => (
+              <Link
+                key={b.slug}
+                to={`/${b.slug}`}
+                className="group flex flex-col items-center gap-3 rounded-2xl bg-white p-6 shadow-sm ring-1 ring-border transition hover:-translate-y-1 hover:shadow-lg hover:ring-primary/40"
+              >
+                <img src={b.logo} alt={`${b.name} logo`} className="h-10 w-28 object-contain" loading="lazy" />
+                <span className="text-sm font-semibold text-foreground group-hover:text-primary">{b.name} RO Service →</span>
+              </Link>
+            ))}
+          </div>
+          <p className="mx-auto mt-6 max-w-2xl text-center text-xs text-muted-foreground">
+            Independent service provider. Brand names and logos only identify the purifiers we service.
+          </p>
+        </div>
+      </section>
+
       {/* Why choose us */}
       <section className="bg-muted/30 py-16 md:py-24">
         <div className="container">
           <h2 className="text-center text-3xl font-extrabold tracking-tight md:text-4xl">Why Choose us?</h2>
           <p className="mx-auto mt-4 max-w-3xl text-center text-muted-foreground">
-            Home Water Purifier Service Center stands out in Bangalore for transparent pricing, trained technicians and
+            BOOK RO SERVICE stands out in Bangalore for transparent pricing, trained technicians and
             quick doorstep service.
           </p>
           <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">

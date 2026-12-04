@@ -3,9 +3,9 @@ export default function Privacy() {
     <section className="container py-16">
       <div className="mx-auto max-w-3xl">
         <h1 className="text-3xl font-extrabold">Privacy Policy</h1>
-        <p className="mt-4 text-muted-foreground">Last updated: September 2025</p>
+        <p className="mt-4 text-muted-foreground">Last updated: December 2026</p>
 
-        <p className="mt-6">At 24x7ro-service-center (operating as RO Service) we respect your privacy and are committed to protecting the personal information you share with us. This Privacy Policy explains how we collect, use, disclose and protect your information when you use our website or services.</p>
+        <p className="mt-6">At 24x7ro-service-center (operating as BOOK RO SERVICE) we respect your privacy and are committed to protecting the personal information you share with us. This Privacy Policy explains how we collect, use, disclose and protect your information when you use our website or services.</p>
 
         <h2 className="mt-6 text-xl font-semibold">Information We Collect</h2>
         <ul className="mt-3 list-disc pl-6 text-sm text-muted-foreground space-y-2">
@@ -29,6 +29,10 @@ export default function Privacy() {
           <li>Payment processors when you make a payment.</li>
           <li>Law enforcement or regulators when required by law.</li>
         </ul>
+
+        <h2 className="mt-6 text-xl font-semibold">Cookies, Analytics &amp; Advertising</h2>
+        <p className="mt-3 text-sm text-muted-foreground">We use cookies and similar technologies to understand how visitors use our website, to measure the results of our advertising (including Google Ads) and to protect our ads from invalid or fraudulent clicks. Third parties such as Google may use cookies to show our ads to you on other websites based on your past visits. You can opt out of personalised advertising at <a href="https://adssettings.google.com" target="_blank" rel="noopener noreferrer" className="text-primary">adssettings.google.com</a> and manage cookies in your browser settings.</p>
+        <p className="mt-3 text-sm text-muted-foreground">Booking and contact forms are processed by our form and database service providers only to handle your request.</p>
 
         <h2 className="mt-6 text-xl font-semibold">Your Choices</h2>
         <p className="mt-3 text-sm text-muted-foreground">You can choose not to provide certain personal information, but this may limit our ability to provide services. You may also opt out of marketing communications by contacting us or using an unsubscribe option where available.</p>

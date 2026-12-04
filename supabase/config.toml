@@ -1,0 +1,3 @@
+# The website calls the ingest function without a key, so JWT checks must be off.
+[functions.ingest]
+verify_jwt = false

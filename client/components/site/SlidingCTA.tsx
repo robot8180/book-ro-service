@@ -1,8 +1,11 @@
 import React, { useEffect, useRef, useState } from "react";
-import { Phone, MessageCircle } from "lucide-react";
+import { MessageCircle, CalendarCheck } from "lucide-react";
+import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
+import BookingForm from "./BookingForm";
 
 export default function SlidingCTA() {
   const [menuVisible, setMenuVisible] = useState(false);
+  const [bookingOpen, setBookingOpen] = useState(false);
   const menuRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
@@ -27,9 +30,30 @@ export default function SlidingCTA() {
 
   return (
     <>
+      <button
+        type="button"
+        onClick={() => setBookingOpen(true)}
+        className={`fixed right-4 top-[calc(50%+48px)] z-[60] ${bookingOpen ? "hidden" : "flex"} h-14 w-14 flex-col items-center justify-center rounded-2xl bg-orange-500 text-white shadow-lg hover:bg-orange-600 transition-transform duration-200 hover:scale-105 active:scale-95 touch-manipulation sm:h-16 sm:w-16`}
+        aria-label="Book a service"
+        data-track="Floating Book"
+        style={{ WebkitTapHighlightColor: "transparent" }}
+      >
+        <CalendarCheck className="h-5 w-5 sm:h-6 sm:w-6" />
+        <span className="mt-0.5 text-[8px] font-semibold uppercase tracking-wide sm:text-[9px]">Book</span>
+      </button>
+
+      <Dialog open={bookingOpen} onOpenChange={setBookingOpen}>
+        <DialogContent className="max-h-[90vh] w-[calc(100%-2rem)] max-w-xl overflow-y-auto rounded-3xl border-0 bg-transparent p-0 text-white shadow-none">
+          <DialogTitle className="sr-only">Book an RO service</DialogTitle>
+          <div className="text-foreground">
+            <BookingForm onSuccess={() => setBookingOpen(false)} />
+          </div>
+        </DialogContent>
+      </Dialog>
+
       <a
         href="tel:7676096406"
-        className="fixed right-4 top-[calc(50%-40px)] z-[60] flex h-14 w-14 flex-col items-center justify-center rounded-2xl bg-primary text-primary-foreground shadow-lg transition-transform duration-200 hover:scale-105 active:scale-95 touch-manipulation sm:h-16 sm:w-16"
+        className={`fixed right-4 top-[calc(50%-128px)] z-[60] ${bookingOpen ? "hidden" : "flex"} h-14 w-14 flex-col items-center justify-center rounded-2xl bg-primary text-primary-foreground shadow-lg transition-transform duration-200 hover:scale-105 active:scale-95 touch-manipulation sm:h-16 sm:w-16`}
         aria-label="Call Now"
         style={{ WebkitTapHighlightColor: "transparent" }}
       >
@@ -54,7 +78,7 @@ export default function SlidingCTA() {
         href="https://wa.me/917676096406?text=Hello%2C%20I%20need%20my%20water%20purifier%20repaired.%20Please%20schedule%20a%20technician%20visit%20at%20my%20location.%20Thank%20you!"
         target="_blank"
         rel="noopener noreferrer"
-        className="fixed right-4 top-[calc(50%+48px)] z-[60] flex h-14 w-14 flex-col items-center justify-center rounded-2xl bg-[#25D366] text-white shadow-lg transition-transform duration-200 hover:scale-105 active:scale-95 touch-manipulation sm:h-16 sm:w-16"
+        className={`fixed right-4 top-[calc(50%-40px)] z-[60] ${bookingOpen ? "hidden" : "flex"} h-14 w-14 flex-col items-center justify-center rounded-2xl bg-[#25D366] text-white shadow-lg transition-transform duration-200 hover:scale-105 active:scale-95 touch-manipulation sm:h-16 sm:w-16`}
         aria-label="Chat on WhatsApp"
         style={{ WebkitTapHighlightColor: "transparent" }}
       >

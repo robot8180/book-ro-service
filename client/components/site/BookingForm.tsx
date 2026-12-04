@@ -8,7 +8,7 @@ const fieldClass =
 
 const labelClass = "mb-2 flex items-center gap-2 text-sm font-semibold text-foreground";
 
-export default function BookingForm() {
+export default function BookingForm({ onSuccess }: { onSuccess?: () => void } = {}) {
   const [formData, setFormData] = useState({
     name: "",
     phone: "",
@@ -52,6 +52,7 @@ export default function BookingForm() {
       if (saved || emailed) {
         toast({ title: "Booking received", description: "We will call you within 2 hours." });
         setFormData({ name: "", phone: "", location: "", issue: "" });
+        onSuccess?.();
       } else {
         toast({ title: "Error", description: "Booking failed. Please try again or call us." });
       }

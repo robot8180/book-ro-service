@@ -60,6 +60,18 @@ export default function Contact() {
         <h1 className="text-3xl font-extrabold">Contact Us</h1>
         <p className="mt-2 text-muted-foreground">Reach out for bookings, AMC, or any questions. Call us at <a href="tel:+917676096406" className="text-primary">+91 7676096406</a>.</p>
 
+        <div className="mt-6 grid gap-4 rounded-2xl bg-white p-6 text-sm shadow-sm ring-1 ring-border sm:grid-cols-2">
+          <div>
+            <div className="font-semibold text-foreground">BOOK RO SERVICE</div>
+            <div className="text-muted-foreground">Independent water purifier service provider</div>
+            <div className="mt-2 text-muted-foreground">Bangalore, Karnataka</div>
+          </div>
+          <div className="space-y-1 text-muted-foreground">
+            <div>Phone: <a href="tel:+917676096406" className="text-primary">+91 76760 96406</a></div>
+            <div>WhatsApp: <a href="https://wa.me/+917676096406" target="_blank" rel="noopener noreferrer" className="text-primary">+91 76760 96406</a></div>
+            <div>Email: <a href="mailto:24x7roservice@gmail.com" className="text-primary">24x7roservice@gmail.com</a></div>          </div>
+        </div>
+
         <form className="mt-8 grid gap-4" onSubmit={handleSubmit}>
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <label className="flex flex-col">

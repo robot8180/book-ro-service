@@ -1,11 +1,12 @@
 import { Link, NavLink } from "react-router-dom";
-import { Phone } from "lucide-react";
+import { Phone, ChevronDown } from "lucide-react";
 import WhatsAppIcon from "./WhatsAppIcon";
+import { brands } from "@/lib/brands";
 
 function Brand() {
   return (
-    <Link to="/" className="flex items-center font-extrabold text-base md:text-lg text-primary">
-      RO Service
+    <Link to="/" className="flex items-center whitespace-nowrap font-extrabold text-sm sm:text-base md:text-lg tracking-tight text-primary">
+      BOOK RO SERVICE
     </Link>
   );
 }
@@ -14,7 +15,6 @@ const nav = [
   { to: "/", label: "Home" },
   { to: "/about", label: "About Us" },
   { to: "/services", label: "Services" },
-  { to: "/gallery", label: "Gallery" },
   { to: "/contact", label: "Contact" },
 ];
 
@@ -36,6 +36,29 @@ export default function Header() {
               {n.label}
             </NavLink>
           ))}
+          <div className="group relative">
+            <button
+              type="button"
+              className="inline-flex items-center gap-1 text-foreground/70 transition-colors hover:text-primary group-focus-within:text-primary"
+              aria-haspopup="true"
+            >
+              Brands <ChevronDown className="h-4 w-4 transition-transform group-hover:rotate-180" />
+            </button>
+            <div className="invisible absolute right-0 top-full z-50 pt-3 opacity-0 transition-all group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100">
+              <div className="w-60 rounded-xl border border-primary/15 bg-white p-2 shadow-xl">
+                {brands.map((b) => (
+                  <Link
+                    key={b.slug}
+                    to={`/${b.slug}`}
+                    className="flex items-center gap-3 rounded-lg px-3 py-2 text-foreground/80 hover:bg-primary/5 hover:text-primary"
+                  >
+                    <img src={b.logo} alt="" className="h-5 w-12 object-contain" />
+                    <span>{b.name} RO Service</span>
+                  </Link>
+                ))}
+              </div>
+            </div>
+          </div>
         </nav>
         <div className="flex items-center gap-2">
           <a
