@@ -62,12 +62,12 @@ export default function Header() {
         </nav>
         <div className="flex items-center gap-2">
           <a
-            href="tel:7676096406"
+            href="tel:+917676096406"
             className="md:hidden inline-flex items-center gap-2 rounded-full bg-accent px-4 py-2 text-sm font-semibold text-white shadow hover:bg-accent/90"
-            aria-label="Call Now 7676096406"
+            aria-label="Call Now +91 76760 96406"
           >
             <Phone className="ring-icon h-4 w-4" />
-            <span>7676096406</span>
+            <span>+91 76760 96406</span>
           </a>
           <a
             href="https://wa.me/+917676096406"

@@ -44,7 +44,7 @@ export default function Privacy() {
         <p className="mt-3 text-sm text-muted-foreground">We retain personal information for as long as necessary to provide services, comply with legal obligations and resolve disputes.</p>
 
         <h2 className="mt-6 text-xl font-semibold">Contact Us</h2>
-        <p className="mt-3 text-sm text-muted-foreground">If you have questions about this Privacy Policy or wish to exercise your rights, email us at <a href="mailto:24x7roservice@gmail.com" className="text-primary">24x7roservice@gmail.com</a> or call <a href="tel:+917676096406" className="text-primary">+91 7676096406</a>.</p>
+        <p className="mt-3 text-sm text-muted-foreground">If you have questions about this Privacy Policy or wish to exercise your rights, email us at <a href="mailto:24x7roservice@gmail.com" className="text-primary">24x7roservice@gmail.com</a> or call <a href="tel:+917676096406" className="text-primary">+91 76760 96406</a>.</p>
 
         <p className="mt-6 text-sm text-muted-foreground">By using our site and services you agree to the terms of this policy.</p>
       </div>

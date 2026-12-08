@@ -25,7 +25,7 @@ export default function SlidingCTA() {
   }, []);
 
   function handleCall() {
-    window.location.href = "tel:7676096406";
+    window.location.href = "tel:+917676096406";
   }
 
   return (
@@ -52,7 +52,7 @@ export default function SlidingCTA() {
       </Dialog>
 
       <a
-        href="tel:7676096406"
+        href="tel:+917676096406"
         className={`fixed right-4 top-[calc(50%-128px)] z-[60] ${bookingOpen ? "hidden" : "flex"} h-14 w-14 flex-col items-center justify-center rounded-2xl bg-primary text-primary-foreground shadow-lg transition-transform duration-200 hover:scale-105 active:scale-95 touch-manipulation sm:h-16 sm:w-16`}
         aria-label="Call Now"
         style={{ WebkitTapHighlightColor: "transparent" }}
@@ -99,7 +99,7 @@ export default function SlidingCTA() {
           aria-label="Call actions"
         >
           <button className="w-full rounded-md px-3 py-2 text-left text-sm hover:bg-muted/10" onClick={handleCall}>
-            Call 7676096406
+            Call +91 76760 96406
           </button>
           <a
             href="https://wa.me/+917676096406"
@@ -113,7 +113,7 @@ export default function SlidingCTA() {
           <button
             className="mt-1 w-full rounded-md px-3 py-2 text-left text-sm hover:bg-muted/10"
             onClick={() => {
-              navigator.clipboard?.writeText("7676096406");
+              navigator.clipboard?.writeText("+91 76760 96406");
               setMenuVisible(false);
             }}
           >

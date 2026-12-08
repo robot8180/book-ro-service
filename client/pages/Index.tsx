@@ -37,16 +37,16 @@ export default function Index() {
             <p className="mt-3 text-xs text-muted-foreground">*Parts and repair work extra, quoted and agreed before any work.</p>
             <div className="mt-8 flex flex-wrap gap-3">
               <a
-                href="tel:7676096406"
+                href="tel:+917676096406"
                 className="inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3 font-semibold text-primary-foreground shadow hover:bg-primary/90"
               >
                 <Phone className="h-5 w-5" /> Book/Call Now
               </a>
               <a
-                href="tel:7676096406"
+                href="tel:+917676096406"
                 className="inline-flex items-center gap-2 rounded-full border border-primary px-6 py-3 font-semibold text-primary hover:bg-primary/5"
               >
-                For Booking Call 7676096406
+                For Booking Call +91 76760 96406
               </a>
             </div>
           </div>
@@ -169,7 +169,7 @@ export default function Index() {
           ))}
         </div>
         <div className="mt-10 text-center">
-          <a href="tel:7676096406" className="rounded-full bg-accent px-8 py-3 font-semibold text-white shadow hover:bg-accent/90">
+          <a href="tel:+917676096406" className="rounded-full bg-accent px-8 py-3 font-semibold text-white shadow hover:bg-accent/90">
             Call to Subscribe
           </a>
         </div>

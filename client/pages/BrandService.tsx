@@ -32,6 +32,7 @@ import {
   generalFaqs,
   serviceAreas,
   PHONE,
+  PHONE_DISPLAY,
   WHATSAPP_URL,
   VISIT_FEE,
 } from "@/lib/brands";
@@ -280,7 +281,7 @@ export default function BrandService({ brand }: { brand: Brand }) {
   const { name, accent } = brand;
   usePageMeta(
     `${name} RO Water Purifier Service & Repair in Bangalore | BOOK RO SERVICE`,
-    `${name} water purifier repair, filter change, installation and AMC at your doorstep in Bangalore. Independent service provider. Visit ₹${VISIT_FEE}, parts extra. Call ${PHONE}.`,
+    `${name} water purifier repair, filter change, installation and AMC at your doorstep in Bangalore. Independent service provider. Visit ₹${VISIT_FEE}, parts extra. Call ${PHONE_DISPLAY}.`,
   );
 
   const faqs = [...brand.faqs, ...generalFaqs];
@@ -360,7 +361,7 @@ export default function BrandService({ brand }: { brand: Brand }) {
                   className={`group relative inline-flex items-center justify-center gap-2 overflow-hidden rounded-lg bg-gradient-to-r ${accent.from} ${accent.to} px-6 py-3 font-bold text-white shadow-lg hover:shadow-xl`}
                 >
                   <span className="absolute inset-0 -translate-x-full -skew-x-12 bg-white/25 transition-transform duration-700 group-hover:translate-x-full" />
-                  <Phone className="ring-icon relative h-4 w-4" /> <span className="relative">Call Now: {PHONE}</span>
+                  <Phone className="ring-icon relative h-4 w-4" /> <span className="relative">Call Now: {PHONE_DISPLAY}</span>
                 </motion.a>
                 <motion.a
                   href={WHATSAPP_URL}
@@ -429,7 +430,7 @@ export default function BrandService({ brand }: { brand: Brand }) {
                 ))}
               </motion.ul>
               <motion.p variants={fadeUp} className="text-sm text-slate-600">
-                Prefer to talk? Call <a href={`tel:${PHONE}`} className="font-bold text-primary">{PHONE}</a>
+                Prefer to talk? Call <a href={`tel:${PHONE}`} className="font-bold text-primary">{PHONE_DISPLAY}</a>
               </motion.p>
             </Reveal>
             <Reveal
@@ -571,7 +572,7 @@ export default function BrandService({ brand }: { brand: Brand }) {
                     whileTap={{ scale: 0.97 }}
                     className="inline-flex items-center justify-center gap-2 rounded-lg border-2 border-white px-6 py-3 font-bold text-white hover:bg-white/10"
                   >
-                    <Phone className="ring-icon h-4 w-4" /> {PHONE}
+                    <Phone className="ring-icon h-4 w-4" /> {PHONE_DISPLAY}
                   </motion.a>
                 </div>
               </div>
@@ -742,7 +743,7 @@ export default function BrandService({ brand }: { brand: Brand }) {
                 transition={{ boxShadow: { duration: 1.8, repeat: Infinity } }}
                 className="inline-flex items-center justify-center gap-2 rounded-lg bg-white px-8 py-4 font-bold text-slate-900 shadow-lg"
               >
-                <Phone className="ring-icon h-5 w-5" /> Call Now: {PHONE}
+                <Phone className="ring-icon h-5 w-5" /> Call Now: {PHONE_DISPLAY}
               </motion.a>
               <motion.a
                 href={WHATSAPP_URL}

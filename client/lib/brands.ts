@@ -34,7 +34,7 @@ export interface Brand {
 const img = (file: string) => `/brands/${file}`;
 
 export const VISIT_FEE = 299;
-export const PHONE = "7676096406";
+export const PHONE = "+917676096406";
 export const PHONE_DISPLAY = "+91 76760 96406";
 export const WHATSAPP_URL = "https://wa.me/+917676096406";
 

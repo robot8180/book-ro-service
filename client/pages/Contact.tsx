@@ -58,7 +58,7 @@ export default function Contact() {
     <section className="container py-20">
       <div className="mx-auto max-w-3xl">
         <h1 className="text-3xl font-extrabold">Contact Us</h1>
-        <p className="mt-2 text-muted-foreground">Reach out for bookings, AMC, or any questions. Call us at <a href="tel:+917676096406" className="text-primary">+91 7676096406</a>.</p>
+        <p className="mt-2 text-muted-foreground">Reach out for bookings, AMC, or any questions. Call us at <a href="tel:+917676096406" className="text-primary">+91 76760 96406</a>.</p>
 
         <div className="mt-6 grid gap-4 rounded-2xl bg-white p-6 text-sm shadow-sm ring-1 ring-border sm:grid-cols-2">
           <div>

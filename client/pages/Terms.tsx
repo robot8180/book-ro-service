@@ -30,7 +30,7 @@ export default function Terms() {
         <p className="mt-3 text-sm text-muted-foreground">We may update these terms from time to time. We will post updates on our website; your continued use of services constitutes acceptance of the updated terms.</p>
 
         <h2 className="mt-6 text-xl font-semibold">Contact</h2>
-        <p className="mt-3 text-sm text-muted-foreground">For questions about these Terms, contact us at <a href="mailto:24x7roservice@gmail.com" className="text-primary">24x7roservice@gmail.com</a> or call <a href="tel:+917676096406" className="text-primary">+91 7676096406</a>.</p>
+        <p className="mt-3 text-sm text-muted-foreground">For questions about these Terms, contact us at <a href="mailto:24x7roservice@gmail.com" className="text-primary">24x7roservice@gmail.com</a> or call <a href="tel:+917676096406" className="text-primary">+91 76760 96406</a>.</p>
       </div>
     </section>
   );
