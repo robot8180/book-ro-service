@@ -361,6 +361,52 @@ export const brands: Brand[] = [
       },
     ],
   },
+  {
+    slug: "lg-ro-service",
+    name: "LG",
+    accent: { from: "from-rose-700", to: "to-pink-800", text: "text-rose-800", soft: "bg-rose-50" },
+    logo: img("lg-logo.svg"),
+    intro:
+      "Doorstep repair, filter change, installation and AMC for LG RO, UV and Mineral Booster water purifiers with stainless-steel tanks across Bangalore.",
+    about: [
+      "LG is a South Korean electronics company, and LG Electronics India sells a range of water purifiers built for Indian water. Most current LG models have an 8-litre stainless-steel storage tank and combine RO with UV, UF and a Mineral Booster stage.",
+      "Many LG purifiers also run a UV lamp inside the tank to keep stored water fresh. We check the filters, the in-tank UV, the steel tank and the electronics on every visit.",
+    ],
+    technologies: [
+      { title: "True RO + multi-stage filtration", text: "RO with UV, UF or both, depending on the model. We check the membrane and every cartridge, not just the first filter." },
+      { title: "Mineral Booster", text: "A cartridge that adds calcium and magnesium back after RO. It wears out over time and is replaced separately." },
+      { title: "Stainless-steel tank & in-tank UV", text: "An airtight steel tank with a UV lamp that runs at intervals to keep stored water fresh. We clean the tank and test the UV." },
+      { title: "Digital Sterilizing Care", text: "LG's contactless cleaning of the inner water path on supported models. We check it is working during service." },
+    ],
+    models: [
+      { name: "LG WW184ETB", image: img("lg-ww184etb.jpg"), note: "RO + UV + UF, Mineral Booster" },
+      { name: "LG WW176GTBW", image: img("lg-ww176gtbw.jpg"), note: "RO + UV, glass finish, steel tank" },
+      { name: "LG WW156RTTB", image: img("lg-ww156rttb.jpg"), note: "RO + UV, Mineral Booster" },
+    ],
+    otherModels: ["WW151NT", "WW155NTB", "WW146RTLB", "WW146RTLC", "WW156RTTC", "WW136RTNB", "WW141NF", "WW132NF", "WW131NF", "WW180EP", "WW151NP", "WW140NP", "WW130NP"],
+    problems: [
+      "Replace-filter light staying on",
+      "No water or slow filling of the steel tank",
+      "In-tank UV indicator not working",
+      "Water leaking from the tap or bottom of the unit",
+      "Water tasting flat or different after a filter change",
+      "Purifier not switching off when the tank is full",
+    ],
+    faqs: [
+      {
+        q: "Do you replace the LG Mineral Booster cartridge?",
+        a: "Yes. We confirm your exact model, show you the cartridge and its price, and fit it only after you agree.",
+      },
+      {
+        q: "Why is the UV light on my LG purifier not working?",
+        a: "It is usually a worn-out UV lamp or a faulty UV board. We test both and replace only the part that has failed.",
+      },
+      {
+        q: "My LG purifier is under LG's warranty or maintenance plan. Should I book you?",
+        a: "While your purifier is covered by LG's own warranty or maintenance plan, use that service first. We service LG purifiers that are out of warranty or not on an LG plan.",
+      },
+    ],
+  },
 ];
 
 export const generalFaqs: BrandFaq[] = [
