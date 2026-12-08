@@ -344,7 +344,7 @@ export default function BrandService({ brand }: { brand: Brand }) {
               <motion.div variants={fadeUp} className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
                 <motion.button
                   type="button"
-                  onClick={scrollToBook}
+                  onClick={scrollToBook} data-track="Hero Book Online"
                   whileHover={{ scale: 1.05 }}
                   whileTap={{ scale: 0.97 }}
                   animate={{ boxShadow: ["0 0 0 0 rgba(249,115,22,0.55)", "0 0 0 12px rgba(249,115,22,0)"] }}
@@ -355,7 +355,7 @@ export default function BrandService({ brand }: { brand: Brand }) {
                   <CalendarCheck className="relative h-4 w-4" /> <span className="relative">Book Service Online</span>
                 </motion.button>
                 <motion.a
-                  href={`tel:${PHONE}`}
+                  href={`tel:${PHONE}`} data-track="Hero Call"
                   whileHover={{ scale: 1.05 }}
                   whileTap={{ scale: 0.97 }}
                   className={`group relative inline-flex items-center justify-center gap-2 overflow-hidden rounded-lg bg-gradient-to-r ${accent.from} ${accent.to} px-6 py-3 font-bold text-white shadow-lg hover:shadow-xl`}
@@ -364,7 +364,7 @@ export default function BrandService({ brand }: { brand: Brand }) {
                   <Phone className="ring-icon relative h-4 w-4" /> <span className="relative">Call Now: {PHONE_DISPLAY}</span>
                 </motion.a>
                 <motion.a
-                  href={WHATSAPP_URL}
+                  href={WHATSAPP_URL} data-track="Hero WhatsApp"
                   target="_blank"
                   rel="noopener noreferrer"
                   whileHover={{ scale: 1.05 }}
@@ -430,7 +430,7 @@ export default function BrandService({ brand }: { brand: Brand }) {
                 ))}
               </motion.ul>
               <motion.p variants={fadeUp} className="text-sm text-slate-600">
-                Prefer to talk? Call <a href={`tel:${PHONE}`} className="font-bold text-primary">{PHONE_DISPLAY}</a>
+                Prefer to talk? Call <a href={`tel:${PHONE}`} data-track="Form Section Call" className="font-bold text-primary">{PHONE_DISPLAY}</a>
               </motion.p>
             </Reveal>
             <Reveal
@@ -559,7 +559,7 @@ export default function BrandService({ brand }: { brand: Brand }) {
                 <div className="relative flex flex-col gap-3 sm:flex-row">
                   <motion.button
                     type="button"
-                    onClick={scrollToBook}
+                    onClick={scrollToBook} data-track="Banner Book Now"
                     whileHover={{ scale: 1.05 }}
                     whileTap={{ scale: 0.97 }}
                     className="inline-flex items-center justify-center gap-2 rounded-lg bg-white px-6 py-3 font-bold text-orange-600 shadow-lg"
@@ -567,7 +567,7 @@ export default function BrandService({ brand }: { brand: Brand }) {
                     Book Now <ArrowRight className="h-4 w-4" />
                   </motion.button>
                   <motion.a
-                    href={`tel:${PHONE}`}
+                    href={`tel:${PHONE}`} data-track="Banner Call"
                     whileHover={{ scale: 1.05 }}
                     whileTap={{ scale: 0.97 }}
                     className="inline-flex items-center justify-center gap-2 rounded-lg border-2 border-white px-6 py-3 font-bold text-white hover:bg-white/10"
@@ -728,7 +728,7 @@ export default function BrandService({ brand }: { brand: Brand }) {
             <motion.div variants={fadeUp} className="flex flex-col justify-center gap-4 sm:flex-row">
               <motion.button
                 type="button"
-                onClick={scrollToBook}
+                onClick={scrollToBook} data-track="Final Book Online"
                 whileHover={{ scale: 1.06 }}
                 whileTap={{ scale: 0.97 }}
                 className="inline-flex items-center justify-center gap-2 rounded-lg bg-orange-500 px-8 py-4 font-bold text-white shadow-lg hover:bg-orange-600"
@@ -736,7 +736,7 @@ export default function BrandService({ brand }: { brand: Brand }) {
                 <CalendarCheck className="h-5 w-5" /> Book Online
               </motion.button>
               <motion.a
-                href={`tel:${PHONE}`}
+                href={`tel:${PHONE}`} data-track="Final Call"
                 whileHover={{ scale: 1.06 }}
                 whileTap={{ scale: 0.97 }}
                 animate={{ boxShadow: ["0 0 0 0 rgba(255,255,255,0.6)", "0 0 0 14px rgba(255,255,255,0)"] }}
@@ -746,7 +746,7 @@ export default function BrandService({ brand }: { brand: Brand }) {
                 <Phone className="ring-icon h-5 w-5" /> Call Now: {PHONE_DISPLAY}
               </motion.a>
               <motion.a
-                href={WHATSAPP_URL}
+                href={WHATSAPP_URL} data-track="Final WhatsApp"
                 target="_blank"
                 rel="noopener noreferrer"
                 whileHover={{ scale: 1.06 }}
