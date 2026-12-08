@@ -1,5 +1,7 @@
 import { useState } from "react";
 import { toast } from "@/components/ui/use-toast";
+import { useNavigate } from "react-router-dom";
+import { THANK_YOU_PATH, type ThankYouState } from "@/lib/gtm";
 
 export default function Contact() {
   const [name, setName] = useState("");
@@ -7,6 +9,7 @@ export default function Contact() {
   const [email, setEmail] = useState("");
   const [message, setMessage] = useState("");
   const [submitting, setSubmitting] = useState(false);
+  const navigate = useNavigate();
 
   function validate() {
     if (!name.trim()) return "Please enter your name.";
@@ -39,11 +42,14 @@ export default function Contact() {
       });
 
       if (response.ok) {
-        toast({ title: "Message sent", description: "Thank you — we will contact you shortly." });
-        setName("");
-        setPhone("");
-        setEmail("");
-        setMessage("");
+        const thanks: ThankYouState = {
+          form: "contact",
+          submissionId: crypto.randomUUID(),
+          phone,
+          email,
+          sourcePage: window.location.pathname,
+        };
+        navigate(THANK_YOU_PATH.contact, { state: thanks });
       } else {
         toast({ title: "Error", description: "Failed to send message. Please try again." });
       }
@@ -72,7 +78,7 @@ export default function Contact() {
             <div>Email: <a href="mailto:24x7roservice@gmail.com" className="text-primary">24x7roservice@gmail.com</a></div>          </div>
         </div>
 
-        <form className="mt-8 grid gap-4" onSubmit={handleSubmit}>
+        <form id="contact-form" className="mt-8 grid gap-4" onSubmit={handleSubmit}>
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <label className="flex flex-col">
               <span className="text-sm font-medium">Full name</span>

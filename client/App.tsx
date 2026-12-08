@@ -15,6 +15,7 @@ import Services from "./pages/Services";
 import Contact from "./pages/Contact";
 import Privacy from "./pages/Privacy";
 import Terms from "./pages/Terms";
+import ThankYou from "./pages/ThankYou";
 import Admin from "./pages/Admin";
 import Layout from "@/components/site/Layout";
 import ScrollToTop from "@/components/ScrollToTop";
@@ -42,6 +43,8 @@ const App = () => (
             <Route path="contact" element={<Contact />} />
             <Route path="privacy" element={<Privacy />} />
             <Route path="terms" element={<Terms />} />
+            <Route path="thank-you/booking" element={<ThankYou form="booking" />} />
+            <Route path="thank-you/contact" element={<ThankYou form="contact" />} />
             {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
             <Route path="*" element={<NotFound />} />
           </Route>

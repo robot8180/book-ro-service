@@ -2,6 +2,8 @@ import React, { useState } from "react";
 import { Phone, MapPin, Wrench, User, CalendarCheck } from "lucide-react";
 import { toast } from "@/components/ui/use-toast";
 import { submitBooking } from "@/lib/tracking";
+import { useNavigate } from "react-router-dom";
+import { THANK_YOU_PATH, type ThankYouState } from "@/lib/gtm";
 
 const fieldClass =
   "w-full h-12 rounded-xl border border-border bg-muted/30 px-4 text-base outline-none transition focus:border-primary focus:bg-white focus:ring-2 focus:ring-primary/30";
@@ -16,6 +18,7 @@ export default function BookingForm({ onSuccess }: { onSuccess?: () => void } = 
     issue: "",
   });
   const [submitting, setSubmitting] = useState(false);
+  const navigate = useNavigate();
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
     const { name, value } = e.target;
@@ -50,9 +53,16 @@ export default function BookingForm({ onSuccess }: { onSuccess?: () => void } = 
       ]);
 
       if (saved || emailed) {
-        toast({ title: "Booking received", description: "We will call you within 2 hours." });
+        const thanks: ThankYouState = {
+          form: "booking",
+          submissionId: crypto.randomUUID(),
+          phone: formData.phone,
+          service: formData.issue,
+          sourcePage: window.location.pathname,
+        };
         setFormData({ name: "", phone: "", location: "", issue: "" });
         onSuccess?.();
+        navigate(THANK_YOU_PATH.booking, { state: thanks });
       } else {
         toast({ title: "Error", description: "Booking failed. Please try again or call us." });
       }
@@ -65,6 +75,7 @@ export default function BookingForm({ onSuccess }: { onSuccess?: () => void } = 
 
   return (
     <form
+      aria-label="booking-form"
       onSubmit={handleSubmit}
       className="overflow-hidden rounded-3xl border border-primary/10 bg-white shadow-xl"
     >
