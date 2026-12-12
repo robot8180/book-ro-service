@@ -3,7 +3,6 @@ import { AnimatePresence, motion, MotionConfig, type Variants } from "framer-mot
 import {
   CheckCircle2,
   Phone,
-  MessageCircle,
   MapPin,
   Wrench,
   Droplets,
@@ -33,7 +32,6 @@ import {
   serviceAreas,
   PHONE,
   PHONE_DISPLAY,
-  WHATSAPP_URL,
   VISIT_FEE,
 } from "@/lib/brands";
 
@@ -131,7 +129,7 @@ const hoverLift = { y: -6, transition: { type: "spring", stiffness: 300, damping
 /* ---------- Static content ---------- */
 
 const steps = [
-  { title: "Call or WhatsApp", text: "Tell us your purifier brand, model and the problem." },
+  { title: "Call or book online", text: "Tell us your purifier brand, model and the problem." },
   { title: "Technician visit", text: "A technician visits at the agreed time and inspects the purifier." },
   { title: "Clear quote", text: "You get the price for parts and work before anything is done." },
   { title: "Fix & test", text: "We repair, clean and check output TDS in front of you." },
@@ -362,17 +360,6 @@ export default function BrandService({ brand }: { brand: Brand }) {
                 >
                   <span className="absolute inset-0 -translate-x-full -skew-x-12 bg-white/25 transition-transform duration-700 group-hover:translate-x-full" />
                   <Phone className="ring-icon relative h-4 w-4" /> <span className="relative">Call Now: {PHONE_DISPLAY}</span>
-                </motion.a>
-                <motion.a
-                  href={WHATSAPP_URL} data-track="Hero WhatsApp"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  whileHover={{ scale: 1.05 }}
-                  whileTap={{ scale: 0.97 }}
-                  className="group relative inline-flex items-center justify-center gap-2 overflow-hidden rounded-lg bg-[#25D366] px-6 py-3 font-bold text-white shadow-lg hover:bg-[#20BA5A]"
-                >
-                  <span className="absolute inset-0 -translate-x-full -skew-x-12 bg-white/25 transition-transform duration-700 group-hover:translate-x-full" />
-                  <MessageCircle className="relative h-4 w-4" /> <span className="relative">WhatsApp Booking</span>
                 </motion.a>
               </motion.div>
               <motion.p variants={fadeUp} className="mt-3 text-xs text-slate-500">
@@ -744,16 +731,6 @@ export default function BrandService({ brand }: { brand: Brand }) {
                 className="inline-flex items-center justify-center gap-2 rounded-lg bg-white px-8 py-4 font-bold text-slate-900 shadow-lg"
               >
                 <Phone className="ring-icon h-5 w-5" /> Call Now: {PHONE_DISPLAY}
-              </motion.a>
-              <motion.a
-                href={WHATSAPP_URL} data-track="Final WhatsApp"
-                target="_blank"
-                rel="noopener noreferrer"
-                whileHover={{ scale: 1.06 }}
-                whileTap={{ scale: 0.97 }}
-                className="inline-flex items-center justify-center gap-2 rounded-lg border-2 border-white px-8 py-4 font-bold text-white hover:bg-white/10"
-              >
-                <MessageCircle className="h-5 w-5" /> WhatsApp Us
               </motion.a>
             </motion.div>
           </Reveal>

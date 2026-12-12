@@ -74,7 +74,6 @@ export default function Contact() {
           </div>
           <div className="space-y-1 text-muted-foreground">
             <div>Phone: <a href="tel:+917676096406" className="text-primary">+91 76760 96406</a></div>
-            <div>WhatsApp: <a href="https://wa.me/+917676096406" target="_blank" rel="noopener noreferrer" className="text-primary">+91 76760 96406</a></div>
             <div>Email: <a href="mailto:24x7roservice@gmail.com" className="text-primary">24x7roservice@gmail.com</a></div>          </div>
         </div>
 

@@ -2,7 +2,7 @@ import { useEffect } from "react";
 import { Link, Navigate, useLocation } from "react-router-dom";
 import { CheckCircle2, Phone } from "lucide-react";
 import { pushDataLayer, toE164, type LeadForm, type ThankYouState } from "@/lib/gtm";
-import { PHONE, PHONE_DISPLAY, WHATSAPP_URL } from "@/lib/brands";
+import { PHONE, PHONE_DISPLAY } from "@/lib/brands";
 
 const COPY: Record<LeadForm, { title: string; body: string }> = {
   booking: {
@@ -77,15 +77,6 @@ export default function ThankYou({ form }: { form: LeadForm }) {
             className="inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3 font-semibold text-primary-foreground shadow hover:bg-primary/90"
           >
             <Phone className="h-4 w-4" /> Call {PHONE_DISPLAY}
-          </a>
-          <a
-            href={WHATSAPP_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            data-track="Thank You WhatsApp"
-            className="inline-flex items-center gap-2 rounded-full bg-[#25D366] px-6 py-3 font-semibold text-white shadow hover:bg-[#20BA5A]"
-          >
-            WhatsApp
           </a>
         </div>
         <Link to="/" className="mt-8 inline-block text-sm font-semibold text-primary hover:underline">
